@@ -55,7 +55,7 @@ button{font:inherit;cursor:pointer}
 .slide{position:absolute;inset:0;animation:sIn .5s ease both}
 @keyframes sIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
 .obj{position:absolute}
-.hide{opacity:0;pointer-events:none}
+.hide{visibility:hidden;opacity:0;pointer-events:none}
 .in-fade{animation:fade .45s ease both}
 .in-up{animation:up .45s ease both}
 .in-left{animation:left .5s ease both}
@@ -120,6 +120,28 @@ button{font:inherit;cursor:pointer}
 .steps li{display:flex;gap:8px;align-items:center;font:600 14px/1.3 var(--sans);color:var(--ink)}
 .steps i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px var(--sans);font-style:normal;color:#fff;background:var(--good)}
 .steps i.retry{background:var(--warn)}
+.steps i.checked{background:var(--navy)}
+.steps small{display:block;font:600 12px/1.3 var(--sans);margin-top:1px;color:var(--muted)}
+.steps .retry + span small{color:var(--warn)}
+.steps .checked + span small{color:var(--navy)}
+.results{left:36px;top:20px;width:630px;max-height:500px;overflow:auto}
+.results .actions{display:flex;gap:10px;margin:14px 0 5px}
+.results .big{padding:10px 17px;font-size:15px}
+.results .big.blue,.followup .big.blue{background:var(--blue)}
+.results .cbtn,.followup .cbtn{color:var(--navy);font-size:14px;letter-spacing:0}
+.results .cbtn{padding-inline:12px}
+.results .eyebrow,.followup .eyebrow{font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.followup{width:min(650px,95vw);max-height:92vh;max-height:92dvh;overflow:auto;padding:clamp(16px,4vw,28px);background:#fff;border:0;border-radius:16px;color:var(--ink);box-shadow:0 16px 38px #13264255}
+.followup::backdrop{background:rgba(17,38,70,.62)}
+.followup h2{margin:12px 0 18px;font:700 20px/1.4 var(--serif);color:var(--navy)}
+.followup .choice{margin:8px 0;font-size:16px}
+.followup .choice:disabled{cursor:default}
+.followup .choice.selected{border-color:var(--warn);background:var(--warn-soft)}
+.followup .choice.right{border-color:var(--good);background:var(--good-soft)}
+.followup .status{margin:16px 0 0;line-height:1.45}
+.followup .status strong{display:block;color:var(--navy)}
+.followup .checkHead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.followup .big{margin:16px 0 8px;font-size:15px}
 .reflect{margin:12px 0 0;padding:9px 12px;border-radius:10px;background:var(--tint);font-size:15px;line-height:1.4;color:var(--ink)}
 .guide ol{margin:0;padding-left:22px;font-size:16px;line-height:1.45}
 .guide ol li{margin-bottom:5px}
@@ -128,6 +150,106 @@ button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .foot{max-width:1240px;margin:0 auto 26px;font:12.5px/1.5 var(--sans);color:var(--muted);padding:0 14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:820px){
+  #pf-back:not([hidden]){position:static!important;justify-content:center;padding:8px;flex-wrap:wrap}
+  #pf-back a{box-shadow:none!important;font-size:12px;padding:5px 10px!important}
+}
+
+/* Inside Day 3, the sprint already provides navigation and a progress panel. */
+html.integrated, .integrated body{background:transparent;overflow:hidden}
+.integrated #player{grid-template-columns:0 minmax(0,1fr);margin:0;box-shadow:none}
+.integrated :is(.menu,#mtog,.foot,#pf-back){display:none!important}
+.integrated .pbot[hidden],.integrated #next[hidden]{display:none}
+.integrated .actions{flex-wrap:wrap}
+.integrated #note{color:white}
+/* At phone and tablet widths let the embedded slide grow with its content. */
+@media (max-width:740px){
+  .integrated #player{display:block;margin:0;box-shadow:none;overflow:hidden}
+  .integrated #sw,.integrated #stage{width:100%;height:auto!important;background:var(--tint)}
+  .integrated #stage{position:relative;transform:none!important;overflow:hidden;overflow-wrap:anywhere}
+  .integrated .ptop,.integrated .pbot{flex-wrap:wrap;gap:8px;padding:8px 10px}
+  .integrated .ptop h1{font-size:14px;line-height:1.3;min-width:min(130px,100%)}
+  .integrated :is(.big,.tbtn,.cbtn,.choice){min-height:44px;max-width:100%;touch-action:manipulation}
+  .integrated :is(.tbtn,.cbtn){padding:7px 10px}
+  .integrated .icon{width:44px}
+  .integrated .pbot{gap:clamp(3px,2vw,8px)}
+  .integrated #cnt{min-width:36px!important}
+  .integrated .pbot .cbtn{padding-inline:clamp(4px,calc(8vw - 15px),10px)}
+  @media (max-width:344px){
+    .integrated .ptop h1{flex-basis:100%}
+    .integrated .ptop .tbtn{flex:1}
+  }
+  .integrated .slide{
+    --pad:clamp(10px,3.5vw,22px);
+    position:relative;display:grid;align-items:center;
+    grid-template-columns:minmax(0,1fr) clamp(66px,23vw,102px);
+    grid-template-areas:"label portrait" "meter portrait" "speech speech" "response response";
+    gap:10px;padding:var(--pad);background:linear-gradient(145deg,#e4eefb,#f6f8fc);
+  }
+  .integrated .slide>svg.obj{display:none}
+  .integrated .slide>:is(.obj,.chip,.trust,:where(#rw),div:has(>.rosa)),.integrated .layer{
+    position:static!important;inset:auto!important;width:auto!important;min-width:0;
+    max-height:none;overflow:visible!important;
+  }
+  .integrated .slide>:is(#rw,div:has(>.rosa)){grid-area:portrait;align-self:end;transform:none!important}
+  .integrated .rosa{display:block;position:static;width:100%;height:auto}
+  .integrated .chip{grid-area:label;align-self:end;justify-self:start;border-radius:9px;padding:6px 9px;font-size:11px;line-height:1.35;letter-spacing:.04em}
+  .integrated .trust{grid-area:meter;align-self:start;max-width:280px;padding:9px 10px}
+  .integrated #tv{margin-left:4px}
+  .integrated #b{grid-area:speech;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.4}
+  .integrated #b::after{display:none}
+  .integrated :is(#ch,#lay){grid-area:response;min-width:0}
+  .integrated :is(#ch.hide,#lay:empty,#card[inert]){display:none!important}
+  .integrated .choice{font-size:16px;line-height:1.4;gap:8px;padding:11px 10px}
+  .integrated .choice .k{width:24px;height:24px}
+  .integrated .choice:hover:not(:disabled){transform:none}
+  .integrated .layer,.integrated .panelcard{padding:clamp(13px,3.6vw,24px);border-radius:14px}
+  .integrated .layer{padding-bottom:22px}
+  .integrated .layer .you{line-height:1.45}
+  .integrated .layer .you b{margin-bottom:6px}
+  .integrated .layer .coach{font-size:16px}
+  .integrated .layer .go,.integrated .layer .go .big{width:100%}
+  .integrated #lay{display:grid}
+  .integrated #lay>*{grid-area:1/1;min-width:0}
+  .integrated .delta{position:static;place-self:start end;margin:9px 14px;z-index:7;font-size:17px;padding:2px 8px;background:var(--navy);border-radius:8px}
+  .integrated .slide:has(#start){
+    grid-template-areas:"label label" "title portrait" "speech speech" "launch launch";
+    gap:16px;padding:clamp(20px,5vw,36px) clamp(16px,4.5vw,32px) 30px;
+  }
+  .integrated #k{grid-area:label;font-size:12px!important;line-height:1.4!important;letter-spacing:.08em!important}
+  .integrated #t{grid-area:title;font-size:clamp(25px,7.3vw,46px)!important;line-height:1.12!important}
+  .integrated #s{grid-area:speech;font-size:17px!important}
+  .integrated #s span{margin-top:8px!important;color:#fff!important;line-height:1.35!important}
+  .integrated #start{grid-area:launch}
+  .integrated .slide:has(#tip){grid-template-areas:"meter portrait" "content content" "tip tip"}
+  .integrated .slide:has(#tip) .trust{align-self:center}
+  .integrated #card{grid-area:content}
+  .integrated #card h2{font-size:clamp(21px,5.5vw,27px)!important}
+  .integrated #goals{line-height:1.45!important}
+  .integrated #goals li+li{margin-top:4px}
+  .integrated #tip{grid-area:tip;line-height:1.45!important}
+  .integrated .slide:has(.results){display:block}
+  .integrated .slide:has(.results)>div:has(>.rosa){position:absolute!important;inset:calc(var(--pad) + 10px) calc(var(--pad) + 12px) auto auto!important;width:clamp(52px,14vw,68px)!important;z-index:2}
+  .integrated .results>:nth-child(-n+2){padding-right:clamp(56px,15vw,74px)}
+  .integrated .results:before{content:"";float:right;height:clamp(72px,20vw,96px);width:1px}
+  .integrated .results #msg{clear:both}
+  .integrated .results .eyebrow{line-height:1.45;letter-spacing:.04em}
+  .integrated .results :has(>#score){gap:7px!important;align-items:center!important;flex-wrap:wrap}
+  .integrated #score{font-size:36px!important}
+  .integrated #score+span{font-size:14px!important}
+  .integrated .steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,234px),1fr));gap:10px}
+  .integrated .results .actions{flex-wrap:wrap;gap:12px}
+  .integrated .results .actions button{flex:1 1 155px}
+  .integrated .slide:has(.results:where([inert]))>div:has(>.rosa){display:none}
+  .integrated .followup{padding:clamp(10px,3.5vw,20px);overflow-wrap:anywhere}
+  .integrated .followup .checkHead{flex-wrap:wrap}
+  .integrated .followup h2{font-size:17px}
+  .integrated .crm{padding:10px;overflow-wrap:anywhere}
+  .integrated #guideLay{padding:0 clamp(10px,3.5vw,22px) 14px}
+  .integrated #stage:has(#guideLay) .slide>:is(#b,#ch,#lay,#card,#tip,#s,#start){display:none!important}
+  .integrated #stage:has(#guideLay) .slide{row-gap:0;padding-bottom:4px}
+  .integrated #stage:has(#guideLay) .slide:has(.results){display:none}
+}
 </style>
 </head>
 <body>
@@ -148,7 +270,7 @@ button{font:inherit;cursor:pointer}
       <a href="#" id="resguide">Call guide (the six steps)</a>
       <a href="../kit/sales/storyline-build-guide.md" target="_blank" rel="noopener">Storyline build guide</a>
       <a href="../kit/sales/client-persona-prompt.md" target="_blank" rel="noopener">AI client persona prompt</a>
-      <a href="ads-seller-onboarding.html" target="_blank" rel="noopener">Full onboarding sprint</a></div>
+      <a href="ads-seller-onboarding.html#full" target="_blank" rel="noopener">Full onboarding sprint</a></div>
   </div>
   <div class="pbot">
     <button class="cbtn icon" id="replay" aria-label="Replay slide" title="Replay slide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button>
@@ -158,179 +280,76 @@ button{font:inherit;cursor:pointer}
     <button class="cbtn solid" id="next">NEXT ›</button>
   </div>
 </div>
-<p class="foot">A branching scenario built in HTML on the same model as an Articulate Storyline 360 project: slides, a feedback layer, character states, a trust variable and triggers. The <a href="../kit/sales/storyline-build-guide.md">build guide</a> maps every part to Storyline. Rosa, her bakery and Sparrowline Ads are fictional; Rosa’s voice is AI-generated with Kokoro, an open-source text-to-speech model. Designed and developed by Yi Liu, 2026.</p>
+<p class="foot">This HTML practice follows the Articulate Storyline 360 slide model. Practice scores stay separate from the full sprint. The <a href="../kit/sales/storyline-build-guide.md">build guide</a> maps every part to Storyline. Rosa, her bakery and Sparrowline Ads are fictional; Rosa’s voice is AI-generated with Kokoro, an open-source text-to-speech model. Designed and developed by Yi Liu, 2026.</p>
 <span class="sr" id="say" aria-live="assertive"></span>
 
+<dialog id="checkDialog" class="followup" aria-labelledby="checkQuestion"></dialog>
+<script src="ads-rosa.js"></script>
+<script src="ads-practice.js"></script>
 <script>
-/* ---------- content (same branches as the onboarding sprint) ---------- */
-const CALL = [
- {
-  "stage": "Open",
-  "them": "Hi, this is Rosa… sorry, it’s loud in here. I’ve got maybe ten minutes before the lunch pickup rush. What’s this about?",
-  "o": [
-   {
-    "t": "No problem, I’ll keep it short. We’re running a promotion for new advertisers this month: your first $200 in clicks is matched. Want me to walk you through it?",
-    "d": -10,
-    "rep": "Hmm. I get these calls every week. I’m not really looking to buy anything right now.",
-    "c": "A promotion is a pitch before she knows why she’d need it. On a short call, lead with her business."
-   },
-   {
-    "t": "Thanks for squeezing me in, Rosa. I work with a lot of local food businesses. Before I say anything about ads, what part of the business would you most like to grow this year?",
-    "d": 12,
-    "ok": true,
-    "rep": "Oh. Um… honestly? Catering. Office orders. One big order is worth a whole Saturday at the counter.",
-    "c": "An open question about her goals, before any product. That earns the right to recommend later."
-   },
-   {
-    "t": "Thanks for taking the call! I was looking at your reviews, and you have a really loyal following. Have you thought about running ads to reach more people like them?",
-    "d": -4,
-    "rep": "I mean… sure, I’ve thought about it. I’m just not sure it’s worth it for a bakery.",
-    "c": "Friendly and researched, but it’s a yes-or-no question that steers toward ads. An open question gets her talking about her goals."
-   }
-  ]
- },
- {
-  "stage": "Discover",
-  "them": "But catering’s been really slow since the spring. The big office orders just kind of… stopped.",
-  "o": [
-   {
-    "t": "Sounds like a lot of offices went hybrid. Search ads are a great way to get back in front of them. Want me to put together a quick plan?",
-    "d": -8,
-    "rep": "Maybe? I don’t know if that’s the reason. Let’s not get ahead of ourselves.",
-    "c": "You may be right about hybrid work, but you guessed and jumped to a plan. Ask first."
-   },
-   {
-    "t": "Got it. Roughly what do you spend on marketing each month right now?",
-    "d": -3,
-    "rep": "Uh… it changes. Not a lot. Some flyers, the website.",
-    "c": "Budget will matter later. Asked this early, it sounds like you’re sizing her up before you understand the problem."
-   },
-   {
-    "t": "When those orders were coming in, how did new catering customers usually find you?",
-    "d": 10,
-    "ok": true,
-    "rep": "Mostly word of mouth, honestly. Though my manager says some people found us by searching “catering near me”.",
-    "c": "You found the channel and a search behavior. That points to a search campaign."
-   }
-  ]
- },
- {
-  "stage": "Discover",
-  "them": "And when someone does find us online, they usually just call the shop.",
-  "o": [
-   {
-    "t": "And what happens after they call? Who picks up, and is there any way to tell which orders started online?",
-    "d": 10,
-    "ok": true,
-    "rep": "My manager answers. She writes it on the order pad. We don’t really track where people heard about us.",
-    "c": "You found a measurement gap. Call tracking will be part of your recommendation."
-   },
-   {
-    "t": "Perfect, calls are the easiest thing to get more of. Ads can add a click-to-call button right on your listing.",
-    "d": -6,
-    "rep": "Maybe. That’s kind of what the last company said, too.",
-    "c": "True, but it’s a feature pitch. You still don’t know whether she can tell which calls came from online."
-   },
-   {
-    "t": "Do you get many calls that turn out to be the wrong kind of order?",
-    "d": -2,
-    "rep": "Sometimes? People call about birthday cakes, mostly. That’s fine, though.",
-    "c": "A fair question, but it skips what matters for measuring results: whether she knows where orders come from."
-   }
-  ]
- },
- {
-  "stage": "Recommend",
-  "them": "Okay. So what would you actually suggest for us?",
-  "o": [
-   {
-    "t": "Most bakeries your size do best with a package covering search, maps and social, so you’re visible everywhere. It’s about $600 a month.",
-    "d": -10,
-    "rep": "Six hundred a month? That’s… a lot for us.",
-    "c": "“Everywhere” spreads a small budget thin and doesn’t match her one goal."
-   },
-   {
-    "t": "I’d start small: a two-week test on searches like “office catering near me”, with call tracking so you can see exactly which calls came from the ads.",
-    "d": 14,
-    "ok": true,
-    "rep": "Okay, that’s more specific than I expected. What would something like that cost?",
-    "c": "Tailored to her goal, her customers’ searches and her tracking gap. A small test lowers her risk."
-   },
-   {
-    "t": "I’d target the word “bakery” across your whole neighborhood, so you show up for anyone looking for baked goods.",
-    "d": -6,
-    "rep": "Wouldn’t that just get me people looking for one cupcake? That’s not catering.",
-    "c": "Broad and generic. She’d pay for cupcake searches when she wants catering orders."
-   }
-  ]
- },
- {
-  "stage": "Concern",
-  "them": "Look, I’ll be honest. I tried ads two years ago, spent like five hundred dollars, and got nothing. Why would this be any different?",
-  "o": [
-   {
-    "t": "If you start this month, I can get you a 20% credit on your first month, so there’s less risk this time.",
-    "d": -8,
-    "rep": "A discount on something that didn’t work isn’t really a deal.",
-    "c": "A credit lowers the price. Her real risk stays the same: she still couldn’t tell if it worked."
-   },
-   {
-    "t": "Ads work much better now than two years ago. The targeting has gotten a lot smarter.",
-    "d": -6,
-    "rep": "That’s pretty much what they said last time.",
-    "c": "A general promise without evidence. She’s heard it before."
-   },
-   {
-    "t": "That’s fair, and I’d be skeptical too. What did they show you to tell you whether it was working? This time I’d want us to agree on one number up front and look at it together after two weeks.",
-    "d": 14,
-    "ok": true,
-    "rep": "Honestly? Nothing. They sent me a report full of clicks. I didn’t know what any of it meant.",
-    "c": "Empathize, ask, then reduce risk with a clear measure. Her objection became a reason for tracking."
-   }
-  ]
- },
- {
-  "stage": "Next step",
-  "them": "Okay. I’m not saying yes yet. But what would happen next?",
-  "o": [
-   {
-    "t": "How about this: we aim for ten catering calls in two weeks. I’ll set up call tracking with you on Thursday, and we’ll look at the numbers together on the 28th. Fifteen minutes.",
-    "d": 12,
-    "ok": true,
-    "rep": "Thursday works. And ten calls? That’d be a good month for us, never mind two weeks.",
-    "c": "A specific goal, a date and who does what. A clear next step turns a good conversation into pipeline."
-   },
-   {
-    "t": "I’ll send you a proposal by email, and you can let me know when you’ve had a chance to look it over.",
-    "d": -8,
-    "rep": "Sure, send it over.",
-    "c": "Polite, but it leaves the next move to her. Busy owners rarely reply. Agree on a date."
-   },
-   {
-    "t": "Great! I can send the contract over now and we can get you live by Monday.",
-    "d": -10,
-    "rep": "Whoa. I said I’m not saying yes yet.",
-    "c": "She just told you she isn’t ready. Pushing to close loses the trust you built."
-   }
-  ]
- }
-];
 const SLIDES = [{nm:"Welcome"},{nm:"Meet Rosa"}, ...CALL.map((c, i) => ({nm:`${i + 1}. ${c.stage}`})), {nm:"Results"}];
-const BAR = 70;
+const BAR = ROSA_GOAL;
 const STEPS = ["Ask about her goals before any product.", "Find out how customers find her.", "Find out whether she can measure results.", "Recommend a small test tied to her goal.", "Meet her doubt with empathy and one clear measure.", "Agree a specific next step with a date."];
-const SHORT = ["Asked about her goals first", "Found how customers find her", "Checked if she can measure results", "Recommended a small, targeted test", "Met doubt with one clear measure", "Agreed a dated next step"];
+const SKILLS = ROSA_SKILLS;
+const SHORT = ["Asked about Rosa’s goal first", "Asked how buyers found Rosa", "Checked how orders are tracked", "Proposed a small catering test", "Addressed Rosa’s concern", "Agreed on tasks and a date"];
 
 /* ---------- variables (Storyline: Trust, FirstTry, Missed) ----------
    Trust starts at 28, so a perfect call ends at exactly 100. The best reply earns full points on the
-   first try and half points after a miss. Pass: Trust 70+ (in practice, at most two weak replies). */
-let v; const reset = () => v = {slide:0, far:0, trust:28, firstTry:Array(CALL.length).fill(null), tried:CALL.map(() => []), solved:Array(CALL.length).fill(false)};
+   first try and half points after a miss. A trust score of 70 meets the practice goal. Follow-up evidence is separate. */
+let v; const reset = () => v = {...newCall(), slide:0, far:0, firstTry:Array(CALL.length).fill(null), tried:CALL.map(() => []), solved:Array(CALL.length).fill(false), checks:CALL.map(() => [])};
 reset();
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// The standalone sample keeps its own session. In Day 3 the sprint owns the learner record.
+const integrated = parent !== window && window.name === "rosa-day3";
+document.documentElement.classList.toggle("integrated", integrated);
+function notifySprint(type, data = {}){
+  if (integrated) parent.postMessage({type, ...data}, window.origin === "null" ? "*" : window.origin);
+}
+function sync(reply){
+  notifySprint("rosa:state", {slide:v.slide, checks:v.checks, sound:soundOn, reply});
+}
+function restoreCall(call, view){
+  hush();
+  reset();
+  for (const [k,j] of call.h) applyReply(k,j);
+  const fallback = call.done ? SLIDES.length-1 : call.h.length ? call.k+2 : 0;
+  v.slide = Math.min(view?.slide ?? fallback, v.k + 2);
+  v.far = Math.max(v.slide, fallback);
+  if (view?.checks) v.checks = view.checks;
+  soundOn = view?.sound !== false;
+  updateSound();
+  render();
+}
+function mount(){
+  if (!integrated) { render(); return; }
+  document.querySelector(".ptop h1").textContent = "Rosa Alvarez · Bakery owner";
+  $("rtog").textContent = "Call guide";
+  $("rtog").onclick = showGuide;
+  $("next").textContent = "Begin conversation ›";
+  const resize = () => notifySprint("rosa:size", {height:$("player").getBoundingClientRect().height});
+  new ResizeObserver(resize).observe($("player"));
+  window.addEventListener("message", e => {
+    if (e.source !== parent || e.origin !== window.origin) return;
+    if (e.data?.type === "rosa:pause") hush();
+    if (e.data?.type === "rosa:resume") { restoreCall(e.data.call, e.data.view); resize(); }
+  });
+  notifySprint("rosa:ready");
+}
+
 /* ---------- scaling ---------- */
-function fit(){ const w = $("sw").clientWidth, s = w / 960; $("stage").style.transform = `scale(${s})`; $("sw").style.height = (540 * s) + "px"; }
+function fit(){
+  if (integrated && innerWidth <= 740) {
+    $("stage").style.transform = "";
+    $("sw").style.height = "";
+    return;
+  }
+  const scale = $("sw").clientWidth / 960;
+  $("stage").style.transform = `scale(${scale})`;
+  $("sw").style.height = (540 * scale) + "px";
+}
 addEventListener("resize", fit); try { new ResizeObserver(fit).observe(document.getElementById("sw")); } catch {}
 
 /* ---------- timeline ---------- */
@@ -346,18 +365,25 @@ const show = (el, cls) => { if (!el) return; el.classList.remove("hide"); el.cla
 
 /* ---------- Rosa's voice: pre-generated neural TTS clips; plays after the learner's first click ---------- */
 const AUD = new Audio(); AUD.preload = "auto";
-let soundOn = true, onTalk = () => {};
+let soundOn = true, onTalk = () => {}, finishClip = null;
 function say(clip){
+  if (finishClip) finishClip();
   if (!soundOn) return Promise.resolve();
   return new Promise(res => {
-    let done = false; const end = () => { if (done) return; done = true; onTalk(false); res(); };
+    let done = false; const end = () => { if (done) return; done = true; finishClip = null; onTalk(false); res(); };
+    finishClip = end;
     AUD.onended = end; AUD.onerror = end; AUD.src = "audio/rosa/" + clip + ".mp3";
     onTalk(true); AUD.play().catch(end);
   });
 }
-function hush(){ try { AUD.pause(); } catch {} onTalk(false); }
+function hush(){ try { AUD.pause(); } catch {} if (finishClip) finishClip(); onTalk(false); }
 onTalk = on => { const r = document.getElementById("rosa"); if (r) r.classList.toggle("talk", on); };
-$("voice").onclick = () => { soundOn = !soundOn; $("voice").setAttribute("aria-pressed", soundOn); $("voice").textContent = soundOn ? "Sound on" : "Sound off"; if (!soundOn) hush(); };
+function updateSound(){
+  $("voice").setAttribute("aria-pressed", soundOn);
+  $("voice").textContent = soundOn ? "Sound on" : "Sound off";
+  if (!soundOn) hush();
+}
+$("voice").onclick = () => { soundOn = !soundOn; updateSound(); sync(); };
 /* ---------- art ---------- */
 const BG = `<svg class="obj" style="inset:0" width="960" height="540" viewBox="0 0 960 540" aria-hidden="true">
   <rect width="960" height="540" fill="#F3F6FA"/>
@@ -400,9 +426,14 @@ function chrome(){
   $("cnt").textContent = `${v.slide + 1} / ${SLIDES.length}`;
   $("prev").disabled = v.slide === 0;
   const isQ = v.slide >= 2 && v.slide < SLIDES.length - 1;
+  if (integrated) {
+    $("rtog").hidden = v.slide === 0 || v.slide === 1 || v.slide === SLIDES.length-1;
+    document.querySelector(".pbot").hidden = v.slide === 0 || v.slide === SLIDES.length - 1;
+    $("next").hidden = v.slide !== 1;
+  }
   $("next").disabled = v.slide === SLIDES.length - 1 || (isQ && !v.solved[v.slide - 2]) || v.slide === 0;
 }
-function go(i){ hush(); v.slide = i; v.far = Math.max(v.far, i); render(); }
+function go(i){ hush(); v.slide = i; v.far = Math.max(v.far, i); render(); sync(); notifySprint("rosa:focus"); }
 $("prev").onclick = () => go(v.slide - 1);
 $("next").onclick = () => go(v.slide + 1);
 $("replay").onclick = () => { hush(); render(); };
@@ -457,14 +488,19 @@ function sQ(k){
   bs.forEach(b => b.onclick = () => choose(k, +b.dataset.j));
   if (solved) { const j = q.o.findIndex(o => o.ok); layer(k, j, false); }
 }
-function choose(k, j){
-  const o = CALL[k].o[j];
-  const missed = v.tried[k].length > 0;
-  if (v.firstTry[k] === null) v.firstTry[k] = !!o.ok;
+function applyReply(k,j){
+  if (!recordRosaReply(v, k, j)) return false;
+  const correct = !!CALL[k].o[j].ok;
+  if (v.firstTry[k] === null) v.firstTry[k] = correct;
   v.tried[k].push(j);
-  const gain = o.ok && missed ? Math.floor(o.d / 2) : o.d;
-  const before = v.trust; v.trust = Math.max(0, Math.min(100, v.trust + gain));
-  if (o.ok) v.solved[k] = true;
+  v.solved[k] = correct;
+  return true;
+}
+function choose(k, j){
+  const before = v.trust;
+  if ($("lay").firstElementChild || !applyReply(k,j)) return;
+  sync([k,j]);
+  notifySprint("rosa:focus");
   layer(k, j, true, v.trust - before);
   chrome();
 }
@@ -474,6 +510,7 @@ function layer(k, j, animate, delta){
   $("bt").textContent = o.rep; const spoken = animate ? say(`m${k}-o${j}`) : null;
   const later = animate && !RM; // the coach waits until Rosa has finished replying
   $("ch").classList.add("hide");
+  $("ch").inert = true;
   $("lay").innerHTML = `<div class="layer" role="dialog" aria-label="Feedback">
       <div class="you"><b>You said</b>${esc(o.t)}</div>
       <div class="coach ${o.ok ? "" : "bad"}${later ? " hide wait" : ""}"><b>${o.ok ? "Coach · strong move" : "Coach · try another way"}</b>${esc(o.c)}</div>
@@ -481,10 +518,11 @@ function layer(k, j, animate, delta){
     ${animate && delta ? `<div class="delta" style="color:${delta > 0 ? "var(--good)" : "var(--warn)"}">${delta > 0 ? "+" : ""}${delta}</div>` : ""}`;
   $("b").style.cssText += ";left:24px;top:auto;bottom:24px;width:560px;z-index:6;opacity:1"; // Rosa's reply sits below the layer
   $("b").classList.remove("hide");
-  requestAnimationFrame(() => { $("tv").textContent = v.trust; const tb = $("tb"); tb.style.width = v.trust + "%"; tb.classList.toggle("up", !!o.ok); });
+  const scoreDisplay = $("tv");
+  requestAnimationFrame(() => { if (!scoreDisplay.isConnected) return; scoreDisplay.textContent = v.trust; const tb = $("tb"); tb.style.width = v.trust + "%"; tb.classList.toggle("up", !!o.ok); });
   $("say").textContent = `Rosa: ${o.rep}. Coach: ${o.c}`;
   if ($("cont")) $("cont").onclick = () => go(v.slide + 1);
-  if ($("again")) $("again").onclick = () => sQ(k);
+  if ($("again")) $("again").onclick = () => { sQ(k); notifySprint("rosa:focus"); };
   const focusBtn = () => { const b = $("cont") || $("again"); if (b) b.focus({preventScroll:true}); };
   if (!later) { focusBtn(); return; }
   const token = RT, lay = $("lay").firstElementChild;
@@ -494,25 +532,152 @@ function layer(k, j, animate, delta){
     focusBtn();
   });
 }
-function sResults(){
-  const first = v.firstTry.filter(x => x === true).length, pass = v.trust >= BAR;
-  const note = `Call: Rosa Alvarez, bakery owner (2 locations)\nGoal: grow catering orders; slow since spring\nChannel: repeat customers; some search “catering near me”; phone orders, not tracked\nConcern: $500 on ads 2 years ago, no measurement\nRecommendation: 2-week search test on catering terms, call tracking\nNext step: tracking setup Thursday; 15-min review on the 28th`;
+/* Keep the call record immutable during a follow-up. Each attempt uses a different case. */
+const coachedSteps = () => SKILLS.map((_, i) => i).filter(i => v.firstTry[i] === false);
+const checked = i => v.checks[i].some(a => a.correct);
+const bank = i => window.AdsQuestions?.[SKILLS[i]] || [];
+const pendingSteps = () => coachedSteps().filter(i => !checked(i));
+const hasCase = i => v.checks[i].length < bank(i).length;
+function callSummary(missed){
+  if (!missed.length) return "You tied a small test to Rosa’s catering goal, addressed her concern and set a date to review the results.";
+  const topics = ["opening with a goal", "finding customer sources", "tracking orders", "the recommendation", "Rosa’s concern", "the dated follow-up"];
+  const strengths = [
+    "You asked about Rosa’s goal first.", "You asked how buyers find Rosa.", "You uncovered the tracking gap.",
+    "You proposed a focused test.", "You addressed Rosa’s concern.", "You secured a dated follow-up."
+  ];
+  if (missed.length === CALL.length) return "You worked through all six moments with coaching. Start by asking which part of the bakery Rosa wants to grow.";
+  const highlight = v.firstTry.slice(0, 3).every(Boolean) ? "You found Rosa’s goal, how buyers find her and what goes untracked." : strengths[v.firstTry.findIndex(Boolean)];
+  const names = missed.map(i => topics[i]);
+  const last = names.pop();
+  return `${highlight} You needed coaching on ${names.length ? names.join(", ") + " and " : ""}${last}.`;
+}
+function practiceProgress(n, total){
+  return integrated ? `Extra practice · ${n} of ${total} complete` : `New client · ${n} of ${total} skills verified`;
+}
+function skillCheck(){
+  const dialog = $("checkDialog");
+  const i = pendingSteps().find(hasCase);
+  if (i == null) return;
+  const history = v.checks[i];
+  const item = history.length;
+  // Closing an unanswered case and reopening it must not offer an easier question.
+  const q = bank(i)[item];
+  const checkedCount = coachedSteps().filter(checked).length;
+  dialog.innerHTML = `
+    <div class="checkHead">
+      <div class="eyebrow">${practiceProgress(checkedCount, coachedSteps().length)}</div>
+      <button class="cbtn" id="exitCheck">Back to results</button>
+    </div>
+    <h2 id="checkQuestion" tabindex="-1">${esc(q.q)}</h2>
+    <div id="caseChoices">${q.o.map((o, j) => `<button class="choice" data-j="${j}"><span class="k">${"ABC"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+    <div id="checkAnswer"></div>`;
+  $("exitCheck").onclick = () => dialog.close();
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  $("checkQuestion").focus({preventScroll:true});
+  const choices = [...$("caseChoices").children];
+  choices.forEach((button, j) => button.onclick = () => {
+    const correct = j === q.a;
+    history.push({item, choice:j, correct});
+    sync();
+    choices.forEach(b => b.disabled = true);
+    button.classList.add("selected");
+    choices[q.a].classList.add("right");
+    const more = pendingSteps().some(hasCase);
+    const guidance = correct ? (integrated ? "Practice complete for this skill." : "This skill is now verified.")
+      : hasCase(i) ? "Try this skill with a different client."
+      : integrated ? "Review the coach’s feedback for this skill." : "Review this step before replaying the call.";
+    $("checkDialog").querySelector(".eyebrow").textContent = practiceProgress(coachedSteps().filter(checked).length, coachedSteps().length);
+    $("checkAnswer").innerHTML = `<div class="status" role="status" tabindex="-1"><strong>${correct ? "Correct." : `Reconsider your choice. ${"ABC"[q.a]} is the strongest reply.`}</strong>${esc(q.why)} ${guidance}</div>
+      <button class="big blue" id="nextCheck">${more ? "Next case ›" : "See call results"}</button>`;
+    $("nextCheck").onclick = more ? skillCheck : () => dialog.close();
+    $("checkAnswer").firstElementChild.focus();
+    $("nextCheck").scrollIntoView({block:"nearest"});
+  });
+}
+$("checkDialog").onclose = () => {
+  if (v.slide === SLIDES.length - 1) sResults(true);
+};
+function sResults(instant = false){
+  const missed = coachedSteps(), remaining = pendingSteps();
+  const first = CALL.length - missed.length, pass = v.trust >= BAR;
+  const canCheck = remaining.some(hasCase);
+  const message = callSummary(missed);
+  const followup = integrated ? practiceProgress(missed.length-remaining.length, missed.length)
+    : `Follow-up · ${missed.length - remaining.length} of ${missed.length} verified`;
+  const mark = i => v.firstTry[i] ? "First try"
+    : integrated ? (checked(i) ? "Coached · practiced" : "Coached · Day 4 check")
+    : checked(i) ? "Coached · verified later" : hasCase(i) ? "Coached · needs a check" : "Coached · replay needed";
+  const prompt = !missed.length ? "How would you change the plan for a client who measures booked appointments?"
+    : canCheck ? "Which reply would you change? Try your coached steps with new clients, without hints. Your call score stays the same."
+    : remaining.length ? "Replay the call to practice the steps that still need work. Aim to answer each one before the coach steps in."
+    : pass ? "You verified the coached steps with new clients. What will you listen for on your next call?"
+    : "You verified the coached steps with new clients. Replay the call and combine those skills to reach the trust goal.";
+  const note = `Call: Rosa Alvarez, bakery owner (2 locations)\nGoal: grow catering orders; slow since spring\nChannel: mostly word of mouth, some local searches. Staff take orders by phone without recording their source.\nConcern: $500 on ads two years ago. Clicks reported, no clear order data.\nRecommendation: 2-week search test on catering terms with call tracking\nNext step: tracking setup together Thursday, 15-minute review on the 28th`;
   $("stage").innerHTML = `<div class="slide" style="background:linear-gradient(135deg,#F3F6FA,#EAF1FB)">
-    <div style="position:absolute;right:-20px;bottom:-60px;transform:scale(.9);transform-origin:bottom right">${ROSA}</div>
-    <div class="obj panelcard hide" id="card" style="left:40px;top:26px;width:610px">
-      <div style="font:700 12px var(--sans);letter-spacing:.1em;color:var(--blue)">CALL RESULTS</div>
-      <div style="display:flex;align-items:baseline;gap:14px;margin:2px 0 4px"><span id="score" style="font:800 52px var(--sans);color:var(--navy)">0</span><span style="font:600 16px var(--sans);color:var(--muted)">client trust (goal ${BAR})</span></div>
-      <p style="margin:0 0 12px;font-size:16px;line-height:1.45" id="msg" class="hide">${pass ? "Rosa agreed to a dated next step: call tracking set up on Thursday, results reviewed on the 28th. You found her real goal and her real risk, and built your recommendation around both." : "Rosa stayed guarded. She didn’t hear enough about her own business before hearing about ads. Look at the steps below: which one cost you the most trust?"}</p>
-      <div style="font:700 12px var(--sans);letter-spacing:.08em;color:var(--muted);margin-bottom:8px">THE CALL, STEP BY STEP · BEST REPLY FIRST: ${first} OF ${CALL.length}</div>
-      <ul class="steps">${SHORT.map((t, i) => `<li class="hide"><i class="${v.firstTry[i] ? "" : "retry"}" aria-hidden="true">${v.firstTry[i] ? "✓" : "↻"}</i><span>${esc(t)}<span class="sr"> (${v.firstTry[i] ? "best reply first" : "needed another try"})</span></span></li>`).join("")}</ul>
-      <p class="reflect hide" id="refl"><b>Before you replay:</b> which moment cost you the most trust, and what would you say instead?</p>
-      <div style="display:flex;gap:12px;margin-top:14px"><button class="big blue hide" id="note">View CRM note</button><button class="big hide" id="again">Replay the call</button></div>
+    <div style="position:absolute;right:-24px;bottom:-60px;transform:scale(.86);transform-origin:bottom right">${ROSA}</div>
+    <div class="obj panelcard results hide" id="card">
+      <div class="eyebrow" style="color:var(--blue)">Call practice · ${pass ? "Trust goal met" : "Below trust goal"}</div>
+      <div style="display:flex;align-items:baseline;gap:14px;margin:0 0 4px"><span id="score" style="font:800 44px var(--sans);color:var(--navy)">0</span><span style="font:600 15px var(--sans);color:var(--muted)">client trust (goal ${BAR})</span></div>
+      <p style="margin:0 0 13px;font-size:16px;line-height:1.4" id="msg" class="hide">${esc(message)}</p>
+      <div class="eyebrow" style="margin-bottom:9px">Best reply first · ${first} of ${CALL.length}${missed.length ? ` &nbsp; | &nbsp; ${followup}` : ""}</div>
+      <ul class="steps">${SHORT.map((t, i) => `<li class="hide"><i class="${v.firstTry[i] ? "" : checked(i) ? "checked" : "retry"}" aria-hidden="true">${v.firstTry[i] ? "✓" : "↻"}</i><span>${esc(t)}<small>${mark(i)}</small></span></li>`).join("")}</ul>
+      <p class="reflect hide" id="refl">${esc(prompt)}</p>
+      <div class="actions">${canCheck ? '<button class="big hide" id="check">Check missed steps</button>' : ""}<button class="cbtn hide" id="note">View CRM note</button><button class="big ${canCheck ? "blue" : ""} hide" id="again">Replay the call</button></div>
     </div><div id="lay"></div></div>`;
+  if (integrated) {
+    // The sprint owns the CRM task and preserves a passing run for the manager.
+    if (pass) {
+      $("again").remove();
+      $("note").className = "big blue hide";
+      $("note").textContent = "Check CRM note ↓";
+      $("note").onclick = () => notifySprint("rosa:note");
+    } else {
+      $("note").remove();
+      $("again").className = "big blue hide";
+      $("again").onclick = () => notifySprint("rosa:retry");
+    }
+    if ($("check")) {
+      $("check").className = "cbtn hide";
+      $("check").textContent = "Extra practice";
+      $("card").querySelector(".actions").appendChild($("check"));
+    }
+    $("refl").textContent = pass
+      ? (missed.length ? "Check your CRM note below. Extra practice is optional. Day 4 checks each coached skill independently." : "Compare the CRM draft below with your conversation. What did you and Rosa agree to review?")
+      : "Replay the call to reach the trust goal. Extra practice lets you try a coached skill with a new client.";
+  }
   setRosa(pass ? "happy" : "skeptical");
-  const st = [...document.querySelectorAll(".steps li")];
-  timeline(2800, [[100, () => show($("card"), "in-up")], [400, () => { const t0 = performance.now(), go2 = () => { const p = Math.min(1, RM ? 1 : (performance.now() - t0) / 900); $("score").textContent = Math.round(v.trust * p); if (p < 1) requestAnimationFrame(go2); }; go2(); }], [1300, () => show($("msg"), "in-fade")], ...st.map((s, i) => [1500 + i * 120, () => show(s, "in-up")]), [2300, () => show($("refl"), "in-fade")], [2500, () => { show($("note"), "in-up"); show($("again"), "in-up"); }]]);
-  $("say").textContent = `Call complete. Trust ${v.trust}. ${pass ? "Goal met." : "Goal not met."}`;
-  $("note").onclick = () => { $("lay").innerHTML = `<div class="layer" style="left:40px;width:600px;top:40px;bottom:40px" role="dialog" aria-label="CRM note"><div style="font:700 12px var(--sans);letter-spacing:.1em;color:var(--blue)">AI-DRAFTED CRM NOTE · CHECK BEFORE SAVING</div><div class="crm">${esc(note)}</div><p style="margin:0;font-size:15px">Is anything missing? The success metric (10 catering calls) isn’t in the note yet. A seller would add it before saving.</p><div class="go"><button class="big blue" id="close">Close</button></div></div>`; $("close").onclick = () => $("lay").innerHTML = ""; $("close").focus(); };
+  const steps = [...document.querySelectorAll(".steps li")];
+  const target = $("score");
+  const countUp = () => {
+    const t0 = performance.now();
+    const draw = () => {
+      if (!target.isConnected) return;
+      const p = Math.min(1, RM || instant ? 1 : (performance.now() - t0) / 900);
+      target.textContent = Math.round(v.trust * p);
+      if (p < 1) requestAnimationFrame(draw);
+    };
+    draw();
+  };
+  const actions = () => {
+    document.querySelectorAll(".actions button").forEach(b => show(b, "in-up"));
+    if (!integrated || instant || document.hasFocus()) document.querySelector(".actions button")?.focus({preventScroll:true});
+  };
+  if (instant){
+    $("stage").querySelectorAll(".hide").forEach(el => el.classList.remove("hide"));
+    countUp(); actions();
+  } else {
+    timeline(2800, [[100, () => show($("card"), "in-up")], [400, countUp], [1300, () => show($("msg"), "in-fade")], ...steps.map((s, i) => [1500 + i * 120, () => show(s, "in-up")]), [2300, () => show($("refl"), "in-fade")], [2500, actions]]);
+  }
+  $("say").textContent = `Practice call complete. Trust ${v.trust}. ${message}`;
+  if ($("check")) $("check").onclick = skillCheck;
+  if (integrated) return;
+  $("note").onclick = () => {
+    $("lay").innerHTML = `<div class="layer" style="left:36px;width:630px;top:30px;bottom:30px;overflow:auto;background:#fff" role="dialog" aria-label="CRM note"><div class="eyebrow">AI-drafted CRM note · check before saving</div><div class="crm">${esc(note)}</div><p style="margin:0;font-size:15px">What’s missing? Add the target of ten catering calls in two weeks before saving.</p><div class="go"><button class="big blue" id="close">Close</button></div></div>`;
+    $("card").inert = true;
+    $("close").onclick = () => { $("lay").innerHTML = ""; $("card").inert = false; $("note").focus({preventScroll:true}); };
+    $("close").focus({preventScroll:true});
+  };
   $("again").onclick = () => { reset(); go(0); };
 }
 function showGuide(e){
@@ -523,16 +688,16 @@ function showGuide(e){
   $("stage").insertAdjacentHTML("beforeend", `<div id="guideLay"><div class="layer guide" role="dialog" aria-label="Call guide" style="z-index:20;top:40px">
     <div style="font:700 12px var(--sans);letter-spacing:.1em;color:var(--blue)">CALL GUIDE · OPTIONAL</div>
     <ol>${STEPS.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
-    <p style="margin:0;font-size:14px;color:var(--muted)">Real sellers prep with notes like these. Open this again any time from Resources.</p>
+    <p style="margin:0;font-size:14px;color:var(--muted)">Real sellers prep with notes like these. ${integrated ? "Use Call guide to reopen it." : "Open this again any time from Resources."}</p>
     <div class="go"><button class="big blue" id="gclose">Close</button></div></div></div>`);
   $("gclose").onclick = () => { $("guideLay").remove(); if (back && back.isConnected && back.focus) back.focus({preventScroll:true}); };
   $("gclose").focus({preventScroll:true});
 }
 $("resguide").onclick = showGuide;
-function render(){ chrome(); $("res").hidden = true; $("rtog").setAttribute("aria-expanded", "false");
+function render(){ RT++; chrome(); $("res").hidden = true; $("rtog").setAttribute("aria-expanded", "false");
   const i = v.slide; if (i === 0) sTitle(); else if (i === 1) sIntro(); else if (i === SLIDES.length - 1) sResults(); else sQ(i - 2);
   chrome(); if (i === 1) $("next").disabled = true; fit(); }
-render(); fit();
+mount();
 </script>
 </body>
 </html>

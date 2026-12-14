@@ -96,24 +96,11 @@ main{min-width:0}
 .aid dt{font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em;padding-top:10px}
 .aid dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .aid ul{margin:0;padding-left:18px}
-.call{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px}
-@media (max-width:760px){.call{grid-template-columns:minmax(0,1fr)}}
-.chat{background:var(--soft);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px;min-height:260px}
-.msg{max-width:82%;padding:9px 13px;border-radius:16px;font-size:15px;animation:rise .3s both}
-.msg .who{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:2px}
-.msg.them{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
-.msg.me{background:var(--bar);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-.msg.me .who{color:#E6EEF9}
-.msg.coach{align-self:center;max-width:96%;background:var(--good-soft);border-left:4px solid var(--good);border-radius:10px;font-size:14px}
-.msg.coach.warn{background:var(--warn-soft);border-left-color:var(--warn)}
-.side{display:flex;flex-direction:column;gap:10px}
-.persona{border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13.5px;display:flex;flex-direction:column;gap:6px}
-.av{width:44px;height:44px;border-radius:50%;background:#F2B07A;display:grid;place-items:center;font-weight:800;color:#5A2A08}
-.trust{font-size:13px}
-.stagechips{display:flex;gap:4px;flex-wrap:wrap}
-.stagechips span{font-size:11.5px;border-radius:99px;padding:1px 8px;border:1px solid var(--line);color:var(--muted)}
-.stagechips span.on{background:var(--bar);color:#fff;border-color:var(--bar)}
-.stagechips span.done{background:var(--good-soft);color:var(--good);border-color:var(--good)}
+#rosa-frame{width:100%;height:480px;display:block;border:0;box-shadow:0 0 0 1px var(--line);border-radius:14px;scroll-margin-top:12px}
+#after:empty{display:none}
+#after{scroll-margin-top:18px}
+#after summary{cursor:pointer}
+#after .decision div{line-height:1.55}
 .crm{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#1B2A41;color:#E3EAF3;border-radius:12px;padding:12px 14px;white-space:pre-wrap;line-height:1.6}
 .qnum{font-size:13px;color:var(--muted)}
 .score{font-size:34px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
@@ -140,6 +127,67 @@ th{background:var(--bar);color:#fff;font-weight:600;font-size:13px}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .shake{animation:shake .35s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#progress{display:block;color:var(--navy);font-size:14px;font-weight:700;margin-top:4px}
+.state{margin-top:10px;background:var(--tint);border-radius:9px;padding:9px 10px;color:var(--navy);font-size:14px;font-weight:700}
+.state.pass{background:var(--good-soft);color:var(--good)}
+.state.attention{background:var(--warn-soft);color:#8c3613}
+.panel a{color:var(--navy);text-underline-offset:3px}
+.btn{color:var(--navy)}
+.btn.primary{background:#2e629f;border-color:#2e629f;color:white}
+.btn:hover{box-shadow:0 2px 0 rgba(28,69,135,.23)}
+#after{display:grid;gap:18px}
+.moves,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.moves{margin:12px 0}
+.move{display:flex;gap:10px;padding:11px;border:1px solid var(--line);border-radius:12px;align-items:flex-start;font-size:14.5px}
+.move .num{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:50%;font-size:13px;font-weight:700}
+.move .num,.move small{color:#146343}.move .num{background:var(--good-soft)}
+.move.coached .num,.move.coached small{color:#87440a}.move.coached .num{background:var(--amber-soft)}
+.move small,.tip{display:block;font-size:14px}
+.teststrip,.reporttitle{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.teststrip{font:600 13px var(--title);color:var(--navy)}
+.pips{display:flex;gap:4px}.pips i{background:var(--line);height:6px;width:25px;border-radius:4px}
+.pips .filled{background:var(--blue)}
+.question{padding:clamp(14px,2vw,24px);background:var(--soft);gap:18px}
+.question h3{font-size:19px;line-height:1.45;color:var(--navy)}
+.question .opt{display:flex;align-items:center;gap:14px}
+.question .opt span{color:var(--navy);font-weight:bold}
+.question .opt:hover{background:var(--tint)}
+.duo>div{background:var(--soft);padding:15px;border-radius:12px;font-size:14px}
+.duo b{display:block;font-size:23px;font-variant-numeric:tabular-nums;color:var(--navy)}
+.history,.decision{border-top:1px solid var(--line);padding:12px 0}
+.history summary{font-size:15px;font-weight:bold;color:var(--navy)}
+.decision{display:grid;gap:5px;font-size:14px;margin-top:6px}
+.decision>b{color:var(--navy)}
+.print{font-size:14px;padding:6px 12px}
+#stage>*{min-width:0;overflow-wrap:anywhere}
+.foot{padding-bottom:85px}
+@media(max-height:785px){aside{position:static}}
+@media(max-width:880px){
+  .pd{flex:0 0 auto}.path{padding-bottom:5px}
+  aside .card:nth-child(2){display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+  #kpis{display:contents}#kpis .kpi{display:none}.state,#progress{margin:0}
+  aside .meter{display:none}.wrap{gap:12px;padding:12px 10px 50px}
+}
+@media(max-width:580px){.moves{grid-template-columns:1fr}
+  .crm{font-size:12px}.row{gap:6px}.scale{width:40px}
+  #pf-back a{font-size:12px;padding:8px!important}
+}
+@media print{
+  .top,aside,#pf-back,.navrow,.foot,.btn,.survey,.history,.duo,#stage>.note:not(.outstanding),#stage>.lead,#stage>.label{display:none!important}
+  .panel,.wrap{display:block;padding:0;border:none;min-height:0}
+  .part{gap:7px}.part,.tip,.move,.move small,.ramp div{font-size:11pt}
+  .ramp{grid-template-columns:repeat(3,1fr)}.moves{grid-template-columns:1fr 1fr}
+  .move,.ramp>div{break-inside:avoid}.part{border:none}
+  #stage:before{content:"Sparrowline Ads   /   From Hello to First Pitch";display:block;font-weight:700;color:var(--navy)}
+}
+@media screen{
+  #pf-back:not([hidden]){position:static!important;justify-content:center;padding:8px;background:var(--soft);flex-wrap:wrap}
+  #pf-back a{box-shadow:none!important;font-size:13px;padding:5px 10px!important}
+  .foot{padding-bottom:24px}
+  #stage h2:focus,#question:focus,#crm-title:focus{outline-offset:5px}
+  .path{position:relative}
+}
+@media (max-width:880px){.path .pd{padding:6px}.path{scrollbar-width:thin}}
 </style>
 </head>
 <body>
@@ -148,7 +196,7 @@ th{background:var(--bar);color:#fff;font-weight:600;font-size:13px}
 <a href="../index.html" style="background:#FFFFFF;color:#1C4587;text-decoration:none;border-radius:99px;padding:9px 16px;border:1.5px solid #1C4587;box-shadow:0 6px 18px rgba(28,69,135,.15)">Portfolio home</a></div>
 <script>(function(){var b=document.getElementById("pf-back");function f(){if(location.hash==="#full"){b.hidden=false;b.style.display="flex"}else{b.hidden=true;b.style.display="none"}}f();addEventListener("hashchange",f)})();</script>
 <header class="top"><div class="in">
-  <div><div class="k">Sparrowline Ads · New seller onboarding</div><h1>From Hello to First Pitch</h1><p>A 25-minute onboarding sprint for new small-business ads sellers: learn the essentials, prep a call, practice with an AI client, and prove you’re ready.</p></div>
+  <div><div class="k">Sparrowline Ads · New seller onboarding</div><h1>From Hello to First Pitch</h1><p>Prepare a call, practice with Rosa and try new client situations on your own before your first supervised pitch.</p></div>
 </div></header>
 <div class="wrap">
   <aside>
@@ -157,7 +205,7 @@ th{background:var(--bar);color:#fff;font-weight:600;font-size:13px}
       <nav class="path" id="path" aria-label="Onboarding steps"></nav>
     </div>
     <div class="card">
-      <div class="label">Readiness to pitch</div>
+      <div class="label">Learning progress</div><div id="progress"></div>
       <div class="meter" aria-hidden="true"><i id="rd" style="width:0%"></i></div>
       <div style="margin-top:8px" id="kpis"></div>
     </div>
@@ -166,6 +214,8 @@ th{background:var(--bar);color:#fff;font-weight:600;font-size:13px}
 </div>
 <p class="foot">Sparrowline Ads, its products and its clients are fictional, created for this portfolio demo. The client role-play uses scripted branches written from an AI persona prompt so the demo runs anywhere; Rosa’s voice is AI-generated with Kokoro, an open-source text-to-speech model. Designed and developed by Yi Liu, 2026. Progress is saved only in this browser.</p>
 
+<script src="ads-rosa.js"></script>
+<script src="ads-questions.js"></script>
 <script>
 /* ---------- content ---------- */
 const STEPS = [
@@ -174,32 +224,48 @@ const STEPS = [
   {day:"Day 2", nm:"Prep a discovery call"},
   {day:"Day 3", nm:"Practice with an AI client"},
   {day:"Day 4", nm:"Scenario check"},
-  {day:"Day 5", nm:"Ramp review"}
+  {day:"Day 5", nm:"Manager review"},
+  {day:"Day 7", nm:"Spaced recall"}
 ];
 const TOPICS = [
   {id:"auction", t:"The ad auction",
-   body:"Every search runs a quick auction. Ad position depends on the bid and on ad quality and relevance. Advertisers pay per click, and the cost per click is often below their maximum bid.",
-   pre:{q:"A client says: “If I just bid the most, I’ll always be on top.” What’s accurate?", o:["Yes, the highest bid always wins the top spot","No, position also depends on ad quality and relevance","No, position is random each time"], a:1},
-   chk:{q:"Which two things decide where an ad shows?", o:["Bid and ad quality","Budget and company size","Bid and account age"], a:0, why:"Position comes from the bid together with quality and relevance. A strong ad can beat a higher bid."}},
+   body:"Each search starts a new auction. Both the bid and the quality of the ad matter. A relevant ad that leads to a useful page can outrank an ad with a higher bid.",
+   pre:{q:"A client says, “If I bid the most, I’ll always be on top.” What’s accurate?", o:["Yes, the highest bid always wins the top spot","No, position also depends on ad quality and relevance","No, priority goes to the biggest daily budget"], a:1},
+   chk:{q:"A salon raises its bid but a lower bidder still appears above it. What could explain that?", o:["The other ad better matches the search and leads to a useful page","The other salon bought a larger monthly budget","The other salon launched its account first"], a:0, why:"A stronger match and a useful landing page can outweigh a higher bid."},
+   retry:{q:"Two bike shops bid the same amount. What could help one rank higher?", o:["A more relevant ad and a better landing page","A longer history of buying ads","A larger budget for the month"], a:0, why:"At the same bid, stronger ad quality can improve position."}},
   {id:"match", t:"Keywords and match types",
-   body:"Keywords tell the platform which searches an ad can show for. Broad match reaches related searches, phrase match requires the meaning of the phrase, and exact match stays closest to the keyword. Negative keywords block searches you don’t want.",
-   pre:{q:"A bakery doesn’t want clicks from people searching “bakery jobs”. What helps most?", o:["Raise the bid","Add “jobs” as a negative keyword","Switch every keyword to broad match"], a:1},
-   chk:{q:"Which match type keeps an ad closest to the exact search?", o:["Broad match","Phrase match","Exact match"], a:2, why:"Exact match is the tightest. Broad reaches the most related searches, and phrase sits in between."}},
+   body:"Keywords connect ads to searches. Broad match reaches related searches. Phrase and exact match narrow the meaning. Negative keywords exclude unwanted searches. For example, a repair shop can exclude “manual” to avoid paying for people looking for instructions.",
+   pre:{q:"A bakery wants to stop clicks for “bakery jobs” while keeping searches for cakes. What helps most?", o:["Lower the bid on all bakery searches","Add “jobs” as a negative keyword","Add “bakery jobs” as a phrase match keyword"], a:1},
+   chk:{q:"A piano seller gets clicks for “piano rentals” but only sells instruments. What should the seller change?", o:["Lower the bid for all piano searches","Add “piano rentals” as an exact match keyword","Add “rentals” as a negative keyword"], a:2, why:"Excluding “rentals” filters out renters while keeping potential buyers."},
+   retry:{q:"A soup shop gets clicks for “soup recipes” but wants orders. How can it filter those searches?", o:["Pause every keyword that includes “soup”","Add “soup recipes” as a phrase match keyword","Add “recipes” as a negative keyword"], a:2, why:"Exclude “recipes” to keep reaching customers looking to order soup."}},
   {id:"quality", t:"What makes a quality ad",
-   body:"Quality comes from three signals: how relevant the ad is to the search, how likely people are to click it, and how useful the landing page is. Better quality can lower costs and improve position.",
-   pre:{q:"A client’s ads link to their homepage, not the catering page. What’s the likely effect?", o:["No effect, any page works","Weaker landing page experience and lower quality","Ads stop showing completely"], a:1},
-   chk:{q:"Which is NOT one of the quality signals?", o:["Landing page experience","Expected click-through rate","Number of employees"], a:2, why:"Quality comes from ad relevance, expected click-through and landing page experience. Company size isn’t a factor."}},
+   body:"Ad quality reflects relevance to the search, expected clicks and landing page experience. Follow the link yourself. Can a visitor quickly find what the ad promised and take the next step?",
+   pre:{q:"An ad for catering leads to a homepage where the catering menu is hard to find. Which quality signal suffers most directly?", o:["Expected click-through rate","Landing page experience","Relevance of the ad text to the search"], a:1},
+   chk:{q:"A yoga studio advertises a beginner class. Clicks go to the instructor’s bio. Which change improves the landing page experience?", o:["Include the teacher’s name in the headline","Use a more specific keyword for beginners","Link straight to the beginner schedule and sign-up form"], a:2, why:"The schedule and sign-up form deliver what beginners expect after clicking."},
+   retry:{q:"An ad offers same-day flower delivery. Which destination best fulfills that promise?", o:["The story of the local florist","The full catalogue, sorted by price","Available bouquets with today’s delivery cutoff and checkout"], a:2, why:"A useful landing page lets shoppers find eligible flowers and place the order."}},
   {id:"measure", t:"Measuring results",
-   body:"Conversion tracking records what happens after a click: a call, a form, an order. Return on ad spend (ROAS) is revenue from ads divided by what was spent. Without tracking, a client can’t tell if ads worked.",
-   pre:{q:"A client spent $500 and got $2,000 in tracked catering orders. What is the ROAS?", o:["4:1 (400%)","2:1 (200%)","It can’t be calculated"], a:0},
-   chk:{q:"Why set up conversion tracking before launch?", o:["It’s required to show ads","So the client can see which clicks turned into calls or orders","It lowers the cost per click"], a:1, why:"Tracking connects spend to outcomes. It’s how you prove value at the first check-in."}}
+   body:"Conversion tracking connects clicks to outcomes such as calls, forms and orders. To calculate return on ad spend (ROAS), divide revenue attributed to the ads by ad spend. If $100 in ads brings in $300 in sales, ROAS is 3 to 1, or 300%.",
+   pre:{q:"A client spent $500 and got $2,000 in tracked catering orders. What is the ROAS?", o:["4:1 (400%)","2:1 (200%)","3:1 (300%)"], a:0},
+   chk:{q:"A florist spent $120 on ads and tracked $600 in sales from them. What is the ROAS?", o:["4:1 (400%)","5:1 (500%)","1:5 (20%)"], a:1, why:"$600 divided by $120 is 5. Each dollar spent brought in $5 in sales."},
+   retry:{q:"A shoe store spent $200 on ads and tracked $1,200 in sales from them. What is the ROAS?", o:["1:6 (about 17%)","6:1 (600%)","5:1 (500%)"], a:1, why:"$1,200 in tracked revenue divided by $200 in spend gives a ROAS of 6 to 1."}}
+];
+const PREP_ITEMS = [
+  {name:"Opening question", q:"Rosa has two bakeries and ten minutes to talk. Which question belongs at the top of your plan?",
+   o:["How much have you set aside for local ads this quarter?","What would you most like to grow at the bakeries this quarter?","Which location should we promote first?"],
+   a:1, why:"Let Rosa name the goal so you can plan around it.", hint:["Start with what Rosa wants to accomplish. Budget can come later.","","Check whether location is important to Rosa before choosing a store."]},
+  {name:"What to investigate", q:"If Rosa mentions a drop in phone orders, what should you find out before suggesting a campaign?",
+   o:["Which headline she wants in a new ad","How far she wants the ads to reach","How callers find the bakery and how staff record orders"],
+   a:2, why:"You need to know where orders come from and whether staff can trace them to ads.", hint:["Ad copy comes after you understand how people order.","A radius is a campaign setting. First find out how orders reach the shop.",""]},
+  {name:"Success metric", q:"Suppose Rosa wants more pickup orders from ads. Which number would show whether the ads generated those orders?",
+   o:["Pickup orders traced to the ads","Total orders across both shops","Clicks on the pickup menu"],
+   a:0, why:"Count the intended result and connect it to the source.", hint:["","Total orders include other channels and other types of sales.","A click shows interest. The customer may still leave without ordering."]}
 ];
 const CLIENTS = {
-  bakery:{n:"Neighborhood bakery", d:"Two locations, wants more catering orders",
-    qs:["Which part of the business do you most want to grow in the next 3 months?","How do catering customers find you today?","What happens after someone calls or fills out a form?","What would make a test feel worth it to you?","Have you tried online ads before? What happened?"],
-    obj:["“I tried ads before and wasted money.”","“I don’t have time to manage this.”"],
-    start:"Search campaign on catering terms (phrase and exact match), call tracking on, small daily budget for a 2-week test",
-    metric:"Catering calls and form requests from ads, cost per request"},
+  bakery:{n:"Neighborhood bakery", d:"Rosa’s two shops · your practice call",
+    qs:["Which part of the business do you most want to grow?","How do new customers find you today?","What happens after someone calls or places an order?","How do you know what prompted each order?","Have you tried online ads before? What happened?"],
+    obj:["“I’ve tried ads before. How would this be different?”","“I don’t have time to manage this.”"],
+    start:"Confirm the goal first. Then consider a small search test for one service, with a way to track the result.",
+    metric:"Agree on an outcome, such as orders or qualified calls from ads, and a date to review it."},
   dental:{n:"Family dental clinic", d:"New location, needs new patients",
     qs:["Which services bring the most new patients?","How far will patients travel to you?","Can your front desk handle more calls this month?","What does a new patient bring in over a year?","Which insurance plans do you accept?"],
     obj:["“Patients find us by word of mouth.”","“Ads feel too salesy for healthcare.”"],
@@ -211,231 +277,127 @@ const CLIENTS = {
     start:"Search campaign on best-margin product terms, purchase conversion tracking, ROAS target agreed up front",
     metric:"Revenue from ads, ROAS against the agreed target"}
 };
-/* role-play: Rosa, bakery owner. Each turn: client line, options with trust change and coaching */
-const CALL = [
- {
-  "stage": "Open",
-  "them": "Hi, this is Rosa… sorry, it’s loud in here. I’ve got maybe ten minutes before the lunch pickup rush. What’s this about?",
-  "o": [
-   {
-    "t": "No problem, I’ll keep it short. We’re running a promotion for new advertisers this month: your first $200 in clicks is matched. Want me to walk you through it?",
-    "d": -10,
-    "rep": "Hmm. I get these calls every week. I’m not really looking to buy anything right now.",
-    "c": "A promotion is a pitch before she knows why she’d need it. On a short call, lead with her business."
-   },
-   {
-    "t": "Thanks for squeezing me in, Rosa. I work with a lot of local food businesses. Before I say anything about ads, what part of the business would you most like to grow this year?",
-    "d": 12,
-    "ok": true,
-    "rep": "Oh. Um… honestly? Catering. Office orders. One big order is worth a whole Saturday at the counter.",
-    "c": "An open question about her goals, before any product. That earns the right to recommend later."
-   },
-   {
-    "t": "Thanks for taking the call! I was looking at your reviews, and you have a really loyal following. Have you thought about running ads to reach more people like them?",
-    "d": -4,
-    "rep": "I mean… sure, I’ve thought about it. I’m just not sure it’s worth it for a bakery.",
-    "c": "Friendly and researched, but it’s a yes-or-no question that steers toward ads. An open question gets her talking about her goals."
-   }
-  ]
- },
- {
-  "stage": "Discover",
-  "them": "But catering’s been really slow since the spring. The big office orders just kind of… stopped.",
-  "o": [
-   {
-    "t": "Sounds like a lot of offices went hybrid. Search ads are a great way to get back in front of them. Want me to put together a quick plan?",
-    "d": -8,
-    "rep": "Maybe? I don’t know if that’s the reason. Let’s not get ahead of ourselves.",
-    "c": "You may be right about hybrid work, but you guessed and jumped to a plan. Ask first."
-   },
-   {
-    "t": "Got it. Roughly what do you spend on marketing each month right now?",
-    "d": -3,
-    "rep": "Uh… it changes. Not a lot. Some flyers, the website.",
-    "c": "Budget will matter later. Asked this early, it sounds like you’re sizing her up before you understand the problem."
-   },
-   {
-    "t": "When those orders were coming in, how did new catering customers usually find you?",
-    "d": 10,
-    "ok": true,
-    "rep": "Mostly word of mouth, honestly. Though my manager says some people found us by searching “catering near me”.",
-    "c": "You found the channel and a search behavior. That points to a search campaign."
-   }
-  ]
- },
- {
-  "stage": "Discover",
-  "them": "And when someone does find us online, they usually just call the shop.",
-  "o": [
-   {
-    "t": "And what happens after they call? Who picks up, and is there any way to tell which orders started online?",
-    "d": 10,
-    "ok": true,
-    "rep": "My manager answers. She writes it on the order pad. We don’t really track where people heard about us.",
-    "c": "You found a measurement gap. Call tracking will be part of your recommendation."
-   },
-   {
-    "t": "Perfect, calls are the easiest thing to get more of. Ads can add a click-to-call button right on your listing.",
-    "d": -6,
-    "rep": "Maybe. That’s kind of what the last company said, too.",
-    "c": "True, but it’s a feature pitch. You still don’t know whether she can tell which calls came from online."
-   },
-   {
-    "t": "Do you get many calls that turn out to be the wrong kind of order?",
-    "d": -2,
-    "rep": "Sometimes? People call about birthday cakes, mostly. That’s fine, though.",
-    "c": "A fair question, but it skips what matters for measuring results: whether she knows where orders come from."
-   }
-  ]
- },
- {
-  "stage": "Recommend",
-  "them": "Okay. So what would you actually suggest for us?",
-  "o": [
-   {
-    "t": "Most bakeries your size do best with a package covering search, maps and social, so you’re visible everywhere. It’s about $600 a month.",
-    "d": -10,
-    "rep": "Six hundred a month? That’s… a lot for us.",
-    "c": "“Everywhere” spreads a small budget thin and doesn’t match her one goal."
-   },
-   {
-    "t": "I’d start small: a two-week test on searches like “office catering near me”, with call tracking so you can see exactly which calls came from the ads.",
-    "d": 14,
-    "ok": true,
-    "rep": "Okay, that’s more specific than I expected. What would something like that cost?",
-    "c": "Tailored to her goal, her customers’ searches and her tracking gap. A small test lowers her risk."
-   },
-   {
-    "t": "I’d target the word “bakery” across your whole neighborhood, so you show up for anyone looking for baked goods.",
-    "d": -6,
-    "rep": "Wouldn’t that just get me people looking for one cupcake? That’s not catering.",
-    "c": "Broad and generic. She’d pay for cupcake searches when she wants catering orders."
-   }
-  ]
- },
- {
-  "stage": "Concern",
-  "them": "Look, I’ll be honest. I tried ads two years ago, spent like five hundred dollars, and got nothing. Why would this be any different?",
-  "o": [
-   {
-    "t": "If you start this month, I can get you a 20% credit on your first month, so there’s less risk this time.",
-    "d": -8,
-    "rep": "A discount on something that didn’t work isn’t really a deal.",
-    "c": "A credit lowers the price. Her real risk stays the same: she still couldn’t tell if it worked."
-   },
-   {
-    "t": "Ads work much better now than two years ago. The targeting has gotten a lot smarter.",
-    "d": -6,
-    "rep": "That’s pretty much what they said last time.",
-    "c": "A general promise without evidence. She’s heard it before."
-   },
-   {
-    "t": "That’s fair, and I’d be skeptical too. What did they show you to tell you whether it was working? This time I’d want us to agree on one number up front and look at it together after two weeks.",
-    "d": 14,
-    "ok": true,
-    "rep": "Honestly? Nothing. They sent me a report full of clicks. I didn’t know what any of it meant.",
-    "c": "Empathize, ask, then reduce risk with a clear measure. Her objection became a reason for tracking."
-   }
-  ]
- },
- {
-  "stage": "Next step",
-  "them": "Okay. I’m not saying yes yet. But what would happen next?",
-  "o": [
-   {
-    "t": "How about this: we aim for ten catering calls in two weeks. I’ll set up call tracking with you on Thursday, and we’ll look at the numbers together on the 28th. Fifteen minutes.",
-    "d": 12,
-    "ok": true,
-    "rep": "Thursday works. And ten calls? That’d be a good month for us, never mind two weeks.",
-    "c": "A specific goal, a date and who does what. A clear next step turns a good conversation into pipeline."
-   },
-   {
-    "t": "I’ll send you a proposal by email, and you can let me know when you’ve had a chance to look it over.",
-    "d": -8,
-    "rep": "Sure, send it over.",
-    "c": "Polite, but it leaves the next move to her. Busy owners rarely reply. Agree on a date."
-   },
-   {
-    "t": "Great! I can send the contract over now and we can get you live by Monday.",
-    "d": -10,
-    "rep": "Whoa. I said I’m not saying yes yet.",
-    "c": "She just told you she isn’t ready. Pushing to close loses the trust you built."
-   }
-  ]
- }
-];
-const BANK = [
-  {q:"A client asks why their ad shows below a competitor who bids less. Your best answer?", o:["The competitor is paying for priority placement","Position depends on quality and relevance as well as the bid","The platform rotates positions randomly"], a:1, why:"Ad quality and relevance work together with the bid."},
-  {q:"A florist gets lots of clicks from people searching “free flower clip art”. First fix?", o:["Add “free” and “clip art” as negative keywords","Raise the daily budget","Switch to broad match"], a:0, why:"Negative keywords stop spend on searches that won’t convert."},
-  {q:"A client wants to know if ads are working, but nothing is tracked. What do you propose before launch?", o:["Report clicks and impressions","Set up conversion tracking for calls and forms","Wait a month and see if sales rise"], a:1, why:"Conversion tracking ties spend to real outcomes."},
-  {q:"On a discovery call, the owner says “I don’t have time to manage ads.” Best response?", o:["Ask what a manageable check-in would look like for them","Say ads run themselves","Offer a discount"], a:0, why:"Explore the constraint, then design the plan around it."},
-  {q:"An online shop spent $1,000 and made $3,000 in tracked sales from ads. ROAS?", o:["3:1","1:3","2:1"], a:0, why:"ROAS = revenue ÷ spend = 3,000 ÷ 1,000."},
-  {q:"A dental clinic’s ads link to the homepage. Which quality signal suffers most?", o:["Expected click-through rate","Landing page experience","Ad relevance"], a:1, why:"Sending people to a general page when they searched for one service hurts landing page experience."},
-  {q:"After a strong discovery call, what should you always leave with?", o:["A signed annual contract","A specific next step with a date","A promise to send a brochure"], a:1, why:"A dated next step keeps momentum and gives you a reason to follow up."},
-  {q:"A client with a tight budget wants to “reach everyone”. What do you recommend first?", o:["A focused test on the highest-intent searches","Broad match on generic terms","Display ads everywhere"], a:0, why:"High-intent searches use a small budget where it’s most likely to convert."}
-];
-const BAR = {checks:3, trust:70, assess:4};
-
-/* ---------- state ---------- */
+const BANK = window.AdsQuestions;
+const BAR = {trust:ROSA_GOAL, assess:4};
+const MOVES = ROSA_SKILLS;
+const REQUIRED = ["open","plan","concern","close"];
+const LABEL = {
+  open:"Ask about the goal first", channel:"Find how customers discover the business",
+  tracking:"Check how orders are tracked", plan:"Recommend a measurable test",
+  concern:"Address the concern", close:"Agree on a dated next step",
+  auction:"Ad ranking", match:"Negative keywords", quality:"Landing page relevance", measure:"Return on ad spend"
+};
+const COACH = {
+  open:"Ask the owner what they want to grow before mentioning an ad product.",
+  channel:"Ask how the last few new customers found the business.",
+  tracking:"Trace an enquiry through to an order. Can the owner connect either one to the ad?",
+  plan:"Tie a small trial to the owner’s goal and specify how to measure it.",
+  concern:"Acknowledge the prior experience, ask what was measured and agree on one useful outcome.",
+  close:"Name the owner of the next action and confirm a date together.",
+  auction:"Explain how quality and relevance can offset a lower bid.",
+  match:"Identify the unwanted type of search and exclude the irrelevant term.",
+  quality:"Match the landing page to the exact service the customer searched for.",
+  measure:"Divide tracked sales revenue by ad spend, then explain what each dollar returned."
+};
 const ONCALL = {auction:"“Why is my competitor above me when I bid more?”", match:"“Why am I paying for clicks from job seekers?”", quality:"“What can I improve without raising my budget?”", measure:"“How will I know the ads worked?”"};
-const KEY = "ads-onb-v2";
-const fresh = () => ({i:0, pre:{}, conf:{pre:null, post:null}, useful:null, chk:{}, test:{}, client:null, call:{k:0, trust:28, h:[], done:false, firstOk:0}, note:null, as:{items:null, ans:{}, attempts:0, best:null}, recall:{items:null, ans:{}}});
+// Version 2 blended pre-checks and coached answers. Keep its saved data untouched.
+const KEY = "ads-onb-v3";
+const fresh = () => ({
+  i:0, pre:{}, conf:{pre:null, post:null}, useful:null, chk:{}, test:{},
+  client:null, prep:{ans:{},miss:[]}, call:newCall(), past:[], note:null, noteMiss:false,
+  as:[], recall:[], reviewed:false
+});
 let st = fresh();
-try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && typeof x.i === "number") st = Object.assign(fresh(), x); } catch {}
+try {
+  const x = JSON.parse(localStorage.getItem(KEY));
+  if (x && Number.isInteger(x.i) && x.i >= 0 && x.i < STEPS.length && Array.isArray(x.as) &&
+      Array.isArray(x.recall) && x.prep && x.call && Array.isArray(x.call.h)) st = x;
+} catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
 const $ = id => document.getElementById(id);
 const qa = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const wait = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
 function bump(el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
 const LOCK = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 
 /* ---------- progress rules: each step unlocks when the one before it is done ---------- */
-const known = t => st.pre[t.id] === t.pre.a;                     // tested out in the pre-check
-const topicDone = t => known(t) || st.chk[t.id] === "first" || st.chk[t.id] === "late";
-const firstTry = () => TOPICS.filter(t => known(t) || st.chk[t.id] === "first").length;
+const known = t => st.pre[t.id] === t.pre.a;
+const topicDone = t => known(t) || ["first","late"].includes(st.chk[t.id]);
+const baseline = () => TOPICS.filter(known).length;
+const mastery = () => TOPICS.filter(topicDone).length;
 const NOTE_OK = 0;
+const unique = list => [...new Set(list)];
+const listNames = ids => ids.map(id => LABEL[id]).join(" · ");
+const gaps = call => MOVES.filter((id,i) => call.h.some(([k,j]) => i === k && !CALL[k].o[j].ok));
+const coached = () => unique([...st.past, st.call].flatMap(gaps));
+const question = item => BANK[item.id][item.n];
+const right = item => item.answer === question(item).a;
+const answered = items => items.length > 0 && items.every(item => item.answer != null);
+const firstScore = (items,n) => items.slice(0,n).filter(right).length;
+const passed = (items,id) => items.some(item => item.id === id && right(item));
+// Keep the three-question recall blind until all three choices are recorded.
+const recallMarked = () => st.recall.length>=3 && answered(st.recall.slice(0,3));
+const initialDone = () => st.as.length >= 5 && answered(st.as.slice(0,5));
+const verified = () => st.as.slice(0,5).filter(item => passed(st.as,item.id)).length;
+// Every critical decision and every coached call move needs its own independent evidence.
+// A lone missed product question is checked again during delayed recall.
+function needsCheck(){
+  if (!initialDone()) return [];
+  const needed = unique([...REQUIRED,...coached()]);
+  return needed.filter(id => !passed(st.as,id));
+}
+function recallGaps(){
+  return st.recall.slice(0,3).map(item => item.id).filter(id => !passed(st.recall,id));
+}
 function stepDone(i){
   switch (i) {
-    case 0: return Object.keys(st.pre).length === 4 && st.conf.pre != null;
-    case 1: return TOPICS.every(topicDone);
-    case 2: return !!st.client;
-    case 3: return st.call.done && st.note === NOTE_OK;
-    case 4: return st.as.best != null;
-    case 5: return !!st.recall.items && Object.keys(st.recall.ans).length === st.recall.items.length && st.conf.post != null && st.useful != null;
+    case 0: return TOPICS.every(t => st.pre[t.id] != null) && st.conf.pre != null;
+    case 1: return mastery() === TOPICS.length;
+    case 2: return prepScore() === 3;
+    case 3: return st.call.done && st.call.trust >= BAR.trust && st.note === NOTE_OK;
+    case 4: return initialDone() && verified() >= BAR.assess && !needsCheck().length;
+    case 5: return st.reviewed;
+    case 6: return st.recall.length >= 3 && !recallGaps().length;
   }
   return false;
 }
-const unlocked = i => { for (let j = 0; j < i; j++) if (!stepDone(j)) return false; return true; };
-while (st.i > 0 && !unlocked(st.i)) st.i--;
-
-function readiness(){
-  let p = firstTry() * 5;                                    // 20
-  if (st.client) p += 10;                                    // 30
-  if (st.call.done) p += Math.round(st.call.trust * 0.25);   // 55
-  if (st.note === NOTE_OK) p += 10;                          // 65
-  if (st.as.best != null) p += st.as.best * 5;               // 90
-  if (stepDone(5)) p += 10;                                  // 100
-  return Math.min(100, p);
+const unlocked = i => STEPS.slice(0,i).every((_,j) => stepDone(j));
+const ready = () => unlocked(STEPS.length);
+function status(){
+  if (ready()) return "Ready for a supervised pitch";
+  if ((st.call.done && st.call.trust < BAR.trust) || (initialDone() && !stepDone(4)) ||
+      (recallMarked() && recallGaps().length)) return "Needs practice";
+  if (st.call.done && coached().length && !stepDone(4)) return "Independent check due";
+  if (st.recall.length) return "Recall in progress";
+  if (stepDone(4)) return "Recall due";
+  return "In progress";
 }
 function side(){
-  $("path").innerHTML = STEPS.map((s, i) => {
+  $("path").innerHTML = STEPS.map((s,i) => {
     const done = stepDone(i), open = unlocked(i);
-    return `<button class="pd" data-i="${i}" aria-current="${st.i === i}" ${open ? "" : `disabled aria-disabled="true" title="Finish the step before to unlock this one"`}><span class="dot ${done ? "ok" : ""}">${done ? "✓" : open ? i + 1 : LOCK}</span><span><span class="day">${s.day}${open ? "" : " · Locked"}</span><span class="nm">${s.nm}</span></span></button>`;
+    return `<button class="pd" data-i="${i}" aria-current="${st.i === i}" ${open ? "" : 'disabled title="Finish the previous step to unlock this one"'}><span class="dot ${done ? "ok" : ""}">${done ? "✓" : open ? i+1 : LOCK}</span><span><span class="day">${s.day}${open ? "" : " · Locked"}</span><span class="nm">${s.nm}</span></span></button>`;
   }).join("");
   qa(".pd").forEach(b => b.onclick = () => go(+b.dataset.i));
-  $("rd").style.width = readiness() + "%";
+  const count = STEPS.filter((_,i) => stepDone(i)).length;
+  if (window.innerWidth <= 880) {
+    const here = $("path").querySelector('[aria-current="true"]');
+    $("path").scrollLeft = here.offsetLeft - 14;
+  }
+  $("rd").style.width = (count / STEPS.length * 100) + "%";
+  $("progress").textContent = count + " of " + STEPS.length + " steps";
   $("kpis").innerHTML = [
-    ["Essentials, first try", `${firstTry()} / 4`],
-    ["Call prep", st.client ? "Done" : "–"],
-    ["Client trust", st.call.done ? st.call.trust : "–"],
-    ["CRM note check", st.note === NOTE_OK ? "Done" : "–"],
-    ["Scenario check", st.as.best != null ? `${st.as.best} / 5` : "–"],
-    ["Readiness", readiness() + "%"]
-  ].map(([k, v]) => `<div class="kpi"><span>${k}</span><b>${v}</b></div>`).join("");
+    ["Pre-check", stepDone(0) ? baseline() + " / 4" : "–"],
+    ["Topics mastered", mastery() + " / 4"],
+    ["Bakery plan", prepScore() + " / 3"],
+    ["Client trust", st.call.done ? st.call.trust + " / 100" : "–"],
+    ["CRM note", st.note === NOTE_OK ? "Checked" : "–"],
+    ["Day 4 first attempt", initialDone() ? firstScore(st.as,5) + " / 5" : "–"],
+    ["Recall verified", recallMarked() ? (3-recallGaps().length) + " / 3" : "–"]
+  ].map(([k,v]) => `<div class="kpi"><span>${k}</span><b>${v}</b></div>`).join("") +
+    `<div class="state ${ready() ? "pass" : status()==="Needs practice" ? "attention" : ""}" role="status">${status()}</div>`;
 }
-function go(i){ if (!unlocked(i)) return; if (typeof hush === "function") hush(); st.i = i; save(); render(); window.scrollTo({top:0, behavior: RM ? "auto" : "smooth"}); }
+function go(i){ if (!unlocked(i)) return; if (typeof hush === "function") hush(); st.i = i; render(); save(); const head = $("stage").querySelector("h2"); head.tabIndex = -1; head.focus({preventScroll:true}); if (window.innerWidth <= 880) $("stage").scrollIntoView({block:"start"}); else window.scrollTo({top:0, behavior: RM ? "auto" : "smooth"}); }
 function nav(nextLabel){
   const right = !nextLabel ? "" : stepDone(st.i) ? `<button class="btn primary" id="next">${nextLabel}</button>` : `<span class="lockmsg">${LOCK} Finish this step to unlock the next one</span>`;
   return `<div class="navrow">${st.i > 0 ? `<button class="btn" id="back">Back</button>` : "<span></span>"}${right}</div>`;
@@ -448,55 +410,106 @@ function s0(){
   const answered = Object.keys(st.pre).length;
   $("stage").innerHTML = `
     <div class="label">Day 1 · Start</div>
-    <h2>Welcome to the sales team. Your first pitch is on Day 10.</h2>
-    <p class="lead">New sellers ramp faster when they skip what they already know. Answer four quick questions: any topic you get right is tested out, so you won’t need to study it. Each step unlocks when the one before it is done.</p>
-    <div class="note info"><strong>By the end of this sprint, you will be able to:</strong> answer common client questions about how search ads are ranked, targeted and measured; run a discovery call that ends with a dated next step; check an AI-drafted call note before saving it; and pass a 5-question scenario check at 4 of 5 or better.</div>
-    <div class="part"><h3>Before you start</h3><p style="font-size:15px">How confident are you to run a discovery call with a small business owner today?</p>${scale("confpre", st.conf.pre)}<p class="qnum">1 = not at all · 5 = very confident. You’ll answer again at the end.</p></div>
+    <h2>Welcome to the sales team. Aim for a supervised call on Day 10.</h2>
+    <p class="lead">Answer four questions to find out which topics you can skip. A missed question puts a short lesson on your path. You’ll get another chance to show that skill.</p>
+    <div class="note info"><strong>Your goal</strong> is to discover what a client needs, recommend a measurable test, handle concerns, agree on a dated next step and check the call note. Aim for at least 4 out of 5 on Day 4. You’ll also need to show the critical decisions on your own.</div>
+    <div class="part"><h3>Before you start</h3><p id="pre-prompt" style="font-size:15px">How confident are you about running a discovery call with a small business owner today?</p>${scale("confpre", st.conf.pre)}<p class="qnum">1 = not at all · 5 = very confident. You’ll answer again at the end.</p></div>
     <div class="part"><h3>Pre-check (${answered} of 4)</h3>
-      ${TOPICS.map((t, i) => { const a = st.pre[t.id]; return `<div class="mcard ${a != null ? "done" : ""}"><span class="qnum">${i + 1}. ${esc(t.t)}</span><h4>${esc(t.pre.q)}</h4><div class="opts">${t.pre.o.map((o, j) => `<button class="opt ${a === j ? (j === t.pre.a ? "ok" : "bad") : ""} ${a != null && j === t.pre.a ? "ok" : ""}" data-t="${t.id}" data-j="${j}" ${a != null ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>${a != null ? `<p style="font-size:14px">${a === t.pre.a ? '<span class="tag skip">Tested out</span>' : '<span class="tag learn">Added to your path</span>'}</p>` : ""}</div>`; }).join("")}
+      ${TOPICS.map((t, i) => {
+        const a = st.pre[t.id];
+        return `<div class="mcard ${known(t) ? "done" : ""}">
+          <span class="qnum">${i + 1}. ${esc(t.t)}</span><h4 id="pre-${t.id}">${esc(t.pre.q)}</h4>
+          <div class="opts" role="group" aria-labelledby="pre-${t.id}">${t.pre.o.map((o, j) => `<button class="opt ${a === j ? (known(t) ? "ok" : "bad") : ""}" data-t="${t.id}" data-j="${j}" ${a != null ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>
+          ${a != null ? `<div id="pre-result-${t.id}" tabindex="-1"><span class="tag ${known(t) ? "skip" : "learn"}">${known(t) ? "Correct · Tested out" : "Needs review · Added to your path"}</span></div>` : ""}
+        </div>`;
+      }).join("")}
+      ${answered === TOPICS.length ? `<div class="note info"><strong>Pre-check · ${TOPICS.filter(known).length} / 4</strong> correct before instruction. ${st.conf.pre == null ? "Choose a confidence rating above to continue." : "You’re ready to start your path."}</div>` : ""}
     </div>
     ${nav("Start my path")}`;
-  qa(".opt[data-t]").forEach(b => b.onclick = () => { st.pre[b.dataset.t] = +b.dataset.j; save(); s0(); side(); });
-  qa("#confpre .scale").forEach(b => b.onclick = () => { st.conf.pre = +b.dataset.n; save(); s0(); side(); });
+  $("confpre").setAttribute("aria-labelledby", "pre-prompt");
+  qa(".opt[data-t]").forEach(b => b.onclick = () => {
+    st.pre[b.dataset.t] = +b.dataset.j;
+    save(); s0(); side();
+    $("pre-result-" + b.dataset.t).focus();
+  });
+  qa("#confpre .scale").forEach(b => b.onclick = () => {
+    st.conf.pre = +b.dataset.n;
+    save(); s0(); side();
+    $("confpre").querySelector('[aria-pressed="true"]').focus();
+  });
   wireNav();
 }
 
 /* ---------- 1 essentials: read, then answer with the card hidden ---------- */
 function card(t){
   const c = st.chk[t.id], done = topicDone(t), testing = st.test[t.id] && !done;
-  const head = `<div class="row" style="justify-content:space-between"><h4>${esc(t.t)}</h4>${known(t) ? '<span class="tag skip">Tested out</span>' : done ? '<span class="tag skip">Done</span>' : '<span class="tag learn">Learn</span>'}</div><p class="oncall">On a call: ${ONCALL[t.id]}</p>`;
+  const question = c === "miss" || c === "late" ? t.retry : t.chk;
+  const label = known(t) ? "Tested out" : done ? (c === "late" ? "Learned on retry" : "Learned after study") : "Learn";
+  const head = `<div class="row" style="justify-content:space-between"><h4 id="topic-${t.id}" tabindex="-1">${esc(t.t)}</h4><span class="tag ${done ? "skip" : "learn"}">${label}</span></div><p class="oncall">On a call, a client might ask ${ONCALL[t.id]}</p>`;
   if (known(t)) return `<div class="mcard done">${head}<details><summary>Review the card</summary><p>${esc(t.body)}</p></details></div>`;
-  if (done) return `<div class="mcard done">${head}<p>${esc(t.body)}</p><div class="note">${esc(t.chk.why)}</div></div>`;
-  if (!testing) return `<div class="mcard">${head}<p>${esc(t.body)}</p><div class="row"><button class="btn" data-test="${t.id}">Test me</button>${c === "miss" ? '<span class="qnum">Reread, then try again.</span>' : ""}</div></div>`;
-  return `<div class="mcard">${head}<p class="hiddencard">Card hidden. Answer from memory.</p><p style="font-size:14px;font-weight:700">${esc(t.chk.q)}</p><div class="opts">${t.chk.o.map((o, j) => `<button class="opt" data-c="${t.id}" data-j="${j}">${esc(o)}</button>`).join("")}</div><div id="fb-${t.id}"></div></div>`;
+  if (done) return `<div class="mcard done">${head}<p>${esc(t.body)}</p><div class="note" tabindex="-1" id="fb-${t.id}">Correct. ${esc(question.why)}</div></div>`;
+  if (!testing) return `<div class="mcard">${head}<p>${esc(t.body)}</p><div class="row"><button class="btn" data-test="${t.id}" aria-describedby="topic-${t.id}">Test me</button>${c === "miss" ? '<span class="qnum">Review the card before trying again.</span>' : ""}</div></div>`;
+  return `<div class="mcard">${head}<p class="hiddencard">Card hidden. Answer from memory.</p><p id="question-${t.id}" tabindex="-1" style="font-size:14px;font-weight:700">${esc(question.q)}</p><div class="opts" role="group" aria-labelledby="question-${t.id}">${question.o.map((o, j) => `<button class="opt" data-c="${t.id}" data-j="${j}">${esc(o)}</button>`).join("")}</div><div id="fb-${t.id}" tabindex="-1"></div></div>`;
 }
 function s1(){
+  const prior = TOPICS.filter(known).length, mastered = TOPICS.filter(topicDone).length;
   $("stage").innerHTML = `
     <div class="label">Day 1 · Search ads essentials</div>
     <h2>Four ideas every seller explains on day one</h2>
-    <p class="lead">Topics you got right in the pre-check are tested out. For the others, read the card, then press “Test me”: the card hides and you answer from memory, the way you will on a call.</p>
+    <p class="lead">${mastered === TOPICS.length ? "You’ve covered all four topics. Review any card or move on to call prep." : "Study each topic marked “Learn,” then select “Test me.” The card will disappear while you answer a new question on the same skill."}</p>
+    <div class="note info">Pre-check <strong>${prior} / 4</strong> · Learned after study <strong>${mastered - prior}</strong> · Current mastery <strong>${mastered} / 4</strong></div>
     <div class="cards">${TOPICS.map(card).join("")}</div>
     ${nav("Next: prep a call")}`;
-  qa("[data-test]").forEach(b => b.onclick = () => { st.test[b.dataset.test] = true; save(); s1(); });
+  qa("[data-test]").forEach(b => b.onclick = () => {
+    st.test[b.dataset.test] = true; save(); s1();
+    $("question-" + b.dataset.test).focus();
+  });
   qa(".opt[data-c]").forEach(b => b.onclick = () => {
     const t = TOPICS.find(x => x.id === b.dataset.c), j = +b.dataset.j;
-    if (j === t.chk.a) { st.chk[t.id] = st.chk[t.id] === "miss" ? "late" : "first"; save(); s1(); side(); return; }
+    const retry = st.chk[t.id] === "miss", question = retry ? t.retry : t.chk;
+    st.test[t.id] = false;
+    if (j === question.a) {
+      st.chk[t.id] = retry ? "late" : "first";
+      save(); s1(); side(); $("fb-" + t.id).focus();
+      return;
+    }
     st.chk[t.id] = "miss"; save(); b.classList.add("bad"); bump(b);
     qa(`.opt[data-c="${t.id}"]`).forEach(x => x.disabled = true);
-    $("fb-" + t.id).innerHTML = `<div class="note warn">Not quite. <button class="btn" id="re-${t.id}" style="margin-left:6px;padding:4px 12px">Reopen the card</button></div>`;
-    $("re-" + t.id).onclick = () => { st.test[t.id] = false; save(); s1(); };
-    side();
+    $("fb-" + t.id).innerHTML = `<div class="note warn">Not quite. ${esc(question.why)} <button class="btn" id="re-${t.id}" style="margin-left:6px;padding:4px 12px">Reopen the card</button></div>`;
+    $("re-" + t.id).onclick = () => { s1(); $("topic-" + t.id).focus(); };
+    side(); $("fb-" + t.id).focus();
   });
   wireNav();
 }
 
 /* ---------- 2 call prep job aid ---------- */
+function prepScore(){
+  return PREP_ITEMS.filter((item, i) => st.prep.ans[i] === item.a).length;
+}
+function prepCheck(){
+  const score = prepScore();
+  return `<div class="part"><h3>Plan Rosa’s call · ${score} / ${PREP_ITEMS.length}</h3>
+    <p>Use the planner above. The situations below are possibilities to explore. Let Rosa confirm what actually matters to her.</p>
+    ${PREP_ITEMS.map((item, i) => {
+      const selected = st.prep.ans[i], correct = selected === item.a;
+      return `<div class="mcard ${correct ? "done" : ""}">
+        <span class="qnum">${i + 1}. ${esc(item.name)}</span>
+        <h4 id="prep-${i}">${esc(item.q)}</h4>
+        <div class="opts" role="group" aria-labelledby="prep-${i}">
+          ${item.o.map((option, j) => `<button data-prep="${i}" data-j="${j}" class="opt ${selected === j ? (correct ? "ok" : "bad") : ""}" ${correct || selected === j ? "disabled" : ""}>${esc(option)}</button>`).join("")}
+        </div>
+        ${selected != null ? `<div id="prep-result-${i}" tabindex="-1" class="note ${correct ? "" : "warn"}">${correct ? "Correct. " + esc(item.why) : "Try again. " + esc(item.hint[selected])}</div>` : ""}
+      </div>`;
+    }).join("")}
+    ${score === PREP_ITEMS.length ? '<div class="note">Your plan is ready. Start with Rosa’s goal and adjust your questions to what she tells you.</div>' : '<p class="qnum">Get all three choices right to unlock the call. You can retry just the ones you missed.</p>'}
+  </div>`;
+}
 function s2(){
   const c = st.client ? CLIENTS[st.client] : null;
   $("stage").innerHTML = `
     <div class="label">Day 2 · Workflow aid</div>
     <h2>Prep a discovery call in two minutes</h2>
-    <p class="lead">Choose the type of client you’re calling. The planner gives you the questions, likely concerns, a sensible starting recommendation and the success metric to agree on. Keep it open during the call.</p>
+    <p class="lead">Your practice client is Rosa, a bakery owner. Open the neighborhood bakery planner and use it to make three decisions. You can explore or copy any planner for later calls.</p>
     <div class="pick">${Object.entries(CLIENTS).map(([k, v]) => `<button class="pickb" data-k="${k}" aria-pressed="${st.client === k}"><b>${esc(v.n)}</b><span>${esc(v.d)}</span></button>`).join("")}</div>
     ${c ? `<div class="aid"><div class="hd"><strong>Call planner · ${esc(c.n)}</strong><span style="font-size:13px">Discover → Recommend → Address concerns → Agree next step</span></div>
       <dl><dt>Ask first</dt><dd><ul>${c.qs.map(q => `<li>${esc(q)}</li>`).join("")}</ul></dd>
@@ -505,9 +518,25 @@ function s2(){
       <dt>Agree on</dt><dd>${esc(c.metric)}</dd>
       <dt>Before you hang up</dt><dd>A dated next step and who does what</dd></dl></div>
       <div class="row"><button class="btn" id="copy">Copy planner</button><span id="copied" style="font-size:13.5px;color:var(--muted)" role="status"></span></div>
-      ${st.client !== "bakery" ? `<div class="note info">Your practice call is with a bakery owner. Switch to “Neighborhood bakery” to prep for it.</div>` : ""}` : ""}
+      ${st.client === "bakery" ? prepCheck() : `<div class="note info">${prepScore() === PREP_ITEMS.length ? "You’ve already prepared for Rosa’s call." : "Switch to “Neighborhood bakery” to complete Rosa’s call plan."}</div>`}` : ""}
     ${nav("Next: practice the call")}`;
-  qa(".pickb").forEach(b => b.onclick = () => { st.client = b.dataset.k; save(); s2(); side(); });
+  qa(".pickb").forEach(b => b.onclick = () => {
+    st.client = b.dataset.k; save(); s2(); side();
+    document.querySelector('.pickb[aria-pressed="true"]').focus();
+  });
+  qa("[data-prep]").forEach(b => b.onclick = () => {
+    const i = +b.dataset.prep, j = +b.dataset.j, item = PREP_ITEMS[i];
+    if (st.prep.ans[i] === item.a) return;
+    st.prep.ans[i] = j;
+    if (j !== item.a && !st.prep.miss.includes(i)) st.prep.miss.push(i);
+    save(); s2(); side();
+    const target = j === item.a ? $("prep-result-" + i) : $("prep-" + i);
+    if (j !== item.a) {
+      target.setAttribute("tabindex", "-1");
+      target.setAttribute("aria-describedby", "prep-result-" + i);
+    }
+    target.focus();
+  });
   if ($("copy")) $("copy").onclick = async () => {
     const t = `Call planner: ${c.n}\n\nAsk first:\n${c.qs.map(q => "- " + q).join("\n")}\n\nLikely concerns:\n${c.obj.map(o => "- " + o).join("\n")}\n\nStarting point: ${c.start}\nAgree on: ${c.metric}\nBefore you hang up: a dated next step and who does what`;
     try { await navigator.clipboard.writeText(t); $("copied").textContent = "Copied."; } catch { $("copied").textContent = "Copy isn’t available here. Select the planner text instead."; }
@@ -515,171 +544,330 @@ function s2(){
   wireNav();
 }
 
-/* ---------- Rosa's voice: pre-generated neural TTS clips; plays after the learner's first click ---------- */
-const AUD = new Audio(); AUD.preload = "auto";
-let soundOn = true, onTalk = () => {};
-function say(clip){
-  if (!soundOn) return Promise.resolve();
-  return new Promise(res => {
-    let done = false; const end = () => { if (done) return; done = true; onTalk(false); res(); };
-    AUD.onended = end; AUD.onerror = end; AUD.src = "audio/rosa/" + clip + ".mp3";
-    onTalk(true); AUD.play().catch(end);
-  });
+/* Day 3 uses the same player as the portfolio sample. Only this frame can update the sprint. */
+function tellPlayer(type, details = {}){
+  $("rosa-frame")?.contentWindow.postMessage({type, ...details}, window.origin === "null" ? "*" : window.origin);
 }
-function hush(){ try { AUD.pause(); } catch {} onTalk(false); }
+function hush(){ tellPlayer("rosa:pause"); }
+window.addEventListener("message", event => {
+  const frame = $("rosa-frame"), msg = event.data;
+  if (!frame || event.source !== frame.contentWindow || event.origin !== window.origin || !msg) return;
+  switch (msg.type) {
+    case "rosa:ready":
+      tellPlayer("rosa:resume", {call:st.call, view:st.rosa});
+      break;
+    case "rosa:size":
+      if (Number.isFinite(msg.height) && msg.height > 0) frame.style.height = Math.ceil(msg.height) + "px";
+      break;
+    case "rosa:state": {
+      // Only a new reply can change trust. Replaying a slide and optional drills earn no credit.
+      const c = st.call;
+      if (msg.reply && !recordRosaReply(c, ...msg.reply)) return;
+      const finished = !c.done && c.k === CALL.length && msg.slide === CALL.length + 2;
+      if (finished) c.done = true;
+      st.rosa = {slide:msg.slide, checks:msg.checks, sound:msg.sound};
+      save();
+      if (finished) { afterCall(); side(); }
+      break;
+    }
+    case "rosa:retry":
+      if (!st.call.done || st.call.trust >= BAR.trust) return;
+      st.past.push(st.call);
+      st.call = newCall();
+      st.note = null;
+      st.noteMiss = false;
+      st.rosa = {slide:0, sound:st.rosa?.sound};
+      save(); side(); afterCall();
+      tellPlayer("rosa:resume", {call:st.call, view:st.rosa});
+      frame.scrollIntoView({block:"nearest"});
+      break;
+    case "rosa:note":
+      $("crm-title")?.focus({preventScroll:true});
+      $("after").scrollIntoView({block:"start", behavior:RM ? "auto" : "smooth"});
+      break;
+    case "rosa:focus":
+      if (frame.getBoundingClientRect().top < -24) frame.scrollIntoView({block:"start"});
+      break;
+  }
+});
+
 /* ---------- 3 AI client role-play + note check ---------- */
-const DRAFT = `Call: Rosa Alvarez, bakery owner (2 locations)\nGoal: grow catering orders; slow since spring\nCurrent channel: repeat customers; some search “catering near me”; orders taken by phone, not tracked\nConcern: spent $500 on ads 2 years ago with no measurement\nRecommendation: 2-week search test on catering terms, phrase + exact match, call tracking\nNext step: set up call tracking together Thursday; 15-min review on the 28th`;
+const DRAFT = `Call: Rosa Alvarez, bakery owner (2 locations)\nGoal: grow catering orders; slow since spring\nCurrent channel: mostly word of mouth and some local searches. Staff take orders by phone without recording their source.\nConcern: spent $500 on ads two years ago. Clicks were reported, but orders could not be traced to ads.\nRecommendation: 2-week search test on catering terms with call tracking\nNext step: set up call tracking together Thursday; 15-min review on the 28th`;
 const FIXED = DRAFT.replace("\nNext step:", "\nSuccess metric: 10 catering calls in 2 weeks\nNext step:");
 const NOTE_OPTS = [
   {t:"The success metric you agreed on: 10 catering calls in 2 weeks", fb:"Right. The metric is what you and Rosa will review on the 28th, so it belongs in the note. It’s added above."},
-  {t:"Rosa’s home address", fb:"A home address doesn’t belong in a CRM note, and Rosa never shared it. Look for something you agreed on during the call."},
+  {t:"A daily spending limit of $35", fb:"Rosa asked about cost, but the two of you never settled on a budget. Check which outcome you planned to review."},
   {t:"Nothing. It’s ready to save.", fb:"Look again. One thing you and Rosa agreed on isn’t in the note."}];
 function s3(){
-  const C = st.call;
   $("stage").innerHTML = `
-    <div class="label">Day 3 · Practice with an AI client</div>
-    <h2>Discovery call with Rosa, bakery owner</h2>
-    <p class="lead">Choose what you’d say. Rosa reacts to every choice, her trust changes, and a coach explains each move. Aim to leave with a dated next step and trust of ${BAR.trust} or more, then check the call note AI drafts for you.</p>
-    <div class="call">
-      <div><div class="chat" id="chat"></div><div class="opts" id="replies" style="margin-top:10px"></div></div>
-      <div class="side">
-        <div class="persona"><div class="row"><span class="av" aria-hidden="true">R</span><div><b>Rosa Alvarez</b><br><span style="color:var(--muted)">Owner, two-location bakery</span></div></div>
-          <div>Agreed to a 10-minute call. Has run online ads before.</div></div>
-        <div class="persona"><div class="label">Client trust</div><div class="meter"><i id="tm" style="width:${C.trust}%"></i></div><div class="trust" id="tv">${C.trust} / 100</div></div>
-        <div class="persona"><div class="label">Call stages</div><div class="stagechips" id="chips"></div></div>
-        <button class="btn" id="snd" aria-pressed="${soundOn}" style="font-size:13.5px">${soundOn ? "Rosa’s voice: on" : "Rosa’s voice: off"}</button>
-      </div>
-    </div>
+    <div class="label">Day 3 · Discovery call</div>
+    <h2>Practice with an AI client</h2>
+    <p class="lead">Reach ${BAR.trust} trust with Rosa, then check the CRM note below the call. A corrected reply earns half credit. On Day 4, you’ll try each coached skill with a new client.</p>
+    <iframe id="rosa-frame" name="rosa-day3" title="Discovery call with Rosa, bakery owner" allow="autoplay"></iframe>
     <div id="after"></div>
-    ${nav("Next: scenario check")}`;
-  const chat = $("chat");
-  const add = (cls, who, html) => chat.insertAdjacentHTML("beforeend", `<div class="msg ${cls}">${who ? `<div class="who">${who}</div>` : ""}${html}</div>`);
-  const chips = () => { const names = ["Open","Discover","Recommend","Concern","Next step"]; const cur = C.k < CALL.length ? CALL[C.k].stage : null; $("chips").innerHTML = names.map(n => `<span class="${cur === n ? "on" : (CALL.findIndex(x => x.stage === n) < C.k && cur !== n ? "done" : "")}">${n}</span>`).join(""); };
-  const meter = () => { $("tm").style.width = C.trust + "%"; $("tv").textContent = `${C.trust} / 100`; };
-  for (let k = 0; k <= Math.min(C.k, CALL.length - 1); k++) {
-    add("them", "Rosa", esc(CALL[k].them));
-    C.h.filter(h => h[0] === k).forEach(([, j]) => { const o = CALL[k].o[j]; add("me", "You", esc(o.t)); add("them", "Rosa", esc(o.rep)); add(o.ok ? "coach" : "coach warn", "", `<strong>Coach:</strong> ${esc(o.c)}`); });
-  }
-  chips();
-  $("snd").onclick = () => { soundOn = !soundOn; if (!soundOn) hush(); $("snd").setAttribute("aria-pressed", soundOn); $("snd").textContent = soundOn ? "Rosa’s voice: on" : "Rosa’s voice: off"; };
-  let busy = false;
-  if (!C.h.length && C.k === 0 && !C.done) say("m0");
-  const show = () => {
-    if (C.k >= CALL.length) { $("replies").innerHTML = ""; return; }
-    const tried = C.h.filter(h => h[0] === C.k).map(h => h[1]);
-    $("replies").innerHTML = CALL[C.k].o.map((o, j) => `<button class="opt" data-j="${j}" ${tried.includes(j) ? "disabled style=\"opacity:.45;text-decoration:line-through\"" : ""}>${esc(o.t)}</button>`).join("");
-    qa("#replies .opt").forEach(b => b.onclick = () => pick(+b.dataset.j));
-  };
-  const pick = async j => {
-    if (busy) return; busy = true;
-    const k = C.k, o = CALL[k].o[j];
-    const first = !C.h.some(h => h[0] === k);
-    // Trust starts at 28 (a perfect call ends at 100); the best reply earns half points after a miss
-    C.h.push([k, j]); C.trust = Math.max(0, Math.min(100, C.trust + (o.ok && !first ? Math.floor(o.d / 2) : o.d)));
-    if (o.ok && first) C.firstOk++;
-    hush(); $("replies").innerHTML = ""; add("me", "You", esc(o.t)); await wait(500);
-    add("them", "Rosa", esc(o.rep)); add(o.ok ? "coach" : "coach warn", "", `<strong>Coach:</strong> ${esc(o.c)}${o.ok ? "" : " Try a different reply."}`);
-    meter(); await say(`m${k}-o${j}`);
-    if (o.ok) { C.k++; if (C.k < CALL.length) { await wait(400); add("them", "Rosa", esc(CALL[C.k].them)); say("m" + C.k); } else { C.done = true; } }
-    save(); chips(); side(); busy = false;
-    if (C.done) { s3(); return; }
-    show();
-  };
-  show();
-  if (C.done) {
-    const pass = C.trust >= BAR.trust, ok = st.note === NOTE_OK;
-    $("after").innerHTML = `<div class="note ${pass ? "" : "warn"}"><strong>Call complete.</strong> Trust ${C.trust} / 100 (bar: ${BAR.trust}). Best move on the first try in ${C.firstOk} of ${CALL.length} moments. ${pass ? "" : "Consider replaying the call and asking before recommending."}</div>
-      <div class="part"><h3>Check the AI-drafted CRM note</h3><p style="font-size:15px">AI drafted this note from your call. Before you save it, what’s missing?</p>
-      <div class="crm">${esc(ok ? FIXED : DRAFT)}</div>
-      <div class="opts">${NOTE_OPTS.map((o, j) => `<button class="opt ${ok && j === NOTE_OK ? "ok" : ""}" data-n="${j}" ${ok ? "disabled" : ""}>${esc(o.t)}</button>`).join("")}</div>
-      <div id="nfb">${ok ? `<div class="note">${esc(NOTE_OPTS[0].fb)}</div>` : ""}</div>
-      <div class="row">${ok ? '<button class="btn" id="copyn">Copy note</button>' : ""}<button class="btn" id="replay">Replay the call</button><span id="cn" style="font-size:13.5px;color:var(--muted)" role="status"></span></div></div>`;
-    qa("[data-n]").forEach(b => b.onclick = () => {
-      const j = +b.dataset.n;
-      if (j === NOTE_OK) { st.note = NOTE_OK; save(); s3(); side(); return; }
-      b.classList.add("bad"); b.disabled = true; bump(b); $("nfb").innerHTML = `<div class="note warn">${esc(NOTE_OPTS[j].fb)}</div>`;
-    });
-    if ($("copyn")) $("copyn").onclick = async () => { try { await navigator.clipboard.writeText(FIXED); $("cn").textContent = "Copied."; } catch { $("cn").textContent = "Copy isn’t available here."; } };
-    $("replay").onclick = () => { st.call = {k:0, trust:28, h:[], done:false, firstOk:0}; st.note = null; save(); s3(); side(); };
-  }
-  wireNav();
+    <div id="call-nav"></div>`;
+  const frame = $("rosa-frame");
+  frame.src="ads-seller-scenario.html#sprint";
+  afterCall();
 }
 
-/* ---------- 4 scenario check ---------- */
-function draw(){ const idx = BANK.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; } return idx.slice(0, 5); }
-function s4(){
-  const A = st.as;
-  if (!A.items) { A.items = draw(); A.ans = {}; save(); }
-  const done = Object.keys(A.ans).length === 5;
-  const score = A.items.filter(i => A.ans[i] === BANK[i].a).length;
-  $("stage").innerHTML = `
-    <div class="label">Day 4 · Scenario check</div>
-    <h2>Five client moments, no hints</h2>
-    <p class="lead">Each question is a situation you’ll face in your first month. Pass at ${BAR.assess} of 5. A retry draws a different set from the question bank.</p>
-    ${A.items.map((i, n) => { const q = BANK[i], a = A.ans[i]; return `<div class="mcard ${a != null ? (a === q.a ? "done" : "") : ""}"><span class="qnum">Question ${n + 1} of 5</span><h4>${esc(q.q)}</h4><div class="opts">${q.o.map((o, j) => `<button class="opt ${a != null ? (j === q.a ? "ok" : (a === j ? "bad" : "")) : ""}" data-i="${i}" data-j="${j}" ${a != null ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>${a != null ? `<div class="note ${a === q.a ? "" : "warn"}">${esc(q.why)}</div>` : ""}</div>`; }).join("")}
-    ${done ? `<div class="row"><span class="score">${score} / 5</span><span>${score >= BAR.assess ? "Passed. You met the proficiency bar." : `Not yet. You need ${BAR.assess} of 5.`}</span><button class="btn" id="retry">Retry with new questions</button></div>` : ""}
-    ${nav("Next: ramp review")}`;
-  qa(".opt[data-i]").forEach(b => b.onclick = () => {
-    A.ans[b.dataset.i] = +b.dataset.j;
-    if (Object.keys(A.ans).length === 5) { A.attempts++; const sc = A.items.filter(i => A.ans[i] === BANK[i].a).length; A.best = Math.max(A.best ?? 0, sc); }
-    save(); s4(); side();
+function transcript(){
+  return `<details class="history"><summary>Review your conversation with Rosa</summary>
+    ${CALL.map((q,k) => `<div class="decision"><b>${k+1} · ${esc(q.stage)}</b><div><b>Rosa</b> · ${esc(q.them)}</div>
+      ${st.call.h.filter(([i]) => i === k).map(([,j]) => `<div><b>You</b> · ${esc(q.o[j].t)}</div>
+      <div><b>Rosa</b> · ${esc(q.o[j].rep)}</div>`).join("")}</div>`).join("")}
+  </details>`;
+}
+
+function afterCall(){
+  const C = st.call, pass = C.done && C.trust >= BAR.trust, ok = st.note === NOTE_OK;
+  $("call-nav").innerHTML = nav(pass ? "Next: scenario check" : "");
+  wireNav();
+  $("after").innerHTML = "";
+  if (!C.done) return;
+  if (!pass) {
+    $("after").innerHTML = `<div class="note warn"><strong>Replay the call to reach ${BAR.trust} trust.</strong> ${esc(COACH[gaps(C).at(-1)])}</div>${transcript()}`;
+    return;
+  }
+  $("after").innerHTML = `<section class="part">
+    <h3 id="crm-title" tabindex="-1">Check the AI-drafted CRM note</h3>
+    <p>Compare this draft with what you and Rosa agreed on. Which detail is missing?</p>
+    ${transcript()}
+    <div class="crm">${esc(ok ? FIXED : DRAFT)}</div>
+    <div class="opts">${NOTE_OPTS.map((o,j) => `<button class="opt ${ok && j === NOTE_OK ? "ok" : ""}" data-note="${j}" ${ok ? "disabled" : ""}>${esc(o.t)}</button>`).join("")}</div>
+    <div id="nfb" role="status">${ok ? `<div class="note">${esc(NOTE_OPTS[NOTE_OK].fb)}</div>` : ""}</div>
+    ${ok ? '<div class="row"><button class="btn" id="copyn">Copy note</button><span id="cn" role="status"></span></div>' : ""}
+  </section>`;
+  qa("[data-note]").forEach(b => b.onclick = () => {
+    const j = +b.dataset.note;
+    if (j === NOTE_OK) {
+      st.note = NOTE_OK; save(); afterCall(); side(); $("next").focus(); return;
+    }
+    st.noteMiss = true; save();
+    b.classList.add("bad"); b.disabled = true; bump(b);
+    $("nfb").innerHTML = `<div class="note warn">${esc(NOTE_OPTS[j].fb)}</div>`;
   });
-  if ($("retry")) $("retry").onclick = () => { const prev = new Set(A.items); let nx = draw(), tries = 0; while (nx.filter(x => prev.has(x)).length > 2 && tries++ < 50) nx = draw(); A.items = nx; A.ans = {}; save(); s4(); };
-  wireNav();
+  if ($("copyn")) $("copyn").onclick = async () => {
+    try { await navigator.clipboard.writeText(FIXED); $("cn").textContent = "Copied."; }
+    catch { $("cn").textContent = "Select the note above to copy it."; }
+  };
 }
 
-/* ---------- 5 ramp review: spaced recall, reflection, milestones ---------- */
-function s5(){
-  const C = st.call, A = st.as, R = st.recall;
-  if (!R.items) {
-    const weak = TOPICS.filter(t => !(known(t) || st.chk[t.id] === "first")).map(t => t.id);
-    const rest = TOPICS.map(t => t.id).filter(id => !weak.includes(id)).sort(() => Math.random() - .5);
-    R.items = [...weak, ...rest].slice(0, 2); R.ans = {}; save();
+function breakdown(manager){
+  const misses = gaps(st.call);
+  return `<div class="moves">${MOVES.map((id,i) => {
+    const retry = misses.includes(id), earlier = coached().includes(id) && !retry;
+    const checked = passed(st.as,id);
+    const again = st.as.some(a=>a.id===id && a.answer!=null && !right(a));
+    return `<div class="move ${retry || earlier ? "coached" : ""}">
+      <span class="num">${i+1}</span><div><b>${LABEL[id]}</b>
+      <small>${retry ? "Coached retry" : earlier ? "Correct on replay" : "Correct first try"}${manager && checked ? (again ? " · Recheck passed" : " · Verified on Day 4") : ""}</small></div></div>`;
+  }).join("")}</div>`;
+}
+
+// Each independent decision has an immutable prompt and an answer. Follow-ups
+// append to the record, so mastering a skill never rewrites the first attempt.
+function issue(items,id){
+  const used = [...st.as,...st.recall].filter(x=>x.id===id).map(x=>x.n);
+  const indices = BANK[id].map((_,i)=>i).filter(i=>!used.includes(i));
+  if (!indices.length) return false;
+  items.push({id,n:indices[Math.floor(Math.random()*indices.length)],answer:null});
+  return true;
+}
+const topicsToPractice = () => TOPICS.filter(t=>!known(t))
+  .sort((a,b)=>Number(st.chk[b.id]==="late")-Number(st.chk[a.id]==="late"))
+  .map(t=>t.id);
+function startQuiz(){
+  const topic = topicsToPractice()[0] || TOPICS[Math.floor(Math.random()*TOPICS.length)].id;
+  for (const id of [...REQUIRED,topic]) issue(st.as,id);
+  save();
+}
+function startRecall(){
+  const product = st.as[4].id;
+  const missedQuiz = st.as.filter(x=>!right(x)).map(x=>x.id);
+  const order = unique([
+    ...(!passed(st.as,product) ? [product] : []),
+    ...coached().slice().reverse(), ...missedQuiz, ...topicsToPractice(),
+    product, "close","concern","plan","open","match","quality","auction","measure"
+  ]);
+  // Include an applied ad topic and a sales move in each three-item set.
+  const ad = order.find(id=>!MOVES.includes(id));
+  const move = order.find(id=>MOVES.includes(id));
+  const ids = unique([ad, move, ...order]);
+  for (const id of ids) {
+    if (st.recall.length === 3) break;
+    issue(st.recall,id);
   }
-  const recallRight = R.items.filter(id => R.ans[id] === TOPICS.find(t => t.id === id).chk.a).length;
-  const recallDone = Object.keys(R.ans).length === R.items.length;
-  const met = [firstTry() >= BAR.checks, !!st.client, C.done && C.trust >= BAR.trust, st.note === NOTE_OK, A.best != null && A.best >= BAR.assess, recallDone && recallRight === R.items.length];
-  const all = met.every(Boolean);
-  const weakNames = TOPICS.filter(t => !(known(t) || st.chk[t.id] === "first")).map(t => t.t);
+  save();
+}
+function reviewAnswers(items){
+  return `<details class="history"><summary>Review your decisions (${items.length})</summary>
+    ${items.map((item,i)=>{
+      const q = question(item);
+      return `<div class="decision"><b>${i+1}. ${LABEL[item.id]} · ${right(item) ? "Correct" : "Missed"}</b>
+        <p>${esc(q.q)}</p><p><strong>You chose</strong> · ${esc(q.o[item.answer])}</p>
+        ${right(item) ? "" : `<p><strong>Best choice</strong> · ${esc(q.o[q.a])}</p>`}
+        <p>${esc(q.why)}</p></div>`;
+    }).join("")}</details>`;
+}
+function checkScreen(recall){
+  const items = recall ? st.recall : st.as;
+  const total = recall ? 3 : 5;
+  const initial = items.length === total;
+  const current = items.findIndex(x=>x.answer==null);
+  const item = items[current];
+  const title = recall ? "Day 7 · Spaced recall" : "Day 4 · Scenario check";
+  const rules = recall
+    ? "Apply three skills with different clients. Verify all three to finish. You can retry a missed skill with another client."
+    : "Answer five questions without hints. You need 4 of 5, including all four sales decisions. Any move that needed coaching also gets an independent check.";
+  if (item) {
+    const q = question(item);
+    $("stage").innerHTML = `<div class="label">${title}</div>
+      <h2>${initial ? (recall ? "Back on the sales floor" : "Five client decisions") : "Try another client"}</h2>
+      <p class="lead">${initial ? rules : "Choose the best response on your own. Your earlier results stay on record."}</p>
+      <div class="teststrip">${initial ? `Question ${current+1} of ${total}` : "Independent follow-up"}
+        <span class="pips" aria-hidden="true">${items.slice(0,total).map((_,i)=>`<i class="${i<current ? "filled" : ""}"></i>`).join("")}</span></div>
+      <div class="mcard question"><h3 id="question" tabindex="-1">${esc(q.q)}</h3>
+        <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-answer="${j}"><span aria-hidden="true">${"ABC"[j]}</span>${esc(o)}</button>`).join("")}</div>
+      </div><p class="qnum">Your selection is final for this question. Feedback follows the last decision.</p>
+      ${nav("")}`;
+    qa("[data-answer]").forEach(b=>b.onclick=()=>{
+      if (item.answer!=null) return;
+      item.answer = +b.dataset.answer;
+      save();
+      render();
+      ($("question") || $("outcome")).focus();
+    });
+    wireNav();
+    return;
+  }
+  const remaining = recall ? recallGaps() : needsCheck();
+  const complete = stepDone(recall ? 6 : 4);
+  const count = recall ? 3-remaining.length : verified();
+  const latest = items.at(-1);
+  const first = firstScore(items,total);
+  const headline = complete ? (recall ? "Ready for a supervised pitch" : "Scenario check passed") : "More practice needed";
+  const outstanding = remaining[0];
+  const missedEarlier = items.filter(x=>x.id===outstanding && !right(x)).at(-1);
+  const nextAvailable = outstanding && [...st.as,...st.recall].filter(x=>x.id===outstanding).length < BANK[outstanding].length;
+  $("stage").innerHTML = `<div class="label">${title}</div>
+    <h2 id="outcome" tabindex="-1">${headline}</h2>
+    <div class="duo">
+      <div><b>${first} / ${total}</b>First attempt</div>
+      <div><b>${count} / ${total}</b>${recall ? "Recall skills verified" : "Core skills verified"}</div>
+    </div>
+    ${!initial ? `<div class="note ${right(latest) ? "" : "warn"}"><strong>${LABEL[latest.id]} · ${right(latest) ? "Verified" : "Try again"}</strong><br>${esc(question(latest).why)}</div>` : ""}
+    ${complete ? (recall
+      ? `<p class="lead">You’ve demonstrated the required skills in the sprint. Ask your manager to shadow your first live call and review the CRM note together.</p>
+         ${managerReport()}`
+      : `<div class="note">You verified all four sales decisions${coached().length ? " and every coached move" : ""}. ${count<5 ? "You’ll revisit "+LABEL[items[4].id].toLowerCase()+" in the Day 7 check." : "Review the results with your manager."}</div>`)
+     : `<div class="note warn outstanding"><b>Still to verify</b><br>${listNames(remaining)}</div>
+        <p>${esc(COACH[outstanding])} ${missedEarlier && (initial || missedEarlier !== latest) ? esc(question(missedEarlier).why) : ""}</p>
+        ${nextAvailable ? '<div><button class="btn primary" id="recheck">Try a different client</button></div>'
+          : '<div class="note info">You’ve used all four cases for this skill. Ask your manager to observe a fresh example before a live pitch. You can print this record for your conversation.</div><div class="row"><button class="btn print" id="print">Print record</button><button class="btn" id="reset">Start a new sprint</button></div>'}`}
+    ${reviewAnswers(items)}
+    ${recall && complete ? '<div class="row"><button class="btn" id="reset">Start over</button></div>' : ""}
+    ${nav(recall ? "" : "Next: ramp review")}`;
+  if ($("recheck")) $("recheck").onclick=()=>{
+    if (issue(items,outstanding)) { save(); render(); $("question").focus(); }
+  };
+  wireNav();
+}
+function s4(){
+  if (!st.as.length) startQuiz();
+  checkScreen(false);
+}
+function s6(){
+  if (!st.recall.length) startRecall();
+  checkScreen(true);
+}
+
+function managerReport(){
+  const C = st.call;
+  const misses = unique([
+    ...(recallMarked() ? st.recall.filter(x=>x.answer!=null && !right(x)).map(x=>x.id) : []),
+    ...st.as.filter(x=>!right(x)).map(x=>x.id),
+    ...coached().slice().reverse(), ...topicsToPractice()
+  ]);
+  const strong = MOVES.filter(id=>!coached().includes(id) && passed(st.as,id) && !misses.includes(id));
+  const next = misses.filter(id=>!recallMarked() || !passed(st.recall,id));
+  const focus = unique([...next,...misses]).slice(0,2);
+  const prepMiss = st.prep.miss.map(i=>PREP_ITEMS[i].name);
+  const history = [...st.past,C].map(c=>c.trust).join(" → ");
+  return `<section class="part">
+    <div class="row reporttitle"><h3>Manager review</h3><button class="btn print" id="print">Print summary</button></div>
+    <p class="note ${ready() ? "" : "info"}"><b>${status()}</b> · ${ready() ? "Observe the first call and review the CRM note before considering solo calls." : "Review the call now. The seller still needs to pass the Day 7 check."}</p>
+    <div class="ramp">
+      <div><b>Essentials</b>${baseline()}/4 before study · ${mastery()}/4 mastered</div>
+      <div><b>Bakery plan</b>${prepScore()}/3 · ${3-prepMiss.length} first try</div>
+      <div><b>Trust by run</b>${history} · goal 70</div>
+      <div><b>CRM note</b>Metric restored${st.noteMiss ? " after feedback" : " on first try"}</div>
+      <div><b>Day 4</b>${firstScore(st.as,5)}/5 initially · ${verified()}/5 verified</div>
+      <div><b>Day 7</b>${recallMarked() ? (3-recallGaps().length)+"/3 verified" : st.recall.length ? "In progress" : "Due in two days"}</div>
+    </div>
+    ${topicsToPractice().length ? `<p class="tip">Learned after study · ${listNames(topicsToPractice())}</p>` : ""}
+    ${prepMiss.length ? `<p class="tip">Plan revised · ${prepMiss.join(" · ")}</p>` : ""}
+    <h3>Rosa’s call · ${C.firstOk} of 6 correct first try on ${st.past.length ? "the latest" : "this"} run</h3>
+    ${breakdown(true)}
+    ${st.past.length ? `<p class="tip">Earlier runs needed coaching on ${listNames(unique(st.past.flatMap(gaps)))}.</p>` : ""}
+    <h3>Coaching for the live call</h3>
+    ${strong.length ? `<p>Demonstrated on the first try with Rosa and another client · ${listNames(strong)}</p>` : ""}
+    ${focus.length ? focus.map(id=>`<p class="tip"><b>${LABEL[id]}</b> · ${COACH[id]}</p>`).join("") :
+      "<p>Ask the seller to explain the plan in their own words and respond to an unexpected concern.</p>"}
+    <p>On Day 10, use the <a href="../kit/sales/first-call-rubric.md" target="_blank" rel="noopener">first-call rubric</a> to observe the call. Allow 15 minutes afterward for feedback and one practice goal.</p>
+  </section>`;
+}
+function s5(){
   $("stage").innerHTML = `
     <div class="label">Day 5 · Ramp review</div>
-    <h2>${all ? "You’re ready for your first live pitch." : "Almost there. Here’s where you stand."}</h2>
-    <p class="lead">Finish the recall and the two ratings below. Your manager sees the same milestones, so “ready” means the same thing for every new seller.</p>
-    <div class="part"><h3>Day 7 · Spaced recall</h3><p style="font-size:15px">In a real rollout these arrive two days later, with no cards to look at. Topics you found hardest come first.</p>
-      ${R.items.map((id, n) => { const t = TOPICS.find(x => x.id === id), a = R.ans[id]; return `<div class="mcard ${a != null && a === t.chk.a ? "done" : ""}"><span class="qnum">Recall ${n + 1} of ${R.items.length} · ${esc(t.t)}</span><h4>${esc(t.chk.q)}</h4><div class="opts">${t.chk.o.map((o, j) => `<button class="opt ${a != null ? (j === t.chk.a ? "ok" : (a === j ? "bad" : "")) : ""}" data-r="${id}" data-j="${j}" ${a != null ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>${a != null ? `<div class="note ${a === t.chk.a ? "" : "warn"}">${esc(t.chk.why)}</div>` : ""}</div>`; }).join("")}</div>
-    <div class="part"><h3>Two quick ratings</h3>
-      <p style="font-size:15px">How confident are you now to run a discovery call with a small business owner?</p>${scale("confpost", st.conf.post)}
-      ${st.conf.post != null ? `<p class="qnum">Confidence: ${st.conf.pre ?? "–"} at the start → ${st.conf.post} now</p>` : ""}
-      <p style="font-size:15px;margin-top:8px">How useful was the call planner for preparing your call?</p>${scale("useful", st.useful)}<p class="qnum">1 = not useful · 5 = very useful</p></div>
-    <div class="part"><h3>Milestones</h3><div class="ramp">
-      <div class="${met[0] ? "met" : ""}"><b>Essentials</b>${firstTry()} / 4 right on the first try (bar: ${BAR.checks})</div>
-      <div class="${met[1] ? "met" : ""}"><b>Call prep</b>${st.client ? "Planner used" : "Not started"}</div>
-      <div class="${met[2] ? "met" : ""}"><b>AI client call</b>${C.done ? `Trust ${C.trust} (bar: ${BAR.trust})` : "Not finished"}</div>
-      <div class="${met[3] ? "met" : ""}"><b>CRM note check</b>${st.note === NOTE_OK ? "Missing detail found" : "Not done"}</div>
-      <div class="${met[4] ? "met" : ""}"><b>Scenario check</b>${A.best != null ? `Best ${A.best} / 5 (bar: ${BAR.assess})` : "Not taken"}</div>
-      <div class="${met[5] ? "met" : ""}"><b>Spaced recall</b>${recallDone ? `${recallRight} / ${R.items.length}` : "Not finished"}</div>
+    <h2>Bring this summary to your manager</h2>
+    <p class="lead">Choose one skill to rehearse together. To share your results, print the summary or save it as a PDF.</p>
+    ${managerReport()}
+    <div class="part survey"><h3>Two optional ratings</h3>
+      <p id="confidence-label">How confident are you about leading a discovery call now?</p>${scale("confpost",st.conf.post)}
+      <p class="qnum">1 = not at all · 5 = very confident. You chose ${st.conf.pre} on Day 1.</p>
+      <p id="usefulness-label">How useful was the planner for preparing your call?</p>${scale("useful",st.useful)}
+      <p class="qnum">1 = not useful · 5 = very useful. Neither rating affects readiness.</p>
     </div>
-    <div class="ramp" style="margin-top:10px"><div class="open" style="grid-column:1/-1"><b>Day 10 · First live pitch</b>Shadowed by your manager, rated with the first-call rubric on the same call stages, then a 15-minute debrief.</div></div></div>
-    <div class="part"><h3>Suggested focus for your manager 1:1</h3>
-      <p style="font-size:15px">${weakNames.length ? `Topics that took more than one try: ${esc(weakNames.join(", "))}.` : "Every essentials topic was right on the first try."} ${C.done && C.firstOk < CALL.length ? `In the call, the best move came on the first try in ${C.firstOk} of ${CALL.length} moments. Practice the stages you replayed.` : ""}</p></div>
-    <div class="part"><h3>How we’ll know onboarding works</h3>
-      <table><thead><tr><th>Level</th><th>Measure</th><th>When</th></tr></thead><tbody>
-        <tr><td>Reaction</td><td>Confidence before and after; usefulness of the call planner (both on this page)</td><td>Day 1 and Day 5</td></tr>
-        <tr><td>Learning</td><td>First-try essentials, call trust, note check, scenario score, spaced recall against the bars above</td><td>Days 1–7</td></tr>
-        <tr><td>Behavior</td><td>Manager rating of the first live pitch with the first-call rubric</td><td>Day 10</td></tr>
-        <tr><td>Results</td><td>Days to first qualified pitch and first closed deal, compared with the previous cohort</td><td>Days 10–60</td></tr>
-      </tbody></table></div>
-    <div class="row"><button class="btn" id="reset">Start over</button></div>
-    ${nav("")}`;
-  qa("[data-r]").forEach(b => b.onclick = () => { R.ans[b.dataset.r] = +b.dataset.j; save(); s5(); side(); });
-  qa("#confpost .scale").forEach(b => b.onclick = () => { st.conf.post = +b.dataset.n; save(); s5(); side(); });
-  qa("#useful .scale").forEach(b => b.onclick = () => { st.useful = +b.dataset.n; save(); s5(); side(); });
-  $("reset").onclick = () => { st = fresh(); save(); render(); window.scrollTo({top:0}); };
+    <div class="note info"><strong>Day 7 · Spaced recall</strong><br>${st.recall.length ? (ready() ? "All three recall skills are verified. You can revisit your answers." : "Continue your saved recall check.") : "In a live rollout, come back in two days. You can try the follow-up now in this demo."}</div>
+    <div class="navrow"><button class="btn" id="back">Back</button><button class="btn primary" id="recall">Open Day 7 recall</button></div>`;
+  for (const [id,label] of [["confpost","confidence-label"],["useful","usefulness-label"]]) {
+    $(id).setAttribute("aria-labelledby",label);
+    qa("#"+id+" .scale").forEach(b=>b.onclick=()=>{
+      if (id==="confpost") st.conf.post=+b.dataset.n;
+      else st.useful=+b.dataset.n;
+      qa("#"+id+" .scale").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+      save();
+    });
+  }
+  $("recall").onclick = () => { st.reviewed=true; go(6); };
   wireNav();
 }
-
-function render(){ side(); [s0, s1, s2, s3, s4, s5][st.i](); }
+function render(){
+  side();
+  [s0,s1,s2,s3,s4,s5,s6][st.i]();
+  if ($("print")) $("print").onclick=()=>window.print();
+  if ($("reset")) $("reset").onclick=()=>{
+    if (!confirm("Start over and clear this sprint’s saved answers in this browser?")) return;
+    st=fresh();
+    go(0);
+  };
+}
+while(st.i>0 && !unlocked(st.i)) st.i--;
 render();
+// The embedded sprint and the full-screen page use the same saved learner record.
+// Reload the latest record on a change from another tab so stale pages cannot undo it.
+window.addEventListener("storage", event => {
+  if (event.key !== KEY || !event.newValue) return;
+  let latest;
+  try { latest = JSON.parse(event.newValue); } catch { return; }
+  if (!Array.isArray(latest.as) || !Array.isArray(latest.recall) || !latest.call || !latest.prep ||
+      !Number.isInteger(latest.i) || latest.i < 0 || latest.i >= STEPS.length) return;
+  hush();
+  st = latest;
+  while (st.i>0 && !unlocked(st.i)) st.i--;
+  render();
+});
 </script>
 </body>
 </html>

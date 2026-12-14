@@ -1,22 +1,34 @@
 # Scenario drafting prompt
 
-A prompt for drafting scenario check items with Claude. The item bank in the demo was drafted with Claude; every item goes through the review steps below before it is used with new hires.
+Use this prompt to draft parallel questions for the onboarding sprint. The full bank contains four examples for each of ten skills.
 
 ## Prompt
 
-You are helping an instructional designer write scenario-based check questions for new small-business ads sellers.
+Write four short, multiple-choice situations for each skill in the table. The learner is a new seller helping small businesses advertise on a fictional search platform. Each question should ask the seller to make one decision without hints.
 
-Write 10 multiple-choice questions. Each one:
-- Starts from a realistic client moment in the first month (a call, an email, a dashboard).
-- Tests one of these objectives: explain how ads are ranked; fix wasted spend with keywords or match types; propose measurement before launch; handle a concern without discounting; leave a call with a dated next step.
-- Has 3 options: one best answer and two believable mistakes new sellers actually make.
-- Includes a one-sentence explanation of why the best answer is right.
-- Uses only general search advertising concepts. Do not mention real ad platforms, real prices or real results.
+| Skill | Decision to test |
+|---|---|
+| Open | Ask about the owner’s goal before recommending a product. |
+| Channel | Find out how customers discover the business. |
+| Tracking | Identify how the business connects a call, order or form to an ad. |
+| Recommend | Choose a small, measurable test tied to the owner’s goal. |
+| Concern | Acknowledge a concern and propose a way to measure progress without offering a discount. |
+| Next step | Agree on a specific date, action and owner. |
+| Ad auction | Explain why a higher bid alone cannot guarantee a higher position. |
+| Negative keywords | Block an unwanted type of search while keeping useful traffic. |
+| Ad quality | Match the landing page to what the customer searched for. |
+| Measuring results | Calculate return on ad spend from tracked revenue and ad spend. |
 
-Return a table: objective, scenario, options, best answer, explanation.
+Use a different business, client statement or set of numbers for each example. Keep the decision and difficulty comparable across the four examples. Use fictional amounts and avoid claims about actual advertisers or platforms.
 
-## Review steps before an item enters the bank
-- Remove items that test trivia; keep items that test a client decision.
-- Rewrite distractors that are obviously wrong, so each one is a real new-seller mistake.
-- Check every ad concept against the essentials cards, and with a product SME.
-- Keep each objective covered at least once, so a random draw of 5 still samples the sprint (the demo bank has 8 items).
+Give three plausible answers of similar length. Include one best response and two realistic mistakes. Vary the position of the best answer. Write a one-sentence explanation that the learner sees after choosing.
+
+Return a table with columns for skill, situation, choices A through C, best choice and explanation.
+
+## Review before release
+
+- Confirm that each question tests the intended decision. Check calculations and ask a product expert to review the ad concepts.
+- Remove clues that let someone guess the answer without reading the situation.
+- Check that each alternative makes sense in the conversation and that exactly one answer is best.
+- Verify that Day 4 always checks the opening, recommendation, concern and dated next step, plus one search ads topic. Use another situation to check a missed decision independently.
+- Keep the original result when a seller retries. Confirm that follow-up questions test the same skill in a different setting.
