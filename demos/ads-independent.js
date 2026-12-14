@@ -1,5 +1,5 @@
-// Independent performance sample. The browser records a script and the seller’s own
-// words. Only a human can rate them. No response parsing or external service.
+// Independent performance sample. Optional AI suggestions stay separate from
+// the manager review, which alone determines whether the written call passes.
 window.Independent = (() => {
   const clients = [
     {
@@ -86,6 +86,10 @@ window.Independent = (() => {
     .work input{width:18px;height:18px;margin:1px 0 0;flex-shrink:0;accent-color:var(--navy)}
     .work .work-mark{background:var(--good-soft);color:#155640;border-radius:8px;padding:6px 10px;font-size:14px}
     .work .work-mark.low{background:var(--warn-soft);color:#813814}
+    .work .work-ai,.work .work-ai-score{display:grid;gap:6px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px}
+    .work .work-ai .btn{justify-self:start;color:var(--navy);margin-top:4px}
+    .work .work-ai-score{background:var(--tint);font-size:14px;gap:4px}
+    .work .work-ai-score q{white-space:pre-wrap;overflow-wrap:anywhere}
     .work .work-buttons{justify-content:space-between}
     .work summary{font-weight:700;font-size:15px;padding:5px 0}
     .work details[open]>summary{margin-bottom:10px}
@@ -101,10 +105,105 @@ window.Independent = (() => {
   `;
   document.head.appendChild(style);
 
+  const aiErrors={
+    daily:"The daily AI limit has been reached.",
+    monthly:"This demo has reached its monthly AI budget.",
+    busy:"The AI service is busy.",
+    too_long:"This call is too long for AI feedback.",
+    invalid:"We couldn’t verify the AI suggestions for this call.",
+    unavailable:"AI feedback is unavailable right now."
+  };
+  let availability, pendingRequest;
+  const aiPanel=()=>`<div class="work-ai work-screen">
+    <b class="work-title">Optional AI feedback</b>
+    <p id="work-ai-status" tabindex="-1" role="status" aria-atomic="true">Checking availability…</p>
+    <button type="button" class="btn" id="work-ai-request" aria-describedby="work-ai-status" hidden>Send for AI feedback</button>
+  </div>`;
+
+  function suggestion(a,i){
+    const row=a.ai?.scores?.[i];
+    if (!row) return !a.review && handedIn(a) ? `<span data-ai-slot="${i}" hidden></span>` : "";
+    const [key,label,min]=criteria(clients[a.client])[i];
+    return `<div class="work-ai-score work-screen" data-skill="${key}">
+      <b class="work-label">AI suggestion · ${label} ${esc(row.score)}/3 · ${row.score<min?"Below target":"Meets target"}</b>
+      <q>${esc(row.quote)}</q><p>${esc(row.feedback)}</p>
+    </div>`;
+  }
+
+  // Only display a complete set of suggestions with evidence from the matching answer.
+  function verifiedScores(a,rows){
+    const rubric=criteria(clients[a.client]);
+    const invalid=()=>{throw Object.assign(new Error(),{code:"invalid"});};
+    if (!Array.isArray(rows) || rows.length!==rubric.length) invalid();
+    return rubric.map(([key],i)=>{
+      const row=rows[i], text=i<6?a.replies[i]:a.note;
+      if (row?.skill!==key || ![1,2,3].includes(row.score) ||
+          typeof row.quote!=="string" || !row.quote.trim() || row.quote.length>140 || !text.includes(row.quote) ||
+          typeof row.feedback!=="string" || !row.feedback.trim() || row.feedback.length>300) invalid();
+      return {skill:key,score:row.score,quote:row.quote,feedback:row.feedback};
+    });
+  }
+
+  async function requestAI(a){
+    if (a!==latest() || a.ai || a.review || !handedIn(a)) return;
+    const requested=Date.now();
+    pendingRequest=requested;
+    a.ai={requested};
+    save(); bindAI();
+    let result;
+    try {
+      const response=await window.AdsGrader.assess({client:a.client,replies:[...a.replies],note:a.note});
+      result={scores:verifiedScores(a,response?.scores)};
+    } catch (e) {
+      result={error:Object.hasOwn(aiErrors,e?.code)?e.code:"unavailable"};
+    }
+    if (pendingRequest===requested) pendingRequest=undefined;
+    // Cross-tab saves can replace the attempt object. Never overwrite a later review or retry.
+    const current=latest();
+    if (current.ai?.requested!==requested || current.review) return;
+    current.ai=result;
+    save();
+    // Keep the manager’s in-progress ratings, text selection and attestation intact.
+    if (result.scores) qa("#stage [data-ai-slot]").forEach(slot=>{
+      slot.outerHTML=suggestion(current,Number(slot.dataset.aiSlot));
+    });
+    bindAI();
+  }
+
+  async function bindAI(){
+    const status=$("work-ai-status"), button=$("work-ai-request"), a=latest();
+    if (!status || a.review || !handedIn(a)) return;
+    const fallback=code=>{
+      status.textContent=aiErrors[code]+" Continue with the manager review. Your answers are still available.";
+    };
+    if (a.ai) {
+      if (document.activeElement===button) status.focus({preventScroll:true});
+      button.hidden=true;
+      if (a.ai.scores) {
+        const met=criteria(clients[a.client]).filter(([,,min],i)=>a.ai.scores[i]?.score>=min).length;
+        status.textContent=`AI suggests ${met} of 7 skills meet their targets. Check each quote and suggestion below. The manager makes the final decision.`;
+      } else if (a.ai.error) fallback(a.ai.error);
+      else if (a.ai.requested!==pendingRequest) status.textContent="No AI feedback was saved in this tab. Continue with the manager review. Your responses are still available.";
+      else status.textContent="AI feedback requested. You can continue with the manager review. Suggestions that arrive after you save the review won’t appear.";
+      return;
+    }
+    // Health checks send no learner responses. Only a deliberate click submits work.
+    availability??=Promise.resolve().then(()=>window.AdsGrader?.available()).catch(()=>false);
+    const active=await availability;
+    if (!status.isConnected || a!==latest() || a.review || a.ai) return;
+    if (!active) {
+      status.textContent="AI suggestions are off for this session. The manager can still rate all seven skills using the transcript and CRM note.";
+      return;
+    }
+    status.textContent="Send your six replies, CRM note and client scenario to OpenAI for suggested scores and coaching. Use fictional details only. The manager decides the final ratings.";
+    button.hidden=false;
+    button.onclick=()=>requestAI(a);
+  }
+
   function entry(a,i){
     const c=clients[a.client];
     return (i<6 ? `<p><b class="work-label">${i+1} · ${c.name}</b> · ${esc(c.lines[i])}</p>` : "")+
-      `<p class="work-words"><b>${i<6 ? "Seller" : "CRM note"}</b> · ${esc(i<6?a.replies[i]:a.note)}</p>`;
+      `<p class="work-words"><b>${i<6 ? "Seller" : "CRM note"}</b> · ${esc(i<6?a.replies[i]:a.note)}</p>`+suggestion(a,i);
   }
   function record(a){
     return criteria(clients[a.client]).slice(0,a.replies.length+(a.note?1:0)).map(([key,label,min,...bands],i)=>{
@@ -145,6 +244,7 @@ window.Independent = (() => {
         <p class="tip">${terms}</p></div>
       ${submitted()?`
         <p>These six replies and your CRM note are locked. ${a.review?"Your review is below.":"Open Day 5 and hand the screen to your manager. This demo sends no notifications."}</p>
+        ${a.review?"":aiPanel()}
         ${feedback(a)}${retry()}${record(a)}`:`
         ${!i?`<p>Write six replies, then a CRM note. Each reply locks when you continue. The client follows a fixed script. A manager will review your work on Day 5.</p>`:
           `<details ${crm?"open":""}><summary>Conversation so far · ${i} of 6 replies</summary>${record(a)}</details>`}
@@ -163,7 +263,7 @@ window.Independent = (() => {
       ${nav(submitted()?"Next: manager review":"")}`;
     wireNav();
     bindRetry();
-    if (submitted()) return;
+    if (submitted()) { bindAI(); return; }
     const input=$("work-response");
     input.oninput=()=>{
       input.setCustomValidity("");
@@ -200,6 +300,7 @@ window.Independent = (() => {
       <p>Pricing, next step and CRM each require 3. The other four skills each require at least 2.</p>
       ${a.review?`${feedback(a)}${retry()}${record(a)}`:`
         <div class="work-screen note info"><b>Manager role</b> · Read the transcript and choose the description that matches each response. This demo saves ratings in this browser and does not authenticate reviewers.</div>
+        ${aiPanel()}
         <form class="work" id="work-review">
           ${criteria(c).map(([key,name,min,...bands],i)=>`
             <div class="work-card"><div class="work-record" style="border:0;padding:0">${entry(a,i)}</div>
@@ -224,6 +325,7 @@ window.Independent = (() => {
     bindRetry();
     const form=$("work-review");
     if (!form) return;
+    bindAI();
     const a=latest(), evidence=$("work-evidence");
     const ratings=()=>{
       const data=new FormData(form);
@@ -246,6 +348,7 @@ window.Independent = (() => {
       }
       if (!complete(a,result)) return;
       a.review=result;
+      if (!a.ai?.scores) delete a.ai;
       delete a.evidence;
       delete a.ratings;
       save(); render();

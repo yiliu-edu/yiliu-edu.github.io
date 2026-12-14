@@ -148,7 +148,7 @@
 <section class="wrap" id="demo" aria-labelledby="demo-h" style="padding-top:8px">
   <div class="sechead">
     <h2 id="demo-h">Try the sprint yourself</h2>
-    <p class="muted measure">On Day 3, watch how Rosa’s willingness to commit changes with your questions. On Day 4, complete the scenario check and write your own replies in “Independent call.” On Day 5, try the manager role and cite evidence for your ratings. A passing review unlocks Day 7. The demo saves answers in this browser and simulates the review without a separate manager login. Use fictional details.</p>
+    <p class="muted measure">On Day 3, watch how Rosa’s willingness to commit changes with your questions. On Day 4, complete the scenario check and write your own replies in “Independent call.” After submitting, check your transcript and CRM note against the seven skills. On Day 5, try the manager role and cite evidence for your ratings. A passing review unlocks Day 7. The demo saves answers in this browser and simulates the review without a separate manager login. Use fictional details.</p>
   </div>
   <div class="demo">
     <div class="bar2"><span>From Hello to First Pitch · ads seller onboarding</span><a href="demos/ads-seller-onboarding.html#full">Open full screen ↗</a></div>
@@ -167,9 +167,9 @@
 </section>
 <section class="wrap prose" aria-labelledby="ai-h">
   <div class="two">
-    <h2 id="ai-h">How I use AI to build it</h2>
+    <h2 id="ai-h">How I use AI in the sprint</h2>
     <div class="prose">
-      <p class="measure">I used AI to draft client dialogue and develop practice situations. The demo runs on scripted dialogue and prerecorded audio. A human reviewer assesses the written call using the transcript and a rubric.</p>
+      <p class="measure">I used AI to draft client dialogue and develop practice situations. Rosa follows a script with prerecorded audio. For the independent call, I designed an optional second review. When enabled, it sends the seller’s six replies and CRM note to OpenAI only with their permission. Each suggested score must quote the seller’s words. The manager reviews the original work and makes the final decision.</p>
       <div class="tablewrap"><table>
         <thead><tr><th>#</th><th>Step</th><th>AI does</th><th>A person checks the output</th></tr></thead>
         <tbody>
@@ -178,6 +178,7 @@
           <tr><td>3</td><td>Demo branches</td><td>Persona transcripts become the scripted choices in this demo</td><td>Allow more than one effective opening and check that earlier choices change what Rosa will accept</td></tr>
           <tr><td>4</td><td>Call notes</td><td>Drafts a CRM note from the call</td><td>Check the proposed budget, consent and dated action against the transcript. Restore the missing metric.</td></tr>
           <tr><td>5</td><td>Rosa’s voice</td><td>Kokoro, an open-source text-to-speech model, voices each of Rosa’s lines</td><td>Listen to each clip and regenerate lines that sound off</td></tr>
+          <tr><td>6</td><td>Independent call (optional)</td><td>Suggests a score of 1–3 for each skill and pairs it with a quote and coaching feedback</td><td>Verify each quote in context, apply the rubric and explain the final ratings</td></tr>
         </tbody>
       </table></div>
       <p class="muted" style="font-size:14px">The persona prompt below also supports a live AI role-play. The manager rubric covers the first supervised call with a real client.</p>
@@ -200,7 +201,7 @@
           <tr><td>Call planner (3 client types)</td><td>Sales enablement, with a sales manager</td><td>1.0</td><td>Quarterly</td></tr>
           <tr><td>AI client persona and coach notes</td><td>Learning designer</td><td>2.0</td><td>After each cohort, using call results</td></tr>
           <tr><td>Sprint bank (44 items) and separate practice bank (28 items)</td><td>Learning designer, with a product expert</td><td>2.0</td><td>After each cohort, using item results</td></tr>
-          <tr><td>Independent call and manager rubric</td><td>Learning designer and sales manager</td><td>1.0</td><td>After each cohort, comparing ratings against sample transcripts</td></tr>
+          <tr><td>Independent call and manager rubric</td><td>Learning designer and sales manager</td><td>1.1</td><td>Compare AI suggestions with independent manager ratings on sample calls, especially pricing, consent and CRM accuracy</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -254,6 +255,6 @@
 (function(){var b=document.getElementById("menu-btn"),n=document.getElementById("nav");
 b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});})();
 </script>
-<script src="js/search.js?v=31" defer></script>
+<script src="js/search.js?v=32" defer></script>
 </body>
 </html>
