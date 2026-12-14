@@ -1,13 +1,13 @@
-// Practice only, for the standalone Rosa debrief. The sprint uses a separate assessment bank.
+// Optional rehearsal after Rosa’s call. The sprint uses a separate assessment bank.
 // Each answer index is zero-based.
 window.AdsQuestions = {
   open: [
     {
       q: 'A laundromat owner says, “I have new machines and a little money for ads.” How do you start?',
       o: [
-        'Thanks for calling. What would you like the new machines to change for your business?',
-        'Thanks for the call. Have you looked at what nearby laundromats spend on search?',
-        'Thanks for getting in touch. What features should we highlight in your first ad?'
+        'Thanks for calling. How do you want these machines to change the business?',
+        'Thanks for the call. How do the new machines compare with your old ones?',
+        'Thanks for getting in touch. How are current customers hearing about the upgrade?'
       ],
       a: 0,
       why: 'First find out whether the owner wants more customers, larger loads or a different outcome.'
@@ -68,8 +68,8 @@ window.AdsQuestions = {
     {
       q: 'An auto detailer says, “Customers message us photos of their cars.” What would reveal where those leads originate?',
       o: [
-        'How often can you quote the job from the photos alone?',
-        'How did those customers come across the business before sending a photo?',
+        'Which page do most people use to send photos of their cars?',
+        'What led those drivers to your shop before they sent a photo?',
         'Which messaging service do most customers use to send the photos?'
       ],
       a: 1,
@@ -78,8 +78,8 @@ window.AdsQuestions = {
     {
       q: 'A craft fair organizer gets vendor applications through a form. How would you discover what attracts new vendors?',
       o: [
-        'Which sections of the application take new vendors the longest to finish?',
-        'How many of last year’s exhibitors have already submitted an application?',
+        'Which items on the fair website do applicants visit most often?',
+        'Which kinds of businesses account for the most new applications?',
         'Where did first-time applicants see or hear about the fair?'
       ],
       a: 2,
@@ -91,9 +91,9 @@ window.AdsQuestions = {
     {
       q: 'A vet wants new patients, but the appointment calendar also includes routine checkups. What should you check?',
       o: [
-        'Can we count every appointment made on days when search ads are running?',
-        'Can we identify first visits in the calendar and link them to the original ad inquiry?',
-        'Can we measure how many people visit the clinic’s new patient page?'
+        'Can we compare first visits this month with first visits before the ads?',
+        'Can we link first visits in the calendar to the original ad inquiry?',
+        'Can we tie visits to the clinic’s new patient page back to each ad?'
       ],
       a: 1,
       why: 'Separating first visits from repeat visits and recording the source lets you count new patients from ads.'
@@ -101,8 +101,8 @@ window.AdsQuestions = {
     {
       q: 'An escape room sells private events by phone after people download a brochure. How would you track paid events from ads?',
       o: [
-        'Count brochure downloads from ads as event sales and compare the totals weekly.',
-        'Compare the number of ad clicks with the total number of parties held that week.',
+        'Compare event deposits with downloads of the brochure from ads each week.',
+        'Match each brochure download from an ad to a follow-up call about a party.',
         'Link each ad inquiry to the booking record and check whether a deposit arrived.'
       ],
       a: 2,
@@ -134,8 +134,8 @@ window.AdsQuestions = {
     {
       q: 'A woodworker has six seats left in a Saturday carving class. Which small campaign would best test demand?',
       o: [
-        'Promote the full workshop calendar locally and count views of the class schedule.',
-        'Run ads for handmade gifts and measure visits to the woodworking studio’s site.',
+        'Test local carving class searches this week and count views of Saturday’s schedule.',
+        'Promote the full workshop calendar locally and count paid seats across all classes.',
         'Test local carving class searches this week and count paid Saturday seats from ads.'
       ],
       a: 2,
@@ -154,9 +154,9 @@ window.AdsQuestions = {
     {
       q: 'A private chef wants more dinner parties for groups of eight or more. What is a sensible first test?',
       o: [
-        'Run general recipe ads for ten days and measure visits to the sample menu.',
+        'Test private dinner searches for ten days and count all requests for a sample menu.',
         'Test private dinner searches for ten days and track leads for groups of eight or more.',
-        'Try ads for personal meal prep for ten days and count all inquiries about the chef’s services.'
+        'Try local event catering searches for ten days and count all calls about dinner parties.'
       ],
       a: 1,
       why: 'Counting inquiries that meet the group size requirement shows whether the test attracts the right dinner parties.'
@@ -170,6 +170,49 @@ window.AdsQuestions = {
       ],
       a: 0,
       why: 'The owner wants party reservations, so focus the searches and the measure on birthday bookings.'
+    }
+  ],
+
+  price: [
+    {
+      q: 'A dog walker says, “I can spend up to $12 each weekday for two weeks, Monday through Friday. How much do I need to set aside?”',
+      o: [
+        'Can we cap the ten weekdays at $120 total, with a $12 limit each day?',
+        'Up to $168 over two weeks. Should I set a $12 daily limit and pause ads on weekends?',
+        'Up to $120 over two weeks. Can I shift unused spend to busier days above $12?'
+      ],
+      a: 0,
+      why: 'Two five-day weeks give ten advertising days. At $12 each, the total ceiling is $120. The daily limit still applies on busy days.'
+    },
+    {
+      q: 'A shuttle operator has $270 for one week. Last month, clicks averaged $3. “Does that cover 90 rides?”',
+      o: [
+        'Can we put 90 rides in the plan? That’s what $270 buys at the average cost you shared.',
+        'Can we switch to a target of 90 clicks and keep the campaign running until we reach it?',
+        'About 90 clicks. Can we cap the week at $270 and track how many become rides?'
+      ],
+      a: 2,
+      why: 'Dividing $270 by $3 estimates clicks. The seller needs actual booking data to learn how many of those clicks lead to rides.'
+    },
+    {
+      q: 'A furniture restorer wants a three-week test. “I have $450 total, and the photographer’s $150 fee has to come out of it. What does that leave per week?”',
+      o: [
+        'Shall we allocate $150 a week to ads and budget for photography when the invoice arrives?',
+        'That leaves $100 a week for ads. Can we reserve the $150 fee and cap ad spend at $300?',
+        'Can we start with $125 per week for ads and review the photo invoice before week three?'
+      ],
+      a: 1,
+      why: 'Reserve the known fee first. The remaining $300 divided across three weeks is $100 per week.'
+    },
+    {
+      q: 'A museum has approved $200 for a four-day exhibit campaign. On day three it has spent $165. “Could you add a $50 push for the final day?”',
+      o: [
+        'If we pause now, $35 remains. Would you prefer that cap or approve a $215 total for the $50 push?',
+        'If we pause now, could we plan for $50 tomorrow and check the final cost when the exhibit closes?',
+        'Can we use $50 as tomorrow’s target and set a spending alert when the campaign reaches $200?'
+      ],
+      a: 0,
+      why: 'Only $35 of the approved $200 remains. Another $50 would take the total to $215, which requires explicit approval before the change.'
     }
   ],
 
@@ -188,7 +231,7 @@ window.AdsQuestions = {
       q: '“I paid for calls from people who wanted free advice,” says a computer repair owner. How do you reply?',
       o: [
         'I hear you. Which repairs are worth taking? Let’s count paid jobs from those calls.',
-        'I understand. Would a credit on the first month make the cost easier to manage?',
+        'I understand. Could we compare the length of calls before and after the test?',
         'That sounds frustrating. Can we review the average cost of a phone call each week?'
       ],
       a: 0,
@@ -198,7 +241,7 @@ window.AdsQuestions = {
       q: 'A translator says, “The last ads brought tiny jobs when I need large contracts.” Which response addresses the concern?',
       o: [
         'I hear you. Would it help if we spent less and tracked cost per inquiry each week?',
-        'That’s frustrating. Could we offer a trial rate and compare the number of requests?',
+        'That’s frustrating. Could we focus on business clients and count all their requests?',
         'That’s a poor fit. What size contract do you need? Let’s track leads above that mark.'
       ],
       a: 2,
@@ -207,7 +250,7 @@ window.AdsQuestions = {
     {
       q: 'A sewing instructor says, “Tracking ads took more time than teaching.” What would you say?',
       o: [
-        'That’s a lot to manage. Would a campaign credit help cover some of that time?',
+        'That’s a lot to manage. Could we send an automatic digest of daily clicks?',
         'I hear you. Would a ten-minute check of paid class sign-ups each Friday fit?',
         'I understand. Should I send a daily breakdown of which search terms earned clicks?'
       ],
@@ -242,7 +285,7 @@ window.AdsQuestions = {
       o: [
         'Can you send the copy to your director when I deliver it on June 2 and keep me posted?',
         'I’ll draft the wording by June 2. Can you bring the director to a review June 3 at 11?',
-        'Can you check when your director is free and call me to arrange a review of the copy?'
+        'Could we meet June 3 at 11 to pick a launch date while the director reviews the copy?'
       ],
       a: 1,
       why: 'The seller owns the draft and the theater brings the decision maker to a scheduled review.'

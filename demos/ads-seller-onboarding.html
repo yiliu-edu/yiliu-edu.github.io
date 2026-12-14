@@ -188,6 +188,12 @@ th{background:var(--bar);color:#fff;font-weight:600;font-size:13px}
   .path{position:relative}
 }
 @media (max-width:880px){.path .pd{padding:6px}.path{scrollbar-width:thin}}
+@media(min-width:881px) and (max-height:916px){aside{position:static}}
+#kpis .kpi{gap:6px}#kpis .kpi b{text-align:right}
+.sample-call .wrap{max-width:940px;grid-template-columns:minmax(0,1fr)}
+.sample-call .top .in{max-width:940px}
+.sample-call aside{display:none}
+.sample-call .btn{text-decoration:none}
 </style>
 </head>
 <body>
@@ -214,8 +220,9 @@ th{background:var(--bar);color:#fff;font-weight:600;font-size:13px}
 </div>
 <p class="foot">Sparrowline Ads, its products and its clients are fictional, created for this portfolio demo. The client role-play uses scripted branches written from an AI persona prompt so the demo runs anywhere; Rosa’s voice is AI-generated with Kokoro, an open-source text-to-speech model. Designed and developed by Yi Liu, 2026. Progress is saved only in this browser.</p>
 
-<script src="ads-rosa.js"></script>
-<script src="ads-questions.js"></script>
+<script src="ads-rosa.js?v=2"></script>
+<script src="ads-questions.js?v=2"></script>
+<script src="ads-independent.js"></script>
 <script>
 /* ---------- content ---------- */
 const STEPS = [
@@ -224,6 +231,7 @@ const STEPS = [
   {day:"Day 2", nm:"Prep a discovery call"},
   {day:"Day 3", nm:"Practice with an AI client"},
   {day:"Day 4", nm:"Scenario check"},
+  {day:"Day 4", nm:"Independent call"},
   {day:"Day 5", nm:"Manager review"},
   {day:"Day 7", nm:"Spaced recall"}
 ];
@@ -284,7 +292,7 @@ const REQUIRED = ["open","plan","concern","close"];
 const LABEL = {
   open:"Ask about the goal first", channel:"Find how customers discover the business",
   tracking:"Check how orders are tracked", plan:"Recommend a measurable test",
-  concern:"Address the concern", close:"Agree on a dated next step",
+  price:"Explain the price and spending cap", concern:"Address the concern", close:"Agree on a dated next step",
   auction:"Ad ranking", match:"Negative keywords", quality:"Landing page relevance", measure:"Return on ad spend"
 };
 const COACH = {
@@ -292,6 +300,7 @@ const COACH = {
   channel:"Ask how the last few new customers found the business.",
   tracking:"Trace an enquiry through to an order. Can the owner connect either one to the ad?",
   plan:"Tie a small trial to the owner’s goal and specify how to measure it.",
+  price:"Explain the cost basis, the full time period and a maximum spend. Ask for approval and avoid promising a volume of calls.",
   concern:"Acknowledge the prior experience, ask what was measured and agree on one useful outcome.",
   close:"Name the owner of the next action and confirm a date together.",
   auction:"Explain how quality and relevance can offset a lower bid.",
@@ -300,20 +309,38 @@ const COACH = {
   measure:"Divide tracked sales revenue by ad spend, then explain what each dollar returned."
 };
 const ONCALL = {auction:"“Why is my competitor above me when I bid more?”", match:"“Why am I paying for clicks from job seekers?”", quality:"“What can I improve without raising my budget?”", measure:"“How will I know the ads worked?”"};
-// Version 2 blended pre-checks and coached answers. Keep its saved data untouched.
-const KEY = "ads-onb-v3";
+// This version adds a pricing decision and a required written work sample.
+const KEY = "ads-onb-v4";
+// A direct portfolio sample runs in memory, isolated from the scored sprint.
+const sampleCall = new URLSearchParams(location.search).get("preview") === "independent";
 const fresh = () => ({
   i:0, pre:{}, conf:{pre:null, post:null}, useful:null, chk:{}, test:{},
   client:null, prep:{ans:{},miss:[]}, call:newCall(), past:[], note:null, noteMiss:false,
-  as:[], recall:[], reviewed:false
+  as:[], recall:[], work:Independent.fresh()
 });
 let st = fresh();
-try {
+if (sampleCall) {
+  st.i = 5;
+  document.body.classList.add("sample-call");
+  document.querySelector(".top .k").textContent = "Portfolio preview · Independent call";
+  document.querySelector(".top p").textContent = "Write your replies, then try the manager role. This preview resets on refresh and leaves your sprint record untouched.";
+  document.querySelector(".foot").textContent = "Fictional client simulation · Designed and developed by Yi Liu, 2026.";
+} else try {
   const x = JSON.parse(localStorage.getItem(KEY));
   if (x && Number.isInteger(x.i) && x.i >= 0 && x.i < STEPS.length && Array.isArray(x.as) &&
-      Array.isArray(x.recall) && x.prep && x.call && Array.isArray(x.call.h)) st = x;
+      Array.isArray(x.recall) && x.prep && x.call && Array.isArray(x.call.h) && x.work?.attempts?.length) st = x;
+  if (!x) {
+    // Keep the v3 record. Its six-move call cannot evidence the new pricing or written tasks.
+    const prior = JSON.parse(localStorage.getItem("ads-onb-v3"));
+    if (prior?.prep?.ans && prior.conf && prior.call && Number.isInteger(prior.i)) {
+      for (const key of ["pre","chk","test","client","prep"]) st[key] = prior[key];
+      st.conf.pre = prior.conf.pre;
+      st.i = Math.min(3, Math.max(0,prior.i));
+      st.upgraded = prior.call.h.length > 0;
+    }
+  }
 } catch {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+const save = () => { if (sampleCall) return; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
 const $ = id => document.getElementById(id);
 const qa = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
@@ -329,7 +356,7 @@ const mastery = () => TOPICS.filter(topicDone).length;
 const NOTE_OK = 0;
 const unique = list => [...new Set(list)];
 const listNames = ids => ids.map(id => LABEL[id]).join(" · ");
-const gaps = call => MOVES.filter((id,i) => call.h.some(([k,j]) => i === k && !CALL[k].o[j].ok));
+const gaps = call => unique(rosaEvents(call).filter(e=>!e.option.ok).map(e=>MOVES[e.k]));
 const coached = () => unique([...st.past, st.call].flatMap(gaps));
 const question = item => BANK[item.id][item.n];
 const right = item => item.answer === question(item).a;
@@ -355,25 +382,31 @@ function stepDone(i){
     case 0: return TOPICS.every(t => st.pre[t.id] != null) && st.conf.pre != null;
     case 1: return mastery() === TOPICS.length;
     case 2: return prepScore() === 3;
-    case 3: return st.call.done && st.call.trust >= BAR.trust && st.note === NOTE_OK;
+    case 3: return st.call.done && rosaPassed(st.call) && st.note === NOTE_OK;
     case 4: return initialDone() && verified() >= BAR.assess && !needsCheck().length;
-    case 5: return st.reviewed;
-    case 6: return st.recall.length >= 3 && !recallGaps().length;
+    case 5: return Independent.submitted();
+    case 6: return Independent.approved();
+    case 7: return st.recall.length >= 3 && !recallGaps().length;
   }
   return false;
 }
-const unlocked = i => STEPS.slice(0,i).every((_,j) => stepDone(j));
+const unlocked = i => sampleCall ? i===5 || (i===6 && Independent.submitted()) : STEPS.slice(0,i).every((_,j) => stepDone(j));
 const ready = () => unlocked(STEPS.length);
 function status(){
   if (ready()) return "Ready for a supervised pitch";
-  if ((st.call.done && st.call.trust < BAR.trust) || (initialDone() && !stepDone(4)) ||
+  if (Independent.failed()) return "New call needed";
+  if (Independent.submitted() && !Independent.approved()) return "Manager review due";
+  if ((st.call.done && !rosaPassed(st.call)) || (initialDone() && !stepDone(4)) ||
       (recallMarked() && recallGaps().length)) return "Needs practice";
+  if (st.call.done && st.note !== NOTE_OK) return "CRM review due";
   if (st.call.done && coached().length && !stepDone(4)) return "Independent check due";
   if (st.recall.length) return "Recall in progress";
-  if (stepDone(4)) return "Recall due";
+  if (Independent.approved()) return "Recall due";
+  if (stepDone(4)) return "Independent call due";
   return "In progress";
 }
 function side(){
+  if (sampleCall) return;
   $("path").innerHTML = STEPS.map((s,i) => {
     const done = stepDone(i), open = unlocked(i);
     return `<button class="pd" data-i="${i}" aria-current="${st.i === i}" ${open ? "" : 'disabled title="Finish the previous step to unlock this one"'}><span class="dot ${done ? "ok" : ""}">${done ? "✓" : open ? i+1 : LOCK}</span><span><span class="day">${s.day}${open ? "" : " · Locked"}</span><span class="nm">${s.nm}</span></span></button>`;
@@ -393,12 +426,17 @@ function side(){
     ["Client trust", st.call.done ? st.call.trust + " / 100" : "–"],
     ["CRM note", st.note === NOTE_OK ? "Checked" : "–"],
     ["Day 4 first attempt", initialDone() ? firstScore(st.as,5) + " / 5" : "–"],
+    ["Written call", Independent.summary()],
     ["Recall verified", recallMarked() ? (3-recallGaps().length) + " / 3" : "–"]
   ].map(([k,v]) => `<div class="kpi"><span>${k}</span><b>${v}</b></div>`).join("") +
-    `<div class="state ${ready() ? "pass" : status()==="Needs practice" ? "attention" : ""}" role="status">${status()}</div>`;
+    `<div class="state ${ready() ? "pass" : ["Needs practice","New call needed"].includes(status()) ? "attention" : ""}" role="status">${status()}</div>`;
 }
 function go(i){ if (!unlocked(i)) return; if (typeof hush === "function") hush(); st.i = i; render(); save(); const head = $("stage").querySelector("h2"); head.tabIndex = -1; head.focus({preventScroll:true}); if (window.innerWidth <= 880) $("stage").scrollIntoView({block:"start"}); else window.scrollTo({top:0, behavior: RM ? "auto" : "smooth"}); }
 function nav(nextLabel){
+  if (sampleCall) return `<div class="navrow">
+    <a class="btn" href="ads-seller-onboarding.html#full">Full sprint</a>
+    ${Independent.submitted()?'<button class="btn primary" id="next">Try the manager review</button>':""}
+    </div>`;
   const right = !nextLabel ? "" : stepDone(st.i) ? `<button class="btn primary" id="next">${nextLabel}</button>` : `<span class="lockmsg">${LOCK} Finish this step to unlock the next one</span>`;
   return `<div class="navrow">${st.i > 0 ? `<button class="btn" id="back">Back</button>` : "<span></span>"}${right}</div>`;
 }
@@ -412,7 +450,7 @@ function s0(){
     <div class="label">Day 1 · Start</div>
     <h2>Welcome to the sales team. Aim for a supervised call on Day 10.</h2>
     <p class="lead">Answer four questions to find out which topics you can skip. A missed question puts a short lesson on your path. You’ll get another chance to show that skill.</p>
-    <div class="note info"><strong>Your goal</strong> is to discover what a client needs, recommend a measurable test, handle concerns, agree on a dated next step and check the call note. Aim for at least 4 out of 5 on Day 4. You’ll also need to show the critical decisions on your own.</div>
+    <div class="note info"><strong>Your goal</strong> is to discover what a client needs, recommend a measurable test, handle concerns, agree on a dated next step and check the call note. On Day 4, pass a five-question check and write a full call and CRM note for a new client. A manager reviews your work before Day 7.</div>
     <div class="part"><h3>Before you start</h3><p id="pre-prompt" style="font-size:15px">How confident are you about running a discovery call with a small business owner today?</p>${scale("confpre", st.conf.pre)}<p class="qnum">1 = not at all · 5 = very confident. You’ll answer again at the end.</p></div>
     <div class="part"><h3>Pre-check (${answered} of 4)</h3>
       ${TOPICS.map((t, i) => {
@@ -563,7 +601,8 @@ window.addEventListener("message", event => {
       // Only a new reply can change trust. Replaying a slide and optional drills earn no credit.
       const c = st.call;
       if (msg.reply && !recordRosaReply(c, ...msg.reply)) return;
-      const finished = !c.done && c.k === CALL.length && msg.slide === CALL.length + 2;
+      if (msg.reply && st.upgraded) { st.upgraded = false; $("upgrade-note")?.remove(); }
+      const finished = !c.done && (c.ended || c.k === CALL.length) && msg.slide === CALL.length + 2;
       if (finished) c.done = true;
       st.rosa = {slide:msg.slide, checks:msg.checks, sound:msg.sound};
       save();
@@ -571,7 +610,7 @@ window.addEventListener("message", event => {
       break;
     }
     case "rosa:retry":
-      if (!st.call.done || st.call.trust >= BAR.trust) return;
+      if (!st.call.done || rosaPassed(st.call)) return;
       st.past.push(st.call);
       st.call = newCall();
       st.note = null;
@@ -592,48 +631,48 @@ window.addEventListener("message", event => {
 });
 
 /* ---------- 3 AI client role-play + note check ---------- */
-const DRAFT = `Call: Rosa Alvarez, bakery owner (2 locations)\nGoal: grow catering orders; slow since spring\nCurrent channel: mostly word of mouth and some local searches. Staff take orders by phone without recording their source.\nConcern: spent $500 on ads two years ago. Clicks were reported, but orders could not be traced to ads.\nRecommendation: 2-week search test on catering terms with call tracking\nNext step: set up call tracking together Thursday; 15-min review on the 28th`;
-const FIXED = DRAFT.replace("\nNext step:", "\nSuccess metric: 10 catering calls in 2 weeks\nNext step:");
 const NOTE_OPTS = [
-  {t:"The success metric you agreed on: 10 catering calls in 2 weeks", fb:"Right. The metric is what you and Rosa will review on the 28th, so it belongs in the note. It’s added above."},
-  {t:"A daily spending limit of $35", fb:"Rosa asked about cost, but the two of you never settled on a budget. Check which outcome you planned to review."},
-  {t:"Nothing. It’s ready to save.", fb:"Look again. One thing you and Rosa agreed on isn’t in the note."}];
+  {t:"The proposed target of 10 catering calls in 2 weeks", fb:"Correct. The note now records a proposed goal of ten calls in two weeks. Rosa hasn’t approved spending. Ten calls is a target, with no guarantee of results."},
+  {t:"Permission to start charging for clicks today", fb:"A proposed cap is not spending approval. Check the outcome you proposed near the end of the call."},
+  {t:"Nothing. It’s ready to save.", fb:"Check the outcome you proposed at the end of the call."}];
 function s3(){
   $("stage").innerHTML = `
     <div class="label">Day 3 · Discovery call</div>
     <h2>Practice with an AI client</h2>
-    <p class="lead">Reach ${BAR.trust} trust with Rosa, then check the CRM note below the call. A corrected reply earns half credit. On Day 4, you’ll try each coached skill with a new client.</p>
+    <p class="lead">Reach ${BAR.trust} trust and agree on a dated next step. Then check the CRM draft. A corrected reply earns half credit. Repeated pressure or asking for a signature too soon can end the call.</p>
+    ${st.upgraded ? '<div id="upgrade-note" class="note info">Your earlier work through Day 2 is here. This version adds pricing and a written call. Start with the updated conversation.</div>' : ""}
     <iframe id="rosa-frame" name="rosa-day3" title="Discovery call with Rosa, bakery owner" allow="autoplay"></iframe>
     <div id="after"></div>
     <div id="call-nav"></div>`;
   const frame = $("rosa-frame");
-  frame.src="ads-seller-scenario.html#sprint";
+  frame.src="ads-seller-scenario.html?v=2#sprint";
   afterCall();
 }
 
 function transcript(){
+  const events = rosaEvents(st.call);
   return `<details class="history"><summary>Review your conversation with Rosa</summary>
-    ${CALL.map((q,k) => `<div class="decision"><b>${k+1} · ${esc(q.stage)}</b><div><b>Rosa</b> · ${esc(q.them)}</div>
-      ${st.call.h.filter(([i]) => i === k).map(([,j]) => `<div><b>You</b> · ${esc(q.o[j].t)}</div>
-      <div><b>Rosa</b> · ${esc(q.o[j].rep)}</div>`).join("")}</div>`).join("")}
+    ${events.map(({k,them,option},i) => `<div class="decision">
+      ${events[i-1]?.k !== k || events[i-1]?.them !== them ? `<b>${k+1} · ${esc(CALL[k].stage)}</b><div><b>Rosa</b> · ${esc(them)}</div>` : ""}
+      <div><b>You</b> · ${esc(option.t)}</div><div><b>Rosa</b> · ${esc(option.rep)}</div></div>`).join("")}
   </details>`;
 }
 
 function afterCall(){
-  const C = st.call, pass = C.done && C.trust >= BAR.trust, ok = st.note === NOTE_OK;
+  const C = st.call, pass = C.done && rosaPassed(C), ok = st.note === NOTE_OK;
   $("call-nav").innerHTML = nav(pass ? "Next: scenario check" : "");
   wireNav();
   $("after").innerHTML = "";
   if (!C.done) return;
   if (!pass) {
-    $("after").innerHTML = `<div class="note warn"><strong>Replay the call to reach ${BAR.trust} trust.</strong> ${esc(COACH[gaps(C).at(-1)])}</div>${transcript()}`;
+    $("after").innerHTML = `<div class="note warn"><strong>${C.ended ? "Rosa hung up. Replay to earn a dated next step." : "Replay the call to reach "+BAR.trust+" trust."}</strong> ${esc(COACH[gaps(C).at(-1)])}</div>${transcript()}`;
     return;
   }
   $("after").innerHTML = `<section class="part">
     <h3 id="crm-title" tabindex="-1">Check the AI-drafted CRM note</h3>
     <p>Compare this draft with what you and Rosa agreed on. Which detail is missing?</p>
     ${transcript()}
-    <div class="crm">${esc(ok ? FIXED : DRAFT)}</div>
+    <div class="crm">${esc(rosaDraft(C,ok))}</div>
     <div class="opts">${NOTE_OPTS.map((o,j) => `<button class="opt ${ok && j === NOTE_OK ? "ok" : ""}" data-note="${j}" ${ok ? "disabled" : ""}>${esc(o.t)}</button>`).join("")}</div>
     <div id="nfb" role="status">${ok ? `<div class="note">${esc(NOTE_OPTS[NOTE_OK].fb)}</div>` : ""}</div>
     ${ok ? '<div class="row"><button class="btn" id="copyn">Copy note</button><span id="cn" role="status"></span></div>' : ""}
@@ -648,7 +687,7 @@ function afterCall(){
     $("nfb").innerHTML = `<div class="note warn">${esc(NOTE_OPTS[j].fb)}</div>`;
   });
   if ($("copyn")) $("copyn").onclick = async () => {
-    try { await navigator.clipboard.writeText(FIXED); $("cn").textContent = "Copied."; }
+    try { await navigator.clipboard.writeText(rosaDraft(st.call,true)); $("cn").textContent = "Copied."; }
     catch { $("cn").textContent = "Select the note above to copy it."; }
   };
 }
@@ -661,7 +700,7 @@ function breakdown(manager){
     const again = st.as.some(a=>a.id===id && a.answer!=null && !right(a));
     return `<div class="move ${retry || earlier ? "coached" : ""}">
       <span class="num">${i+1}</span><div><b>${LABEL[id]}</b>
-      <small>${retry ? "Coached retry" : earlier ? "Correct on replay" : "Correct first try"}${manager && checked ? (again ? " · Recheck passed" : " · Verified on Day 4") : ""}</small></div></div>`;
+      <small>${retry ? "Needed coaching" : earlier ? "Correct on replay" : "Correct first try"}${manager && checked ? (again ? " · Recheck passed" : " · Verified on Day 4") : ""}</small></div></div>`;
   }).join("")}</div>`;
 }
 
@@ -742,7 +781,7 @@ function checkScreen(recall){
     return;
   }
   const remaining = recall ? recallGaps() : needsCheck();
-  const complete = stepDone(recall ? 6 : 4);
+  const complete = stepDone(recall ? 7 : 4);
   const count = recall ? 3-remaining.length : verified();
   const latest = items.at(-1);
   const first = firstScore(items,total);
@@ -759,15 +798,15 @@ function checkScreen(recall){
     ${!initial ? `<div class="note ${right(latest) ? "" : "warn"}"><strong>${LABEL[latest.id]} · ${right(latest) ? "Verified" : "Try again"}</strong><br>${esc(question(latest).why)}</div>` : ""}
     ${complete ? (recall
       ? `<p class="lead">You’ve demonstrated the required skills in the sprint. Ask your manager to shadow your first live call and review the CRM note together.</p>
-         ${managerReport()}`
-      : `<div class="note">You verified all four sales decisions${coached().length ? " and every coached move" : ""}. ${count<5 ? "You’ll revisit "+LABEL[items[4].id].toLowerCase()+" in the Day 7 check." : "Review the results with your manager."}</div>`)
+         ${managerReport()}${Independent.review()}`
+      : `<div class="note">You verified all four sales decisions${coached().length ? " and every coached move" : ""}. ${count<5 ? "You’ll revisit "+LABEL[items[4].id].toLowerCase()+" in the Day 7 check." : "Next, write your own replies to a new client."}</div>`)
      : `<div class="note warn outstanding"><b>Still to verify</b><br>${listNames(remaining)}</div>
         <p>${esc(COACH[outstanding])} ${missedEarlier && (initial || missedEarlier !== latest) ? esc(question(missedEarlier).why) : ""}</p>
         ${nextAvailable ? '<div><button class="btn primary" id="recheck">Try a different client</button></div>'
           : '<div class="note info">You’ve used all four cases for this skill. Ask your manager to observe a fresh example before a live pitch. You can print this record for your conversation.</div><div class="row"><button class="btn print" id="print">Print record</button><button class="btn" id="reset">Start a new sprint</button></div>'}`}
     ${reviewAnswers(items)}
     ${recall && complete ? '<div class="row"><button class="btn" id="reset">Start over</button></div>' : ""}
-    ${nav(recall ? "" : "Next: ramp review")}`;
+    ${nav(recall ? "" : "Next: independent call")}`;
   if ($("recheck")) $("recheck").onclick=()=>{
     if (issue(items,outstanding)) { save(); render(); $("question").focus(); }
   };
@@ -793,10 +832,10 @@ function managerReport(){
   const next = misses.filter(id=>!recallMarked() || !passed(st.recall,id));
   const focus = unique([...next,...misses]).slice(0,2);
   const prepMiss = st.prep.miss.map(i=>PREP_ITEMS[i].name);
-  const history = [...st.past,C].map(c=>c.trust).join(" → ");
+  const history = [...st.past,C].map(c=>c.trust+(c.ended?" (ended)":"")).join(" → ");
   return `<section class="part">
     <div class="row reporttitle"><h3>Manager review</h3><button class="btn print" id="print">Print summary</button></div>
-    <p class="note ${ready() ? "" : "info"}"><b>${status()}</b> · ${ready() ? "Observe the first call and review the CRM note before considering solo calls." : "Review the call now. The seller still needs to pass the Day 7 check."}</p>
+    <p class="note ${ready() ? "" : "info"}"><b>${status()}</b> · ${ready() ? "Observe the first call and review the CRM note before considering solo calls." : Independent.failed() ? "Practice the flagged skills with another client." : Independent.approved() ? "The written call passed. Verify recall before a supervised pitch." : "Rate the written call and CRM note below. Day 7 opens after approval."}</p>
     <div class="ramp">
       <div><b>Essentials</b>${baseline()}/4 before study · ${mastery()}/4 mastered</div>
       <div><b>Bakery plan</b>${prepScore()}/3 · ${3-prepMiss.length} first try</div>
@@ -807,7 +846,8 @@ function managerReport(){
     </div>
     ${topicsToPractice().length ? `<p class="tip">Learned after study · ${listNames(topicsToPractice())}</p>` : ""}
     ${prepMiss.length ? `<p class="tip">Plan revised · ${prepMiss.join(" · ")}</p>` : ""}
-    <h3>Rosa’s call · ${C.firstOk} of 6 correct first try on ${st.past.length ? "the latest" : "this"} run</h3>
+    <p class="tip">${rosaOutcome(C)} · $${C.cap} proposed cap · Written call · ${Independent.summary()}</p>
+    <h3>Rosa’s call · ${C.firstOk} of ${MOVES.length} correct first try on ${st.past.length ? "the latest" : "this"} run</h3>
     ${breakdown(true)}
     ${st.past.length ? `<p class="tip">Earlier runs needed coaching on ${listNames(unique(st.past.flatMap(gaps)))}.</p>` : ""}
     <h3>Coaching for the live call</h3>
@@ -818,19 +858,27 @@ function managerReport(){
   </section>`;
 }
 function s5(){
+  if (sampleCall) {
+    $("stage").innerHTML = `<div class="label">Day 5 · Portfolio preview</div>
+      <h2>Review the seller’s work</h2>${Independent.review()}
+      <div class="navrow"><button class="btn" id="back">Back to the call</button>
+      <a class="btn" href="ads-seller-onboarding.html#full">Full sprint</a></div>`;
+    Independent.bindReview(); wireNav(); return;
+  }
   $("stage").innerHTML = `
     <div class="label">Day 5 · Ramp review</div>
     <h2>Bring this summary to your manager</h2>
     <p class="lead">Choose one skill to rehearse together. To share your results, print the summary or save it as a PDF.</p>
     ${managerReport()}
+    ${Independent.review()}
     <div class="part survey"><h3>Two optional ratings</h3>
       <p id="confidence-label">How confident are you about leading a discovery call now?</p>${scale("confpost",st.conf.post)}
       <p class="qnum">1 = not at all · 5 = very confident. You chose ${st.conf.pre} on Day 1.</p>
       <p id="usefulness-label">How useful was the planner for preparing your call?</p>${scale("useful",st.useful)}
       <p class="qnum">1 = not useful · 5 = very useful. Neither rating affects readiness.</p>
     </div>
-    <div class="note info"><strong>Day 7 · Spaced recall</strong><br>${st.recall.length ? (ready() ? "All three recall skills are verified. You can revisit your answers." : "Continue your saved recall check.") : "In a live rollout, come back in two days. You can try the follow-up now in this demo."}</div>
-    <div class="navrow"><button class="btn" id="back">Back</button><button class="btn primary" id="recall">Open Day 7 recall</button></div>`;
+    <div class="note info"><strong>Day 7 · Spaced recall</strong><br>${!Independent.approved() ? "Complete the manager review and meet each required rating to unlock recall." : st.recall.length ? (ready() ? "All three recall skills are verified. You can revisit your answers." : "Continue your saved recall check.") : "In a live rollout, come back in two days. You can try the follow-up now in this demo."}</div>
+    <div class="navrow"><button class="btn" id="back">Back</button><button class="btn primary" id="recall" ${Independent.approved() ? "" : "disabled"}>Open Day 7 recall</button></div>`;
   for (const [id,label] of [["confpost","confidence-label"],["useful","usefulness-label"]]) {
     $(id).setAttribute("aria-labelledby",label);
     qa("#"+id+" .scale").forEach(b=>b.onclick=()=>{
@@ -840,12 +888,13 @@ function s5(){
       save();
     });
   }
-  $("recall").onclick = () => { st.reviewed=true; go(6); };
+  Independent.bindReview();
+  $("recall").onclick = () => go(7);
   wireNav();
 }
 function render(){
   side();
-  [s0,s1,s2,s3,s4,s5,s6][st.i]();
+  [s0,s1,s2,s3,s4,Independent.task,s5,s6][st.i]();
   if ($("print")) $("print").onclick=()=>window.print();
   if ($("reset")) $("reset").onclick=()=>{
     if (!confirm("Start over and clear this sprint’s saved answers in this browser?")) return;
@@ -858,10 +907,10 @@ render();
 // The embedded sprint and the full-screen page use the same saved learner record.
 // Reload the latest record on a change from another tab so stale pages cannot undo it.
 window.addEventListener("storage", event => {
-  if (event.key !== KEY || !event.newValue) return;
+  if (sampleCall || event.key !== KEY || !event.newValue) return;
   let latest;
   try { latest = JSON.parse(event.newValue); } catch { return; }
-  if (!Array.isArray(latest.as) || !Array.isArray(latest.recall) || !latest.call || !latest.prep ||
+  if (!Array.isArray(latest.as) || !Array.isArray(latest.recall) || !latest.call || !latest.prep || !latest.work?.attempts?.length ||
       !Number.isInteger(latest.i) || latest.i < 0 || latest.i >= STEPS.length) return;
   hush();
   st = latest;

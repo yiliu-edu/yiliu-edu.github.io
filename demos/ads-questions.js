@@ -1,4 +1,4 @@
-// Shared practice and assessment items. Each answer index is zero-based.
+// Independent assessment and recall. Each answer index is zero-based.
 // Keep keys and item order stable so saved attempts still refer to the same cases.
 window.AdsQuestions = {
   open: [
@@ -25,9 +25,9 @@ window.AdsQuestions = {
     {
       q: 'A moving company asks about promoting its second truck. What is your first reply?',
       o: [
-        'Thanks for reaching out. What kinds of moves would you like that truck to take on?',
-        'Thanks for asking. Shall we compare what nearby movers spend on search?',
-        'Thanks for the call. How many miles can the new truck cover in a day?'
+        'Thanks for calling. What kinds of moves would you like that truck to take on?',
+        'Thanks for asking. Which routes does your second crew already cover each week?',
+        'Thanks for calling. How do customers usually book a truck with your team?'
       ],
       a: 0,
       why: 'Once you know what work the owner wants for the truck, you can narrow the audience for the campaign.'
@@ -49,8 +49,8 @@ window.AdsQuestions = {
       q: 'A bike shop wants more tune-ups. Customers book at the counter. How do you find out what brings them in?',
       o: [
         'How did the last few new riders first hear about the shop?',
-        'When new riders arrive, who helps them pick a service package?',
-        'How many of those walk-ins book another tune-up before leaving?'
+        'Which service do most riders ask about when they walk in?',
+        'How many riders visit your website before booking a tune-up?'
       ],
       a: 0,
       why: 'An in-person booking tells you where the sale happened, while asking about first contact identifies the source.'
@@ -79,8 +79,8 @@ window.AdsQuestions = {
       q: 'A bookkeeper says, “Most of my calls come in at tax time.” What would tell you where new callers come from?',
       o: [
         'What do first-time callers say led them to choose your firm?',
-        'What time of day is the phone busiest during tax season?',
-        'Which of your services do first-time callers ask about most?'
+        'What proportion of new callers use your online appointment form?',
+        'Which local neighborhoods account for the most new clients?'
       ],
       a: 0,
       why: 'Ask what led clients to the firm to distinguish personal recommendations from searches or directory listings.'
@@ -91,9 +91,9 @@ window.AdsQuestions = {
     {
       q: 'A roofer gets calls from ads and yard signs on the same number. How can you tell which calls came from ads?',
       o: [
-        'Compare the total number of calls with last month’s call volume.',
-        'Count each click on the contact page as a completed call.',
-        'Set up call tracking for ads and place a test call to verify the source.'
+        'Compare weekly calls with a similar period before the ads went live.',
+        'Match clicks on the ad’s call button to the total calls for that day.',
+        'Enable ad call tracking and verify the source with a test call.'
       ],
       a: 2,
       why: 'Testing call tracking before launch verifies that an ad-driven call can be distinguished from a yard-sign inquiry.'
@@ -101,15 +101,15 @@ window.AdsQuestions = {
     {
       q: 'A cooking school wants paid enrollments. The site counts visits to its payment page. What should you verify?',
       o: [
-        'Can we tie each confirmed payment back to its source and test the checkout?',
-        'Can we track which class pages get the most clicks before checkout?',
-        'Can we report the total number of visits to the payment page each week?'
+        'Can we trace a test payment back to the ad that started the visit?',
+        'Can we trace each checkout start back to a particular class ad?',
+        'Can we compare weekly ad clicks with the school’s total paid enrollments?'
       ],
       a: 0,
       why: 'A visit to checkout can end without a sale, so test that a completed enrollment is recorded with its source.'
     },
     {
-      q: 'A landscaper books site visits after receiving web forms. Which question tests whether ads lead to actual visits?',
+      q: 'A landscaper books site visits after receiving web forms. Which question tests whether ads lead to booked visits?',
       o: [
         'Can you see how often a visitor starts the estimate form?',
         'Can you link each booked visit to the source of its inquiry?',
@@ -121,8 +121,8 @@ window.AdsQuestions = {
     {
       q: 'A pottery studio uses a separate booking site for workshops. How would you check that a search ad led to a reservation?',
       o: [
-        'Count all workshop reservations on days when the ads run.',
-        'Record each click from the studio website to the booking site as a reservation.',
+        'Compare reservations with ad clicks for the same workshop dates.',
+        'Verify the ad source on the link that opens the booking site.',
         'Make a test booking and look for the ad source on the reservation.'
       ],
       a: 2,
@@ -135,8 +135,8 @@ window.AdsQuestions = {
       q: 'A car wash has empty weekday mornings and full weekends. It can afford a two-week test. What do you propose?',
       o: [
         'Test local morning searches and track weekday morning bookings from ads.',
-        'Run local search ads all week and compare total site visits with the previous two weeks.',
-        'Focus ads on the busiest weekend hours and track the cost per completed wash.'
+        'Test weekday morning searches and compare views of the booking page.',
+        'Test local commuter searches and count all weekday bookings from ads.'
       ],
       a: 0,
       why: 'The owner needs weekday morning bookings, so both the offer and the measure should target that gap.'
@@ -144,8 +144,8 @@ window.AdsQuestions = {
     {
       q: 'A tailor wants more bridal alterations and has a limited budget. Which pilot would give the clearest evidence?',
       o: [
-        'Test local searches for tailoring and count all calls coming into the shop.',
-        'Test bridal searches across the state and compare website visits by city.',
+        'Test local bridal searches for 14 days and count visits to the price list.',
+        'Test local tailoring searches for 14 days and count all fitting requests.',
         'Test local bridal searches for 14 days and track fittings booked from ads.'
       ],
       a: 2,
@@ -156,7 +156,7 @@ window.AdsQuestions = {
       o: [
         'Test local outdoor activity searches and track visits to the group pricing page.',
         'Test group kayak rental searches for two weeks and count group deposits from ads.',
-        'Test searches for all kayak rentals and track the total value of individual bookings.'
+        'Test group kayak rental searches and compare weekly deposits for all rentals.'
       ],
       a: 1,
       why: 'A deposit tied to an ad gives clearer evidence of a group rental than a pricing-page visit.'
@@ -173,12 +173,55 @@ window.AdsQuestions = {
     }
   ],
 
+  price: [
+    {
+      q: 'A garden center has $350 for a ten-day test, including a $50 setup fee. “How much could we put into ads each day if we spread it evenly?”',
+      o: [
+        'We could plan on $35 a day for ten days. Would you approve the setup fee separately?',
+        'That leaves $30 a day. Shall we cap ads at $300 for the ten days and keep $50 for setup?',
+        'Can we plan on $35 a day for the first week and trim the final days to cover setup?'
+      ],
+      a: 1,
+      why: 'The fee comes out of the $350 total. That leaves $300 for ads over ten days, or $30 per day on average.'
+    },
+    {
+      q: 'A glazier asks, “If I approve $240 for two weeks, how many quote requests am I buying?” Similar jobs have averaged $30 per request.',
+      o: [
+        'At that rate, about eight. Can we cap the two weeks at $240 and track actual requests?',
+        'I’d quote eight requests for $240 over two weeks. Can we use that as the minimum in the order?',
+        'I’d treat $30 as our maximum per request. Can we keep the ads running until eight come in?'
+      ],
+      a: 0,
+      why: 'At $30 per request, $240 would buy about eight if costs hold. The historical average gives an estimate. Only the budget limit is under your control.'
+    },
+    {
+      q: 'A gym has $600 for all ads this month. A membership campaign has spent $380 and needs another $140 reserved. “Can we add a one-week class test?”',
+      o: [
+        'We have $220 left this month. Can I put that toward the class test and check spending daily?',
+        'I’d split the remaining $220 evenly. Can we budget $110 for the class test this week?',
+        'We can keep $140 for memberships. Would you approve up to $80 for the class test this week?'
+      ],
+      a: 2,
+      why: 'After $380 spent and $140 reserved, $80 is available for the new test. Ask before allocating that amount.'
+    },
+    {
+      q: 'A florist asks for a firm price for a seven-day wedding campaign. You have no local cost data or approved budget. “Can you give me a number today?”',
+      o: [
+        'I can quote last week’s bouquet campaign for seven days. Shall we adjust once we see demand?',
+        'What limit fits this week? I’ll bring local estimates and a seven-day plan for approval.',
+        'Could we run a small test today and use the first day’s bill to set the full week’s budget?'
+      ],
+      a: 1,
+      why: 'The seller needs a budget boundary and a relevant estimate. Get approval for the plan before spending, including any exploratory test.'
+    }
+  ],
+
   concern: [
     {
       q: 'A locksmith says, “Last time we paid for calls outside our service area.” Which reply addresses that risk?',
       o: [
-        'That’s frustrating. Would a launch credit help while we rebuild the campaign?',
-        'I understand. Should we lower the bid and check the average cost per click?',
+        'I hear you. Can we narrow the area and track the cost of each click?',
+        'I understand. Should we compare costs per call in the old and new areas?',
         'That’s frustrating. Which areas count? Let’s track cost per local job.'
       ],
       a: 2,
@@ -222,7 +265,7 @@ window.AdsQuestions = {
       o: [
         'Can you send availability by June 3 so we can review my test plan together on June 5?',
         'I’ll send a sample plan on June 3. Could you get back to me once you know your room count?',
-        'Could we stay in touch about midweek rates while you check which rooms are available?'
+        'Can we meet June 5 to compare room rates? I’ll bring examples of local hotel offers.'
       ],
       a: 0,
       why: 'Both parties know what to prepare and when they will review the plan together.'
@@ -230,9 +273,9 @@ window.AdsQuestions = {
     {
       q: 'A dog trainer wants a partner’s input before deciding. What close would give everyone a concrete next step?',
       o: [
-        'I’ll send the outline on May 6. Could you pass it to your partner when you get a chance?',
+        'I’ll email the outline May 6. Could your partner get back to us after reading it?',
         'Can you invite your partner for May 9 at noon? I’ll bring two options.',
-        'Would you ask your partner to review the options and let me know when you’re both free?'
+        'Can we meet May 9 at noon to pick a plan and get your partner’s input afterward?'
       ],
       a: 1,
       why: 'A proposed meeting time and clear roles make it easy for both decision makers to participate.'
@@ -384,7 +427,7 @@ window.AdsQuestions = {
         'Link to the weekend class schedule with availability and booking details.'
       ],
       a: 2,
-      why: 'The relevant page lets visitors see what qualifies for delivery today and complete the promised order.'
+      why: 'The weekend schedule lets visitors find the promised pottery lessons, check available places and book a class.'
     }
   ],
 
