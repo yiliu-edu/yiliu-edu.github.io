@@ -104,7 +104,8 @@ main{min-width:0}
 .crm{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#1B2A41;color:#E3EAF3;border-radius:12px;padding:12px 14px;white-space:pre-wrap;line-height:1.6}
 .qnum{font-size:13px;color:var(--muted)}
 .score{font-size:34px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
-.pd:disabled{cursor:not-allowed;opacity:.55}
+.pd:disabled{cursor:not-allowed;color:#5a687b;opacity:1}
+.pd:disabled .day,.pd:disabled .dot{color:#5a687b}
 .pd:disabled:hover{background:none}
 .lockmsg{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;color:var(--muted)}
 .scale{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;cursor:pointer;color:var(--ink)}
@@ -131,6 +132,9 @@ th{background:var(--bar);color:#fff;font-weight:600;font-size:13px}
 .state{margin-top:10px;background:var(--tint);border-radius:9px;padding:9px 10px;color:var(--navy);font-size:14px;font-weight:700}
 .state.pass{background:var(--good-soft);color:var(--good)}
 .state.attention{background:var(--warn-soft);color:#8c3613}
+.skills summary{padding:9px 0;color:var(--navy);font-weight:700}
+.skills:not([open]){margin-bottom:-7px}
+.skills[open] #skill-details{border-top:1px solid var(--line)}
 .panel a{color:var(--navy);text-underline-offset:3px}
 .btn{color:var(--navy)}
 .btn.primary{background:#2e629f;border-color:#2e629f;color:white}
@@ -165,7 +169,9 @@ th{background:var(--bar);color:#fff;font-weight:600;font-size:13px}
 @media(max-width:880px){
   .pd{flex:0 0 auto}.path{padding-bottom:5px}
   aside .card:nth-child(2){display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-  #kpis{display:contents}#kpis .kpi{display:none}.state,#progress{margin:0}
+  #kpis{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px;width:100%}
+  .state,#progress,.skills:not([open]){margin:0}
+  .skills[open]{flex-basis:100%}
   aside .meter{display:none}.wrap{gap:12px;padding:12px 10px 50px}
 }
 @media(max-width:580px){.moves{grid-template-columns:1fr}
@@ -202,18 +208,24 @@ th{background:var(--bar);color:#fff;font-weight:600;font-size:13px}
 <a href="../index.html" style="background:#FFFFFF;color:#1C4587;text-decoration:none;border-radius:99px;padding:9px 16px;border:1.5px solid #1C4587;box-shadow:0 6px 18px rgba(28,69,135,.15)">Portfolio home</a></div>
 <script>(function(){var b=document.getElementById("pf-back");function f(){if(location.hash==="#full"){b.hidden=false;b.style.display="flex"}else{b.hidden=true;b.style.display="none"}}f();addEventListener("hashchange",f)})();</script>
 <header class="top"><div class="in">
-  <div><div class="k">Sparrowline Ads · New seller onboarding</div><h1>From Hello to First Pitch</h1><p>Prepare a call, practice with Rosa and try new client situations on your own before your first supervised pitch.</p></div>
+  <div><div class="k">Sparrowline Ads · New seller onboarding</div><h1>From Hello to First Pitch</h1><p>Practice with Rosa, a bakery owner, as you prepare for a supervised call on Day 10.</p></div>
 </div></header>
 <div class="wrap">
   <aside>
     <div class="card">
-      <div class="label">Your ramp</div>
+      <div class="label">Your learning path</div>
       <nav class="path" id="path" aria-label="Onboarding steps"></nav>
     </div>
     <div class="card">
       <div class="label">Learning progress</div><div id="progress"></div>
       <div class="meter" aria-hidden="true"><i id="rd" style="width:0%"></i></div>
-      <div style="margin-top:8px" id="kpis"></div>
+      <div id="kpis">
+        <div id="readiness" class="state" role="status"></div>
+        <details class="skills">
+          <summary>Skill breakdown</summary>
+          <div id="skill-details"></div>
+        </details>
+      </div>
     </div>
   </aside>
   <main><section class="panel" id="stage" aria-live="polite"></section></main>
@@ -420,7 +432,7 @@ function side(){
   }
   $("rd").style.width = (count / STEPS.length * 100) + "%";
   $("progress").textContent = count + " of " + STEPS.length + " steps";
-  $("kpis").innerHTML = [
+  $("skill-details").innerHTML = [
     ["Pre-check", stepDone(0) ? baseline() + " / 4" : "–"],
     ["Topics mastered", mastery() + " / 4"],
     ["Bakery plan", prepScore() + " / 3"],
@@ -429,8 +441,10 @@ function side(){
     ["Day 4 first attempt", initialDone() ? firstScore(st.as,5) + " / 5" : "–"],
     ["Written call", Independent.summary()],
     ["Recall verified", recallMarked() ? (3-recallGaps().length) + " / 3" : "–"]
-  ].map(([k,v]) => `<div class="kpi"><span>${k}</span><b>${v}</b></div>`).join("") +
-    `<div class="state ${ready() ? "pass" : ["Needs practice","New call needed"].includes(status()) ? "attention" : ""}" role="status">${status()}</div>`;
+  ].map(([k,v]) => `<div class="kpi"><span>${k}</span><b>${v}</b></div>`).join("");
+  const state = status();
+  $("readiness").className = "state" + (ready() ? " pass" : ["Needs practice","New call needed"].includes(state) ? " attention" : "");
+  if ($("readiness").textContent !== state) $("readiness").textContent = state;
 }
 function go(i){ if (!unlocked(i)) return; if (typeof hush === "function") hush(); st.i = i; render(); save(); const head = $("stage").querySelector("h2"); head.tabIndex = -1; head.focus({preventScroll:true}); if (window.innerWidth <= 880) $("stage").scrollIntoView({block:"start"}); else window.scrollTo({top:0, behavior: RM ? "auto" : "smooth"}); }
 function nav(nextLabel){
@@ -449,10 +463,9 @@ function s0(){
   const answered = Object.keys(st.pre).length;
   $("stage").innerHTML = `
     <div class="label">Day 1 · Start</div>
-    <h2>Welcome to the sales team. Aim for a supervised call on Day 10.</h2>
-    <p class="lead">Answer four questions to find out which topics you can skip. A missed question puts a short lesson on your path. You’ll get another chance to show that skill.</p>
-    <div class="note info"><strong>Your goal</strong> is to discover what a client needs, recommend a measurable test, handle concerns, agree on a dated next step and check the call note. On Day 4, pass a five-question check and write a full call and CRM note for a new client. A manager reviews your work before Day 7.</div>
-    <div class="part"><h3>Before you start</h3><p id="pre-prompt" style="font-size:15px">How confident are you about running a discovery call with a small business owner today?</p>${scale("confpre", st.conf.pre)}<p class="qnum">1 = not at all · 5 = very confident. You’ll answer again at the end.</p></div>
+    <h2>Welcome to the sales team</h2>
+    <p class="lead">You’ll learn to turn a client’s goal into an ad test they can measure. Start by rating your confidence, then answer four questions to skip topics you already know.</p>
+    <div class="part"><h3>Rate your confidence</h3><p id="pre-prompt" style="font-size:15px">How confident are you about running a discovery call with a small business owner today?</p>${scale("confpre", st.conf.pre)}<p class="qnum">1 = not at all · 5 = very confident. You’ll answer again at the end.</p></div>
     <div class="part"><h3>Pre-check (${answered} of 4)</h3>
       ${TOPICS.map((t, i) => {
         const a = st.pre[t.id];
@@ -798,7 +811,7 @@ function checkScreen(recall){
     </div>
     ${!initial ? `<div class="note ${right(latest) ? "" : "warn"}"><strong>${LABEL[latest.id]} · ${right(latest) ? "Verified" : "Try again"}</strong><br>${esc(question(latest).why)}</div>` : ""}
     ${complete ? (recall
-      ? `<p class="lead">You’ve demonstrated the required skills in the sprint. Ask your manager to shadow your first live call and review the CRM note together.</p>
+      ? `<p class="lead">Plan your first supervised call with your manager. Review the <a href="../kit/sales/day-10-observation.html" target="_blank" rel="noopener">Day 10 observation form</a> together before the call. Your manager will observe with permission, check your CRM note and decide when you can lead calls on your own.</p>
          ${managerReport()}${Independent.review()}`
       : `<div class="note">You verified all four sales decisions${coached().length ? " and every coached move" : ""}. ${count<5 ? "You’ll revisit "+LABEL[items[4].id].toLowerCase()+" in the Day 7 check." : "Next, write your own replies to a new client."}</div>`)
      : `<div class="note warn outstanding"><b>Still to verify</b><br>${listNames(remaining)}</div>
@@ -855,7 +868,9 @@ function managerReport(){
     ${strong.length ? `<p>Demonstrated on the first try with Rosa and another client · ${listNames(strong)}</p>` : ""}
     ${focus.length ? focus.map(id=>`<p class="tip"><b>${LABEL[id]}</b> · ${COACH[id]}</p>`).join("") :
       "<p>Ask the seller to explain the plan in their own words and respond to an unexpected concern.</p>"}
-    <p>On Day 10, use the <a href="../kit/sales/first-call-rubric.md" target="_blank" rel="noopener">first-call rubric</a> to observe the call. Allow 15 minutes afterward for feedback and one practice goal.</p>
+    <h3>Day 10 · First supervised call</h3>
+    <p>With permission, observe the call and check the CRM note against it. Use the <a href="../kit/sales/day-10-observation.html" target="_blank" rel="noopener">first live call rubric</a>. Pricing and permission, the dated next step and the CRM note each require 3/3. The other four skills each require at least 2/3.</p>
+    <p>If a skill never comes up, mark it “Not observed.” Keep supervision in place and check any missing or below-target skills on another supervised call. Allow 15 minutes for feedback and one practice goal. Once all seven criteria are met, the manager decides whether to approve independent calls.</p>
   </section>`;
 }
 function s5(){

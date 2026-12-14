@@ -15,9 +15,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Bowlby+One&family=Montserrat:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/site.css?v=16">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/first-pitch.css?v=1">
 </head>
-<body>
+<body class="first-pitch">
 <header class="bar">
   <div class="wrap">
     <a class="site" href="index.html"><svg aria-hidden="true" viewBox="4 6 58 52"><g>
@@ -70,57 +70,127 @@
     </div>
   </div>
 </header>
-<main>
-<div class="ptitle wrap">
-  <p style="margin:0 0 6px"><a href="workplace-learning.html" style="color:var(--blue);text-decoration:none">← Workplace Learning</a></p>
-  <h1>From Hello to First Pitch</h1>
-  <p class="measure">How do you know a new seller is ready for a first client call? I designed a five-day sprint where sellers practice with a bakery owner, then write their own replies to a different client for a manager to review.</p>
-  <div class="btns" style="justify-content:center;margin-top:16px"><a class="btn primary" href="demos/ads-seller-onboarding.html#full">Try the demo</a><a class="btn" href="#demo">Play it on this page</a><a class="btn" href="#scenario">Rosa’s call</a><a class="btn" href="demos/ads-seller-onboarding.html?preview=independent#full">Independent call</a></div>
-</div>
-<div class="wrap"><hr class="rule"></div>
-<section class="wrap prose" style="padding-top:0">
-  <div class="two">
-    <h2>The problem</h2>
-    <div class="prose">
-      <p class="measure">At Sparrowline Ads, a fictional search ad platform, new sellers spend weeks learning product features. On their first calls, they pitch too soon, promise results they can’t measure and hang up without agreeing on a next step.</p>
-      <p class="measure">Rosa spent $500 advertising her bakery. She got a report full of clicks and still has no idea which orders came from ads. When she asks how much a new test would cost, sellers have to answer without promising results or assuming she has agreed to spend.</p>
+<main class="fp-main" id="main">
+<div class="wrap">
+  <div class="fp-hero">
+    <div>
+      <a class="fp-back" href="workplace-learning.html#first-pitch">← Workplace Learning</a>
+      <p class="fp-kicker">Ads seller onboarding · Fictional case</p>
+      <h1>From Hello to <span>First Pitch</span></h1>
+      <p class="fp-lead">New sellers know the product but pitch too soon. I built a five-day sprint to help them uncover a client’s goal, explain the cost and agree on a next step.</p>
+      <div class="fp-actions"><a class="btn primary" href="demos/ads-seller-scenario.html#full">Try Rosa’s call</a><a class="btn" href="demos/ads-seller-onboarding.html#full">Start the full sprint</a></div>
     </div>
+    <figure class="fp-bakery">
+      <img src="images/rosa-bakery.svg" width="700" height="470" alt="Rosa behind the counter at her bakery">
+      <figcaption>
+        <button type="button" class="fp-audio" id="fp-voice" aria-label="Play Rosa’s question" hidden><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path id="fp-play" d="M7 4v16l13-8z"/></svg></button>
+        <div><span>Rosa · Bakery owner</span><blockquote>“What’s the most I’d spend for the whole two weeks?”</blockquote><span id="voice-help" role="status"></span></div>
+        <audio id="fp-audio" preload="none" src="demos/audio/rosa/price.mp3"></audio>
+      </figcaption>
+    </figure>
   </div>
-  <div class="two">
-    <h2>Business goal and action map</h2>
-    <div class="prose">
-      <p class="measure">The proposed targets are to cut time to a first qualified pitch from about <b>20 days to 10</b> and to end at least <b>80% of first live calls</b> with a dated next step. A pitch qualifies when the seller uncovers the client’s goal on a live discovery call and recommends a measurable campaign tailored to it.</p>
-      <div class="amap">
+  <dl class="fp-brief">
+    <div><dt>My role</dt><dd>Instructional design, scenario writing and front-end development</dd></div>
+    <div><dt>Audience</dt><dd>New sellers at Sparrowline Ads, a fictional search advertising platform</dd></div>
+    <div><dt>Business target</dt><dd>Move the first qualified pitch from about 20 days to 10</dd></div>
+  </dl>
+  <nav class="fp-nav" aria-label="Case study sections">
+    <a href="#decision">The call</a><a href="#pathway">Learning path</a><a href="#evidence">Testing &amp; iteration</a><a href="#practice">Demos</a><a href="#resources">Design files</a>
+  </nav>
+  <section class="fp-section" id="decision" aria-labelledby="decision-title">
+    <div class="fp-pair"><div><p class="fp-kicker">01 · The challenge</p><h2 id="decision-title">What does “Thursday works” mean?</h2></div>
+    <div class="fp-copy"><p>Rosa spent $500 on ads and got a report full of clicks. She still can’t tell which catering orders came from the ads. A new seller who opens with a discount misses her real concern.</p>
+    <p>I wrote two versions of Thursday’s meeting. Which one Rosa accepts depends on when the seller asks about money. Try all three paths to see why she might decline a meeting altogether.</p></div></div>
+    <div class="fp-compare" id="examples">
+      <div id="example-controls" hidden>
+        <p class="fp-eyeline">Compare seller choices</p>
+        <div class="fp-choice" role="group" aria-label="Example conversation">
+          <button type="button" data-path="0" aria-pressed="true" aria-controls="fp-response">Ask how customers find her</button>
+          <button type="button" data-path="1" aria-pressed="false" aria-controls="fp-response">Ask about budget first</button>
+          <button type="button" data-path="2" aria-pressed="false" aria-controls="fp-response">Push for a signature</button>
+        </div>
+      </div>
+      <div id="fp-response" aria-live="polite" aria-atomic="true">
+        <div><p class="fp-eyeline">Seller</p><blockquote id="seller-line">“When those orders were coming in, how did new catering customers usually find you?”</blockquote></div>
+        <div class="fp-outcome"><p class="fp-eyeline" id="score-line">100/100 trust · Tracking setup booked</p>
+        <h3 id="next-title">Thursday is for tracking.</h3><p id="next-meaning">Rosa agrees to set up call tracking and review results on the 28th. The proposed $140 limit still needs her approval.</p></div>
+      </div>
+      <p class="fp-caption">These examples use the course’s scoring rules and leave your progress unchanged.</p>
+    </div>
+  </section>
+  <section class="fp-section" id="pathway" aria-labelledby="pathway-h">
+    <div class="fp-pair"><div><p class="fp-kicker">02 · Learning path</p><h2 id="pathway-h">From choosing a reply to writing one</h2></div>
+    <div class="fp-copy"><p>A coached call can show what a seller recognizes. To see what they can say on their own, I gave them a second client and removed the answer choices. A manager reviews the replies and the customer record (CRM note) before the seller moves on.</p>
+    <a class="fp-inline" href="demos/ads-seller-onboarding.html?preview=independent#full">Try the independent call with Maya →</a></div></div>
+    <ol class="fp-path">
+      <li><span>Days 1–2</span><h3>Prepare</h3><p>Test out of familiar ad concepts. Build a call plan with three decisions about Rosa’s business.</p></li>
+      <li><span>Day 3</span><h3>Practice</h3><p>Navigate seven decisions, earn 70 or more trust points and agree on a date. Correct a missing goal in the CRM note.</p></li>
+      <li><span>Days 4–5</span><h3>Demonstrate</h3><p>Recheck coached skills. Write six replies and a CRM note for a new client. A manager scores seven behaviors.</p></li>
+      <li><span>Days 7 &amp; 10</span><h3>Apply</h3><p>Recall three skills in new situations. After a pass, a manager observes the first live call and checks the note.</p></li>
+    </ol>
+    <div class="fp-rule"><strong>Why 20 out of 21 can still mean “try again”</strong><p>Pricing, the dated next step and the CRM note each need 3/3. A seller who leaves the maximum cost unclear has to try a different client, even with full marks everywhere else. The other four skills each need at least 2/3.</p></div>
+  </section>
+  <section class="fp-section" id="evidence" aria-labelledby="evidence-title">
+    <div class="fp-pair"><div><p class="fp-kicker">03 · Testing &amp; iteration</p><h2 id="evidence-title">Where a high score could mislead</h2></div>
+    <div class="fp-copy"><p>I checked the prototype for cases where the numbers could hide a costly mistake. The checks below test the software and scoring rules. A learner pilot is still needed to see how people use them.</p></div></div>
+    <div class="fp-changes">
+      <div><h3>Respecting a refusal</h3><p>Rosa can end a call with <strong>80/100 trust</strong> if the seller pushes for a signature. The call also requires a dated agreement to pass. All eight early endings at or above 70 were blocked across 1,828 possible paths.</p>
+        <a href="https://github.com/yiliu-edu/yiliu-edu.github.io/blob/main/tools/first-pitch/rosa-paths.test.cjs">See the automated path checks</a></div>
+      <div><h3>Checking cost on the job</h3><p>The written assessment required a clear price, but my original live-call form omitted it. I added a pricing and permission check. If it never comes up, the manager records the gap and observes another call.</p>
+        <a href="kit/sales/day-10-observation.html">Use the Day 10 observation form</a></div>
+      <div><h3>Testing with people next</h3><p>I would ask five new sellers to work through the call and invite two managers to rate the same responses independently. I want to see where they disagree about permission to spend.</p>
+        <a href="kit/sales/learner-pilot.html">Open the learner pilot kit</a></div>
+    </div>
+  </section>
+  <section class="fp-section" id="practice" aria-labelledby="practice-title">
+    <p class="fp-kicker">04 · Try the work</p><h2 id="practice-title">Take a call or explore the sprint</h2>
+    <p class="fp-intro">Use fictional details. The full sprint saves progress in this browser. Standalone calls leave that record unchanged.</p>
+    <div class="fp-samples">
+      <div><h3>Rosa’s call</h3><p>Listen to a bakery owner, choose a response and see what she agrees to.</p><a href="demos/ads-seller-scenario.html#full">Practice with Rosa →</a></div>
+      <div><h3>Independent call</h3><p>Write your own replies for a bike shop owner, then try the manager role.</p><a href="demos/ads-seller-onboarding.html?preview=independent#full">Write six replies →</a></div>
+      <div><h3>Full sprint</h3><p>Start with the pre-check and work through the recall and review steps.</p><a href="demos/ads-seller-onboarding.html#full">Start the sprint →</a></div>
+    </div>
+    <details class="field-notes" id="demo"><summary id="demo-h">Play the full sprint on this page</summary>
+      <div class="demo"><div class="bar2"><span>Ads seller onboarding</span><a href="demos/ads-seller-onboarding.html#full">Open full screen ↗</a></div>
+      <iframe loading="lazy" src="demos/ads-seller-onboarding.html" title="Ads seller onboarding sprint demo"></iframe></div>
+    </details>
+    <details class="field-notes" id="scenario"><summary id="sc-h">Play Rosa’s call on this page</summary>
+      <div class="demo"><div class="bar2"><span>Discovery call with Rosa</span><a href="demos/ads-seller-scenario.html#full">Open full screen ↗</a></div>
+      <iframe loading="lazy" src="demos/ads-seller-scenario.html" title="Discovery call branching scenario"></iframe></div>
+    </details>
+  </section>
+  <section class="fp-section" id="resources" aria-labelledby="resources-title">
+    <p class="fp-kicker">05 · Behind the design</p><h2 id="resources-title">Design files and decisions</h2>
+    <p class="fp-intro">I built the simulations in HTML, CSS and JavaScript. The build guide maps Rosa’s call to Storyline 360 slides, states and triggers.</p>
+    <div class="fp-links">
+      <a href="kit/sales/storyline-build-guide.md">Storyline build guide</a>
+      <a href="kit/sales/client-persona-prompt.md">Client and coach prompt</a>
+      <a href="kit/sales/scenario-drafting-prompt.md">Scenario writing prompt</a>
+      <a href="kit/sales/first-call-rubric.md" download>Day 10 rubric (Markdown)</a>
+    </div>
+    <details class="field-notes" id="action-map">
+    <summary>Action map and performance barriers</summary>
+    <div class="fp-notes"><p>I used Gilbert’s Behavior Engineering Model to separate problems I could address through training from changes the manager needed to make.</p><div class="amap">
         <div><span class="lbl">Business goal</span><p>First qualified pitch by Day 10</p></div>
         <div><span class="lbl">What sellers must do</span><ul><li>Ask about the client’s goal before recommending</li><li>Match a small, measurable campaign to that goal</li><li>Explain the total cost and get permission before spending</li><li>Answer a concern without discounting</li><li>Agree on a date and who does what</li><li>Check the AI-drafted call note before saving</li></ul></div>
         <div><span class="lbl">Practice in the demo</span><ul><li>Day 2 · Plan the call</li><li>Day 3 · Talk to Rosa and check the AI-drafted note</li><li>Day 4 · Make five decisions, then write a new call and CRM note</li><li>Day 5 · Review the work with a manager</li><li>Day 7 · Recall and apply three skills</li></ul></div>
         <div><span class="lbl">Minimum information</span><ul><li>Four essentials cards</li><li>Call planner</li><li>Call stages</li></ul></div>
-      </div>
-    </div>
-  </div>
-  <div class="two">
-    <h2>Gilbert’s Behavior Engineering Model</h2>
-    <div class="prose">
-      <p class="measure">I used Gilbert’s model to separate skills that sellers need to practice from changes a manager can make to the work itself.</p>
-      <div class="tablewrap"><table>
-        <thead><tr><th>#</th><th>Cell</th><th>What gets in the way</th><th>How it’s addressed</th><th>Fixed by</th></tr></thead>
+      </div><div class="tablewrap" tabindex="0" role="region" aria-label="Gilbert’s Behavior Engineering Model"><table>
+        <thead><tr><th scope="col">#</th><th scope="col">Cell</th><th scope="col">What gets in the way</th><th scope="col">How it’s addressed</th><th scope="col">Fixed by</th></tr></thead>
         <tbody>
           <tr><td>1</td><td>Information</td><td>New sellers don’t know what “ready” looks like</td><td>Shared criteria and a summary for the manager’s coaching conversation</td><td>Process</td></tr>
           <tr><td>2</td><td>Resources</td><td>Nothing to use during a live call</td><td>A planner with discovery questions, likely concerns and possible success measures for three client types</td><td>Job aid</td></tr>
-          <tr><td>3</td><td>Incentives</td><td>Early calls are judged on closing, so sellers pitch too soon</td><td>First-call rating on the call stages and a dated next step (<a href="kit/sales/first-call-rubric.md">first-call rubric</a>)</td><td>Process</td></tr>
+          <tr><td>3</td><td>Incentives</td><td>Early calls are judged on closing, so sellers pitch too soon</td><td>First-call rating on the call stages and a dated next step (<a href="kit/sales/day-10-observation.html">first-call rubric</a>)</td><td>Process</td></tr>
           <tr><td>4</td><td>Knowledge and skills</td><td>Ad concepts and discovery skills are new</td><td>Four short lessons, a coached role-play and a written call simulation</td><td>Training</td></tr>
           <tr><td>5</td><td>Capacity</td><td>Too much content in week one</td><td>Sellers can skip the cards for topics they already know</td><td>Design</td></tr>
           <tr><td>6</td><td>Motives</td><td>Fear of looking unprepared in front of a real client</td><td>A private practice call with replays and feedback on each decision</td><td>Design</td></tr>
         </tbody>
-      </table></div>
-    </div>
-  </div>
-  <div class="two">
-    <h2>Objectives and evidence</h2>
-    <div class="prose">
-      <p class="measure">I worked backward from the first client call. Each step gives the seller and manager a specific piece of evidence to review.</p>
-      <div class="tablewrap"><table>
-        <thead><tr><th>#</th><th>Objective (audience, behavior, condition, degree)</th><th>Evidence in the demo</th></tr></thead>
+      </table></div></div>
+  </details>
+  <details class="field-notes" id="objectives">
+    <summary>Seven objectives and their assessments</summary>
+    <div class="fp-notes"><p>I worked backward from the first client call. Each task asks sellers to demonstrate a behavior their manager can observe.</p><div class="tablewrap" tabindex="0" role="region" aria-label="Objectives and evidence"><table>
+        <thead><tr><th scope="col">#</th><th scope="col">Objective (audience, behavior, condition, degree)</th><th scope="col">Evidence in the demo</th></tr></thead>
         <tbody>
           <tr><td>1</td><td>Without the cards, choose the right answer on ad ranking, negative keywords, landing page relevance and return on ad spend (ROAS).</td><td>Day 1 · All four topics correct, with the original pre-check score kept separately</td></tr>
           <tr><td>2</td><td>Using the bakery planner, choose an opening question, a business need to investigate and a way to measure success.</td><td>Day 2 · All three preparation decisions correct</td></tr>
@@ -130,104 +200,12 @@
           <tr><td>6</td><td>Without hints, write six replies to a new client and a CRM note that accurately records the exchange.</td><td>Day 4, part 2 and Day 5 · A manager scores seven behaviors. Pricing, the dated next step and the CRM note each need 3/3. The other four each need at least 2/3.</td></tr>
           <tr><td>7</td><td>Apply three skills again in different client situations without the lesson cards.</td><td>Day 7 · All three correct, with another attempt on any missed skill</td></tr>
         </tbody>
-      </table></div>
-    </div>
-  </div>
-  <div class="two">
-    <h2>Design decisions</h2>
-    <div class="decisions">
-      <div class="decision"><h3>Keep the starting score</h3><p>Experienced sellers can skip familiar topics. If someone misses a ROAS calculation, the next check asks them to calculate it again with different numbers. The pre-check score stays visible.</p></div>
-      <div class="decision"><h3>Use the planner on a real task</h3><p>Sellers can explore a clinic, a furniture shop and a bakery. To prepare for Rosa, they use the bakery planner to make three decisions before calling.</p></div>
-      <div class="decision"><h3>Let Rosa set the limits</h3><p>Ask about budget before learning how buyers find the bakery and Rosa will only consider a $70 proposal with her manager. Discover how orders come in and she may agree to set up tracking. Push twice or ask her to sign before she agrees and she ends the call, even with high trust.</p></div>
-      <div class="decision"><h3>Record what Rosa agreed to</h3><p>A Thursday meeting could mean reviewing a proposal or setting up call tracking. The draft reflects the agreement on that call. Sellers compare it with the transcript and restore the missing target before saving.</p></div>
-      <div class="decision"><h3>Check the same skill with another client</h3><p>Trust starts at 28. A corrected reply earns half credit. The sprint remembers coached skills across replays and checks them again on Day 4. Each of the 11 skills has four assessment cases. If a seller exhausts those cases, a manager needs to observe a fresh example.</p></div>
-      <div class="decision"><h3>Ask for the seller’s own words</h3><p>Maya has $180 to bring more weekday tune-ups into her bike shop. Sellers answer six scripted prompts, including her question about the most she could pay, without answer choices. A manager reviews their replies and CRM note, cites evidence and confirms the ratings. Sellers who need more practice try another client. Their earlier work stays visible.</p></div>
-    </div>
-  </div>
-</section>
-<section class="wrap" id="demo" aria-labelledby="demo-h" style="padding-top:8px">
-  <div class="sechead">
-    <h2 id="demo-h">Try the sprint yourself</h2>
-    <p class="muted measure">On Day 3, watch how Rosa’s willingness to commit changes with your questions. On Day 4, complete the scenario check and write your own replies in “Independent call.” After submitting, check your transcript and CRM note against the seven skills. On Day 5, try the manager role and cite evidence for your ratings. A passing review unlocks Day 7. The demo saves answers in this browser and simulates the review without a separate manager login. Use fictional details.</p>
-  </div>
-  <div class="demo">
-    <div class="bar2"><span>From Hello to First Pitch · ads seller onboarding</span><a href="demos/ads-seller-onboarding.html#full">Open full screen ↗</a></div>
-    <iframe src="demos/ads-seller-onboarding.html" title="Ads seller onboarding sprint demo"></iframe>
-  </div>
-</section>
-<section class="wrap" id="scenario" aria-labelledby="sc-h" style="padding-top:8px">
-  <div class="sechead">
-    <h2 id="sc-h">The call as a branching scenario</h2>
-    <p class="muted measure">Try just the seven decisions from Day 3 without changing your sprint record. Ask how customers find Rosa, then replay and ask about budget instead. Compare the spending limits and the meetings she’ll accept. Optional practice draws from 28 cases, separate from the 44 used for assessment. I built it in HTML and mapped the slides, layers, states, variables and triggers in the <a href="kit/sales/storyline-build-guide.md">Storyline 360 build guide</a>.</p>
-  </div>
-  <div class="demo">
-    <div class="bar2"><span>Discovery Call with Rosa · branching scenario</span><a href="demos/ads-seller-scenario.html#full">Open full screen ↗</a></div>
-    <iframe src="demos/ads-seller-scenario.html" title="Discovery call branching scenario" style="height:640px"></iframe>
-  </div>
-</section>
-<section class="wrap prose" aria-labelledby="ai-h">
-  <div class="two">
-    <h2 id="ai-h">How I use AI in the sprint</h2>
-    <div class="prose">
-      <p class="measure">I used AI to draft client dialogue and develop practice situations. Rosa follows a script with prerecorded audio. For the independent call, I designed an optional second review. When enabled, it sends the seller’s six replies and CRM note to OpenAI only with their permission. Each suggested score must quote the seller’s words. The manager reviews the original work and makes the final decision.</p>
-      <div class="tablewrap"><table>
-        <thead><tr><th>#</th><th>Step</th><th>AI does</th><th>A person checks the output</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Scenario items</td><td>Drafts realistic client moments with three options and an explanation</td><td>Remove trivia, rewrite weak distractors and verify ad concepts with a product expert</td></tr>
-          <tr><td>2</td><td>Client persona</td><td>Plays Rosa in a live role-play and adds a coach note after each seller message</td><td>Check that Rosa stays within her profile and each coaching note addresses one decision</td></tr>
-          <tr><td>3</td><td>Demo branches</td><td>Persona transcripts become the scripted choices in this demo</td><td>Allow more than one effective opening and check that earlier choices change what Rosa will accept</td></tr>
-          <tr><td>4</td><td>Call notes</td><td>Drafts a CRM note from the call</td><td>Check the proposed budget, consent and dated action against the transcript. Restore the missing metric.</td></tr>
-          <tr><td>5</td><td>Rosa’s voice</td><td>Kokoro, an open-source text-to-speech model, voices each of Rosa’s lines</td><td>Listen to each clip and regenerate lines that sound off</td></tr>
-          <tr><td>6</td><td>Independent call (optional)</td><td>Suggests a score of 1–3 for each skill and pairs it with a quote and coaching feedback</td><td>Verify each quote in context, apply the rubric and explain the final ratings</td></tr>
-        </tbody>
-      </table></div>
-      <p class="muted" style="font-size:14px">The persona prompt below also supports a live AI role-play. The manager rubric covers the first supervised call with a real client.</p>
-      <div class="files">
-        <a class="file" href="kit/sales/client-persona-prompt.md"><b>client-persona-prompt.md</b><span>AI client and coach for live role-play</span></a>
-        <a class="file" href="kit/sales/scenario-drafting-prompt.md"><b>scenario-drafting-prompt.md</b><span>Drafting and reviewing the item bank</span></a>
-        <a class="file" href="kit/sales/first-call-rubric.md"><b>first-call-rubric.md</b><span>Manager rating for the Day 10 call</span></a>
-        <a class="file" href="kit/sales/storyline-build-guide.md"><b>storyline-build-guide.md</b><span>Slides, layers, states, variables, triggers</span></a>
-      </div>
-    </div>
-  </div>
-  <div class="two">
-    <h2>Keeping content current</h2>
-    <div class="prose">
-      <p class="measure">Ad products change often, so every asset has an owner, a version and a review date. When a product changes, the owner checks every asset that mentions it, the same way my <a href="content-systems.html">release-ready content workflow</a> does.</p>
-      <div class="tablewrap"><table>
-        <thead><tr><th>Asset</th><th>Owner</th><th>Version</th><th>Review</th></tr></thead>
-        <tbody>
-          <tr><td>Essentials cards (4)</td><td>Learning designer, with a product expert</td><td>1.0</td><td>Every product change, and quarterly</td></tr>
-          <tr><td>Call planner (3 client types)</td><td>Sales enablement, with a sales manager</td><td>1.0</td><td>Quarterly</td></tr>
-          <tr><td>AI client persona and coach notes</td><td>Learning designer</td><td>2.0</td><td>After each cohort, using call results</td></tr>
-          <tr><td>Sprint bank (44 items) and separate practice bank (28 items)</td><td>Learning designer, with a product expert</td><td>2.0</td><td>After each cohort, using item results</td></tr>
-          <tr><td>Independent call and manager rubric</td><td>Learning designer and sales manager</td><td>1.1</td><td>Compare AI suggestions with independent manager ratings on sample calls, especially pricing, consent and CRM accuracy</td></tr>
-        </tbody>
-      </table></div>
-    </div>
-  </div>
-  <div class="two">
-    <h2>Evaluation plan (Kirkpatrick)</h2>
-    <div class="prose">
-      <div class="tablewrap"><table>
-        <thead><tr><th>#</th><th>Level</th><th>Measure</th><th>How and when</th><th>Planned target</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Reaction</td><td>Confidence before and after, plus usefulness of the call planner</td><td>Day 1 and Day 5 ratings, excluded from readiness</td><td>Average usefulness of 4 out of 5 and higher confidence for most hires</td></tr>
-          <tr><td>2</td><td>Learning</td><td>Topic mastery, call preparation, trust, CRM accuracy, independent decisions, manager-rated written call and recall</td><td>Sprint results from Days 1–7, with the original scenario score retained</td><td>Meet all criteria for a supervised pitch</td></tr>
-          <tr><td>3</td><td>Behavior</td><td>Manager rating of the first live call and the share of calls with a dated next step</td><td>Supervised call on Day 10, rated with the <a href="kit/sales/first-call-rubric.md">first-call rubric</a></td><td>At least 80% of first live calls end with a dated next step</td></tr>
-          <tr><td>4</td><td>Results</td><td>Days to first qualified pitch and first closed deal</td><td>Compare sales records with the previous cohort through Day 60</td><td>Cut time to the first qualified pitch from about 20 days to 10</td></tr>
-        </tbody>
-      </table></div>
-      <p class="measure"><b>When can a seller run calls alone?</b> A passing review of the written call unlocks Day 7. After the seller passes recall, the manager observes a live call on Day 10. The separate first-call rubric requires a 3 on the next step and CRM note, and at least 2 on each other stage.</p>
-      <p class="muted" style="font-size:14px">These are proposed targets for a fictional project. There are no rollout results yet. In a pilot, I would compare the sprint decisions with manager observations to see where a passing result still leaves a seller needing help.</p>
-    </div>
-  </div>
-  <div class="two">
-    <h2>What I changed after a framework review</h2>
-    <div class="prose">
-      <p class="measure">After the first version, I checked the sprint against each framework I use and fixed what didn’t hold up.</p>
-      <div class="tablewrap"><table>
-        <thead><tr><th>Framework</th><th>What I found</th><th>What I changed</th></tr></thead>
+      </table></div></div>
+  </details>
+  <details class="field-notes" id="iterations">
+    <summary>What changed after design review</summary>
+    <div class="fp-notes"><p>I checked which shortcuts a seller could take through the original course and revised the tasks to make the missing skills visible.</p><div class="tablewrap" tabindex="0" role="region" aria-label="What I changed after a framework review"><table>
+        <thead><tr><th scope="col">Framework</th><th scope="col">What I found</th><th scope="col">What I changed</th></tr></thead>
         <tbody>
           <tr><td>Gilbert’s BEM</td><td>Managers needed a consistent way to rate the first call</td><td>Wrote a rubric for the first live call and a separate rubric for the written simulation</td></tr>
           <tr><td>Action Mapping</td><td>Checking AI output is part of the job, but the sprint only showed the note</td><td>The seller now has to identify the missing metric in the draft</td></tr>
@@ -236,14 +214,50 @@
           <tr><td>Retrieval practice</td><td>Checks sat under visible cards, so sellers could read the answer</td><td>“Test me” hides the card. Day 7 revisits earlier skills with new examples.</td></tr>
           <tr><td>Kirkpatrick</td><td>A confidence rating alone couldn’t tell managers which skills to observe</td><td>The summary separates reaction ratings from performance and points managers to specific skills for coaching</td></tr>
         </tbody>
-      </table></div>
-    </div>
-  </div>
-  <div class="nextcase">
-    <a class="btn" href="workplace-learning.html">← Workplace Learning</a>
-    <a class="btn primary" href="right-first-time-case-study.html">Next: Right First Time</a>
-  </div>
-</section>
+      </table></div></div>
+  </details>
+  <details class="field-notes" id="evaluation">
+    <summary>Evaluation plan and business targets</summary>
+    <div class="fp-notes"><p>Sparrowline is fictional. The targets below are proposed measures for a rollout. A qualified pitch means the seller identifies a goal and recommends a measurable campaign tailored to it.</p><div class="tablewrap" tabindex="0" role="region" aria-label="Evaluation plan (Kirkpatrick)"><table>
+        <thead><tr><th scope="col">#</th><th scope="col">Level</th><th scope="col">Measure</th><th scope="col">How and when</th><th scope="col">Planned target</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Reaction</td><td>Confidence before and after, plus usefulness of the call planner</td><td>Day 1 and Day 5 ratings, excluded from readiness</td><td>Average usefulness of 4 out of 5 and higher confidence for most hires</td></tr>
+          <tr><td>2</td><td>Learning</td><td>Topic mastery, call preparation, trust, CRM accuracy, independent decisions, manager-rated written call and recall</td><td>Sprint results from Days 1–7, with the original scenario score retained</td><td>Meet all criteria for a supervised pitch</td></tr>
+          <tr><td>3</td><td>Behavior</td><td>Manager rating of the first live call and the share of calls with a dated next step</td><td>Supervised call on Day 10, rated with the <a href="kit/sales/day-10-observation.html">first-call rubric</a></td><td>At least 80% of first live calls end with a dated next step</td></tr>
+          <tr><td>4</td><td>Results</td><td>Days to first qualified pitch and first closed deal</td><td>Compare sales records with the previous cohort through Day 60</td><td>Cut time to the first qualified pitch from about 20 days to 10</td></tr>
+        </tbody>
+      </table></div></div>
+  </details>
+  <details class="field-notes" id="ai-h">
+    <summary>AI use and human review</summary>
+    <div class="fp-notes"><p>Rosa follows a script with prerecorded audio. A separate persona prompt supports live role-play outside the demo. The demo uses manager scoring. Optional AI scoring is currently off. When available, it sends the six replies and CRM note to OpenAI only with permission. The manager makes the final decision.</p><div class="tablewrap" tabindex="0" role="region" aria-label="How I use AI in the sprint"><table>
+        <thead><tr><th scope="col">#</th><th scope="col">Step</th><th scope="col">AI does</th><th scope="col">A person checks the output</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Scenario items</td><td>Drafts realistic client moments with three options and an explanation</td><td>Remove trivia, rewrite weak distractors and verify ad concepts with a product expert</td></tr>
+          <tr><td>2</td><td>Client persona</td><td>Plays Rosa in a live role-play and adds a coach note after each seller message</td><td>Check that Rosa stays within her profile and each coaching note addresses one decision</td></tr>
+          <tr><td>3</td><td>Demo branches</td><td>Persona transcripts become the scripted choices in this demo</td><td>Allow more than one effective opening and check that earlier choices change what Rosa will accept</td></tr>
+          <tr><td>4</td><td>Call notes</td><td>Drafts a CRM note from the call</td><td>Check the proposed budget, consent and dated action against the transcript. Restore the missing metric.</td></tr>
+          <tr><td>5</td><td>Rosa’s voice</td><td>Kokoro, an open-source text-to-speech model, voices each of Rosa’s lines</td><td>Listen to each clip and regenerate lines that sound off</td></tr>
+          <tr><td>6</td><td>Independent call (optional)</td><td>Suggests a score of 1–3 for each skill and pairs it with a quote and coaching feedback</td><td>Verify each quote in context, apply the rubric and explain the final ratings</td></tr>
+        </tbody>
+      </table></div></div>
+  </details>
+  <details class="field-notes" id="maintenance">
+    <summary>Content maintenance</summary>
+    <div class="fp-notes"><p>If ad products or pricing change, the owner checks each affected asset. My <a href="release-ready-content-case-study.html">content review workflow</a> shows how I would trace those dependencies.</p><div class="tablewrap" tabindex="0" role="region" aria-label="Keeping content current"><table>
+        <thead><tr><th scope="col">Asset</th><th scope="col">Owner</th><th scope="col">Version</th><th scope="col">Review</th></tr></thead>
+        <tbody>
+          <tr><td>Essentials cards (4)</td><td>Learning designer, with a product expert</td><td>1.0</td><td>Every product change, and quarterly</td></tr>
+          <tr><td>Call planner (3 client types)</td><td>Sales enablement, with a sales manager</td><td>1.0</td><td>Quarterly</td></tr>
+          <tr><td>AI client persona and coach notes</td><td>Learning designer</td><td>2.0</td><td>After each cohort, using call results</td></tr>
+          <tr><td>Sprint bank (44 items) and separate practice bank (28 items)</td><td>Learning designer, with a product expert</td><td>2.0</td><td>After each cohort, using item results</td></tr>
+          <tr><td>Independent call and manager rubric</td><td>Learning designer and sales manager</td><td>1.1</td><td>Compare AI suggestions with independent manager ratings on sample calls, especially pricing, consent and CRM accuracy</td></tr>
+        </tbody>
+      </table></div></div>
+  </details>
+  </section>
+  <div class="nextcase"><a class="btn" href="workplace-learning.html#first-pitch">← Workplace Learning</a><a class="btn primary" href="right-first-time-case-study.html">Next project · Right First Time</a></div>
+</div>
   <div class="collab">
     <h2>Let’s Collaborate!</h2>
     <div class="icons"><a class="icon" href="https://www.linkedin.com/in/louisely1003/" target="_blank" rel="noopener" aria-label="Yi Liu on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="9.5" width="3.2" height="10" fill="#fff"/><circle cx="6.1" cy="6.2" r="1.9" fill="#fff"/><path d="M10 9.5h3v1.5c.6-1 1.8-1.8 3.4-1.8 2.6 0 3.6 1.6 3.6 4.4v5.9h-3.2v-5.3c0-1.4-.4-2.3-1.6-2.3-1.3 0-2 .9-2 2.4v5.2H10z" fill="#fff"/></svg></a><a class="icon" href="mailto:eloisely1003@gmail.com" aria-label="Email Yi Liu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div>
@@ -255,6 +269,8 @@
 (function(){var b=document.getElementById("menu-btn"),n=document.getElementById("nav");
 b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});})();
 </script>
-<script src="js/search.js?v=32" defer></script>
+<script src="js/search.js?v=33" defer></script>
+<script src="demos/ads-rosa.js?v=2" defer></script>
+<script src="js/first-pitch.js?v=1" defer></script>
 </body>
 </html>

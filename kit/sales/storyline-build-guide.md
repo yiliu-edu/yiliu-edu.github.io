@@ -91,8 +91,16 @@ Use Normal, Hover, Down and Disabled states on each button. Label disabled repli
 - For optional follow-ups, use the 28 cases in `demos/ads-practice.js`. Present the first outstanding coached skill in a modal with three choices. Lock the answer before revealing feedback. Use a new case for each miss. Reopening an unanswered item must preserve that case.
 - After four misses on one skill, continue with the remaining skills. Keep the call score and original responses unchanged. Extra practice never substitutes for the sprint assessment.
 - Day 4 starts with five decisions drawn from a separate bank of 44 cases across 11 skills. Sellers need at least four correct, including all four core sales decisions. Recheck each coached skill using a new client.
-- In **Independent call**, sellers write six replies and a CRM note without answer choices or coaching. A manager scores seven behaviors on Day 5, cites evidence and confirms the review. Pricing, the dated next step and the CRM note each need 3/3. Every other behavior needs at least 2/3. A failed attempt stays on record and leads to another client.
-- Approval unlocks Day 7 recall. Day 10 uses the separate [first live call rubric](first-call-rubric.md).
+- In **Independent call**, sellers write six replies and a CRM note without answer choices or coaching. A manager scores seven behaviors on Day 5, cites evidence and confirms the review. Pricing and permission, the dated next step and the CRM note each need 3/3. Every other behavior needs at least 2/3. A failed attempt stays on record and leads to another client.
+- Approval unlocks Day 7 recall. Passing recall prepares the seller for a supervised call. Link the manager summary and the final success screen to the [Day 10 observation form](day-10-observation.html).
+
+## Day 10 observation
+
+With permission, observe the first live call and compare the CRM note with the conversation. Apply the same seven criteria and minimum scores as on Day 5. Score the affected skill 1 for a guarantee, unauthorized spending or a false record of approval.
+
+If a skill never comes up, mark it **Not observed**. Never push for a quote or a meeting to complete the form. Coach any skill below its minimum. Check all missed or unobserved skills on another supervised call.
+
+Allow 15 minutes for feedback. Agree on one practice goal, an observer and a follow-up date. Once all seven criteria are met, the manager reviews any remaining risks and decides whether to approve independent calls.
 
 ## Audio and accessibility
 
@@ -110,6 +118,8 @@ Set tab order from the client’s line to the available replies, then to the fee
 | Review an answered slide or resume a saved sprint. | No duplicate credit. The route and earlier decisions stay intact. |
 | Complete an optional case, then move to Day 4. | The corresponding coached skill still needs independent evidence. |
 | Give the written call a 2 for pricing and 3 for every other criterion. | The work needs another attempt. A high total cannot compensate for a missed critical behavior. |
+| Mark one Day 10 skill **Not observed** and rate the other six 3. | Keep supervision in place and check the missing skill on another supervised call. |
+| Meet every Day 10 minimum. | The manager still decides whether to approve independent calls. |
 
 ## Publishing and tracking
 

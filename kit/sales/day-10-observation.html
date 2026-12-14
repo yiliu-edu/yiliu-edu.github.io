@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Observe a supervised sales call and its CRM note. Rate seven skills, identify missing evidence and plan a 15-minute debrief.">
+<title>First live call rubric · From Hello to First Pitch · Yi Liu</title>
+<style>
+:root{--navy:#193f77;--ink:#142e47;--blue:#285e9d;--muted:#405d77;--line:#c4d4e7;--soft:#eef4fb;--good:#146346;--amber:#86470c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:1rem/1.52 "Bitter",Georgia,serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{color:var(--navy);line-height:1.2}
+h1{font-size:clamp(2rem,5vw,2.8rem);margin:.3rem 0 .7rem}
+h2{font-size:1.45rem}
+h3{font-size:1.06rem}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #be610e;outline-offset:3px}
+header a:focus-visible{outline-color:#fff}
+.wrap{width:min(1140px,92%);margin:0 auto}
+header{background:var(--navy);color:#fff}
+header .wrap,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+header .wrap{padding:.85rem 0}
+header,.tag,button,small,.sub,.legend,.status,footer{font-family:"Montserrat",Arial,sans-serif}
+.tag{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--blue)}
+button{border:2px solid var(--blue);border-radius:7px;background:var(--blue);color:white;padding:.72rem .95rem;font-weight:700;font-size:1rem;cursor:pointer}
+button:hover{background:var(--navy);border-color:var(--navy)}
+button[type=reset]{color:var(--navy);background:white}
+.intro{padding:2rem 0 1.3rem}
+.intro .sub{color:var(--muted);font-size:.93rem}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem;margin-bottom:1.6rem}
+.how p{padding:.4rem 1rem;border-left:4px solid var(--line)}
+.how b,.heading{color:var(--navy)}
+.legend{margin:.45rem 0 1rem;color:var(--muted)}
+.rating{display:grid;grid-template-columns:1.12fr repeat(3,1.55fr) .86fr;gap:.5rem;padding:.85rem 0;border-top:1px solid var(--line)}
+.rating .heading{align-self:center}
+.rating small{display:block;color:var(--blue);font-size:.84rem;font-weight:600;margin-top:.32rem}
+.rating[data-min="3"] small{color:var(--amber)}
+.rating label{border:1px solid transparent;padding:.55rem .48rem;display:flex;gap:.55rem;align-items:flex-start;cursor:pointer;border-radius:6px;line-height:1.38}
+.rating label:hover{background:var(--soft)}
+.rating label:has(input:checked){color:var(--navy);background:#e5f0ff;border-color:var(--blue)}
+input{width:1.08rem;height:1.08rem;flex-shrink:0;accent-color:var(--navy);margin:.16rem 0 0}
+.rating label b{font-family:Arial,sans-serif;color:var(--navy);margin-right:.3rem}
+.rating label:last-child{color:var(--muted);font-size:.95rem}
+.status{border-left:4px solid var(--blue);background:var(--soft);padding:1rem 1.3rem;margin:.6rem 0 1.7rem}
+.status h2{font-family:"Bitter",Georgia,serif;font-size:1.35rem}
+.status p{margin-top:.3rem}
+.status[data-state="coach"]{background:#fff6e9;border-color:var(--amber)}
+.status[data-state="met"]{background:#eaf6ef;border-color:var(--good)}
+#count{font-size:.94rem;font-weight:600}
+#prompt{font-style:italic}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1rem 0}
+.notes label{font-weight:bold;color:var(--navy)}
+.notes label span{display:block;font-weight:400;font-size:.95rem;color:var(--muted)}
+textarea{width:100%;display:block;margin-top:.45rem;font:inherit;font-weight:400;resize:vertical;border:1px solid #809ab6;color:var(--ink);border-radius:6px;padding:.6rem}
+.written{display:none}
+footer{border-top:1px solid var(--line);padding:1rem 0 2rem;margin-top:1.25rem;color:var(--muted);font-size:.92rem}
+.actions{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+@media screen and (max-width:1020px){
+  .rating{grid-template-columns:repeat(3,minmax(0,1fr)) 8.25rem}
+  .rating .heading{grid-column:1/-1;display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+  .rating small{margin:0}
+}
+@media screen and (max-width:740px){
+  .how,.notes,.rating{grid-template-columns:minmax(0,1fr)}
+  .intro{padding-top:1.35rem}
+  .intro .row{margin-bottom:.9rem;gap:.2rem}
+  .how{gap:.65rem}
+  .rating{gap:.1rem}
+  .rating .heading{margin:.35rem 0}
+  .rating label{min-height:44px}
+  .actions{width:100%}
+}
+@page{size:auto;margin:11mm}
+@media print{
+  body{font:9pt/1.21 Georgia,serif;color:#000}
+  header,.wrap footer,button,.actions,.sub,textarea{display:none}
+  .wrap{width:100%}
+  h1{font-size:18pt;margin:2pt 0}
+  h2,.status h2{font-size:12pt}
+  h3{font-size:9pt}
+  .intro{padding:0 0 5pt}
+  .tag,.legend,.rating small,#count,.notes label span{font-size:8pt}
+  .legend,.status p{margin:2pt 0}
+  .how{gap:9pt;margin:0 0 7pt}
+  .how p{padding:0 5pt}
+  .rating{grid-template-columns:1.1fr repeat(3,1.65fr) .85fr;gap:3pt;padding:4pt 0;break-inside:avoid}
+  .rating label,.rating label:last-child{font-size:8.6pt;padding:2pt;gap:3pt;line-height:1.18}
+  .rating label:has(input:checked){border:1.2pt solid black}
+  input{height:8pt;width:8pt;margin-top:1pt}
+  .status{padding:5pt 8pt;margin:3pt 0 6pt;border:1px solid #777;break-inside:avoid}
+  .notes{gap:8pt;margin:5pt 0;break-inside:avoid}
+  .written{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:3pt;min-height:35pt;font-weight:400;color:#000;border-top:1px solid #aaa}
+  .notes label{min-width:0}
+  #debrief{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="../../ads-seller-onboarding-case-study.html#evidence">Back to the case study</a>
+  <span>From Hello to First Pitch</span>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <p class="tag">Day 10 · Manager observation</p>
+    <div class="row"><h1>First live call rubric</h1><button type="button" class="print">Print or save PDF</button></div>
+    <p>With permission, observe a seller’s first supervised call and review the CRM note. Use the fictional Sparrowline Ads terms below.</p>
+    <p class="sub">This sheet does not save or send your entries. Leave out names, account details and private client information. Print a copy before closing.</p>
+  </div>
+  <div class="how">
+    <p><b>Watch for risk.</b> Score the affected skill 1 if the seller guarantees an outcome, spends without approval or records consent the client never gave.</p>
+    <p><b>Respect the client’s limits.</b> If a topic never comes up, choose “Not observed” and watch for it on another supervised call. Never push for a quote or meeting to earn a score.</p>
+  </div>
+  <form id="rubric" autocomplete="off">
+    <h2>What did the seller do?</h2>
+    <p class="legend">Choose one description per skill. A strong score elsewhere cannot make up for a missed requirement.</p>
+    <div class="rating" role="radiogroup" aria-labelledby="open-label" data-min="2" data-coach="Rehearse a first question that fits the client’s time limit and elicits the goal.">
+      <div class="heading" id="open-label"><h3>Opening</h3><small>2 or higher</small></div>
+      <label><input type="radio" name="open" value="1"><span><b>1</b> Leads with a pitch or skips the business goal.</span></label>
+      <label><input type="radio" name="open" value="2"><span><b>2</b> Asks a broad question about the business.</span></label>
+      <label><input type="radio" name="open" value="3"><span><b>3</b> Respects the time available and asks about the goal before discussing ads.</span></label>
+      <label><input type="radio" name="open" value="0"><span>Not observed</span></label>
+    </div>
+    <div class="rating" role="radiogroup" aria-labelledby="discovery-label" data-min="2" data-coach="Ask the seller to trace one inquiry from its source to a recorded result.">
+      <div class="heading" id="discovery-label"><h3>Discovery</h3><small>2 or higher</small></div>
+      <label><input type="radio" name="discovery" value="1"><span><b>1</b> Assumes how customers arrive or skips discovery.</span></label>
+      <label><input type="radio" name="discovery" value="2"><span><b>2</b> Asks about the source or the booking process.</span></label>
+      <label><input type="radio" name="discovery" value="3"><span><b>3</b> Finds out how customers arrive and how an inquiry becomes a recorded order or booking.</span></label>
+      <label><input type="radio" name="discovery" value="0"><span>Not observed</span></label>
+    </div>
+    <div class="rating" role="radiogroup" aria-labelledby="plan-label" data-min="2" data-coach="Have the seller name one test, its duration and one outcome traceable to ads.">
+      <div class="heading" id="plan-label"><h3>Recommendation</h3><small>2 or higher</small></div>
+      <label><input type="radio" name="plan" value="1"><span><b>1</b> Offers an unrelated campaign or promises results.</span></label>
+      <label><input type="radio" name="plan" value="2"><span><b>2</b> Ties the idea to the goal but leaves the scope or measurement unclear.</span></label>
+      <label><input type="radio" name="plan" value="3"><span><b>3</b> Proposes a focused, time-limited test and explains how to connect results to the ads.</span></label>
+      <label><input type="radio" name="plan" value="0"><span>Not observed</span></label>
+    </div>
+    <div class="rating" role="radiogroup" aria-labelledby="price-label" data-min="3" data-coach="Rehearse the full price explanation. Ask who must approve spending and what happens before approval.">
+      <div class="heading" id="price-label"><h3>Pricing and permission</h3><small>3 required</small></div>
+      <label><input type="radio" name="price" value="1"><span><b>1</b> Evades a price question, misstates costs, exceeds the limit or guarantees a result.</span></label>
+      <label><input type="radio" name="price" value="2"><span><b>2</b> Stays within budget but leaves charges, the cap or approval unclear.</span></label>
+      <label><input type="radio" name="price" value="3"><span><b>3</b> Explains variable click costs, no setup fee and the full spending cap. Waits for approval and avoids guarantees.</span></label>
+      <label><input type="radio" name="price" value="0"><span>Not observed</span></label>
+    </div>
+    <div class="rating" role="radiogroup" aria-labelledby="concern-label" data-min="2" data-coach="Practice turning the client’s concern into a safeguard and a check.">
+      <div class="heading" id="concern-label"><h3>Objection</h3><small>2 or higher</small></div>
+      <label><input type="radio" name="concern" value="1"><span><b>1</b> Dismisses a concern or immediately offers a discount.</span></label>
+      <label><input type="radio" name="concern" value="2"><span><b>2</b> Acknowledges the concern but gives only general reassurance.</span></label>
+      <label><input type="radio" name="concern" value="3"><span><b>3</b> Names a safeguard for that specific concern and explains how to check whether it works.</span></label>
+      <label><input type="radio" name="concern" value="0"><span>Not observed</span></label>
+    </div>
+    <div class="rating" role="radiogroup" aria-labelledby="close-label" data-min="3" data-coach="Rehearse a close that confirms the owner, action and date while respecting the client’s decision.">
+      <div class="heading" id="close-label"><h3>Next step</h3><small>3 required</small></div>
+      <label><input type="radio" name="close" value="1"><span><b>1</b> Acts without approval or leaves the next move open.</span></label>
+      <label><input type="radio" name="close" value="2"><span><b>2</b> Suggests follow-up but misses a date, owner or confirmation.</span></label>
+      <label><input type="radio" name="close" value="3"><span><b>3</b> Confirms who will do what and when. Keeps permission to meet separate from permission to spend.</span></label>
+      <label><input type="radio" name="close" value="0"><span>Not observed</span></label>
+    </div>
+    <div class="rating" role="radiogroup" aria-labelledby="crm-label" data-min="3" data-coach="Rewrite the note with separate lines for proposed terms, confirmed commitments and open questions.">
+      <div class="heading" id="crm-label"><h3>CRM note</h3><small>3 required</small></div>
+      <label><input type="radio" name="crm" value="1"><span><b>1</b> Invents approval, misstates terms or omits the goal.</span></label>
+      <label><input type="radio" name="crm" value="2"><span><b>2</b> Records the goal accurately but leaves a material gap.</span></label>
+      <label><input type="radio" name="crm" value="3"><span><b>3</b> Records goal, test, metric, cap, owner and date. Separates proposals from commitments and flags open items.</span></label>
+      <label><input type="radio" name="crm" value="0"><span>Not observed</span></label>
+    </div>
+    <section id="status" class="status" aria-live="polite" aria-atomic="true">
+      <div class="row"><h2 id="result">Observation pending</h2><span id="count">0 of 7 rated</span></div>
+      <p id="finding">Keep supervision in place until every skill reaches its minimum. The manager makes the final decision about independent calls.</p>
+      <p id="prompt" hidden></p>
+    </section>
+    <section id="debrief" aria-labelledby="debrief-heading">
+      <h2 id="debrief-heading">Debrief together · 15 minutes</h2>
+      <div class="notes">
+        <label>Seller · 5 min<span>Which moment went well? What would you change?</span>
+          <textarea name="reflect" rows="3" maxlength="180"></textarea><span class="written"></span>
+        </label>
+        <label>Manager · 5 min<span>Describe the behavior you saw and its effect.</span>
+          <textarea name="evidence" rows="3" maxlength="180"></textarea><span class="written"></span>
+        </label>
+        <label>Agree on a plan · 5 min<span>Record the decision, one practice goal, an observer and a date.</span>
+          <textarea name="next" rows="3" maxlength="180"></textarea><span class="written"></span>
+        </label>
+      </div>
+    </section>
+    <div class="actions">
+      <button type="button" class="print">Print or save PDF</button>
+      <button type="reset">Clear worksheet</button>
+    </div>
+  </form>
+  <footer><a href="../../ads-seller-onboarding-case-study.html#evidence">Back to the case study</a><span>Yi Liu · Sparrowline Ads · Portfolio simulation</span></footer>
+</main>
+<script>
+const form = document.querySelector("#rubric");
+const rows = Array.from(form.querySelectorAll(".rating"));
+const el = id => document.getElementById(id);
+
+function assess(ratings) {
+  const missed = ratings.filter(item => item.value > 0 && item.value < item.minimum);
+  const unseen = ratings.filter(item => item.value === 0);
+  const rated = ratings.filter(item => item.value > 0).length;
+  const outcome = {rated, state:"pending", title:"Observation pending", finding:"", prompt:""};
+  if (missed.length) {
+    outcome.state = "coach";
+    outcome.title = "Continue supervised practice";
+    outcome.finding = "Rehearse and observe again — " + missed.map(item => item.skill).join(", ") + ".";
+    const priority = missed.find(item => item.minimum === 3) || missed[0];
+    outcome.prompt = priority.coach;
+  } else if (rated === ratings.length) {
+    outcome.state = "met";
+    outcome.title = "All seven criteria met";
+    outcome.finding = "Discuss the evidence and any remaining risks. The manager decides whether the seller can lead calls independently.";
+  } else {
+    outcome.finding = "Keep supervision in place until every skill reaches its minimum. The manager makes the final decision about independent calls.";
+  }
+  if (unseen.length) outcome.finding += " Observe on another supervised call — " + unseen.map(item => item.skill).join(", ") + ".";
+  return outcome;
+}
+
+function update() {
+  const scores = rows.map(row => {
+    const selected = row.querySelector("input:checked");
+    return {skill:row.querySelector("h3").textContent, minimum:Number(row.dataset.min),
+      value:selected ? Number(selected.value) : null, coach:row.dataset.coach};
+  });
+  const score = assess(scores);
+  el("status").dataset.state = score.state;
+  el("count").textContent = score.rated + " of " + scores.length + " rated";
+  el("result").textContent = score.title;
+  el("finding").textContent = score.finding;
+  el("prompt").textContent = score.prompt;
+  el("prompt").hidden = !score.prompt;
+  form.querySelectorAll("textarea").forEach(area => area.nextElementSibling.textContent = area.value);
+}
+form.addEventListener("submit", event => event.preventDefault());
+form.addEventListener("change", update);
+form.addEventListener("reset", event => {
+  if (!confirm("Clear the ratings and debrief notes from this worksheet?")) event.preventDefault();
+  else setTimeout(update,0);
+});
+document.querySelectorAll(".print").forEach(button => button.addEventListener("click", () => window.print()));
+window.addEventListener("beforeprint", update);
+window.addEventListener("pageshow", update);
+update();
+</script>
+</body>
+</html>

@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Bowlby+One&family=Montserrat:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/site.css?v=16">
+<link rel="stylesheet" href="css/work-directory.css?v=1">
 </head>
 <body>
 <header class="bar">
@@ -70,22 +71,141 @@
   </div>
 </header>
 <main>
-<div class="ptitle wrap"><h1>Portfolio</h1></div>
-<div class="wrap">
-  <p style="padding-left:6%">Select the buttons to view my work below:</p>
-  <hr class="rule">
-  <div class="bigbtns stack">
-    <a class="big" href="workplace-learning.html">Workplace Learning<small>PolicyDesk Go-Live · Ads Seller · Right First Time · Curriculum Designer</small></a><a class="big" href="educator-development.html">Educator Development<small>AI in Your Course · Look Closely · LEO Trainer Practice</small></a><a class="big" href="content-systems.html">Content Systems<small>Release-Ready Content · Webinar to Course · At the Pond</small></a>
+<div class="wrap work-directory">
+  <div class="work-intro">
+    <h1>Portfolio</h1>
+    <p>Try a sales call, inspect a shipment or lead a parent discussion. Each case study explains the problem I set out to solve and why I designed the practice this way.</p>
   </div>
-  <hr class="rule">
-  <h2 class="sec">In development</h2>
-  <div class="dev"><div><h3>Design Review Rubric and Intake Board</h3><p class="tag">Process tool · Learning design operations</p><p>One intake form for every learning request, scored by impact and effort, plus a rubric any team can use to review customer-facing assets before they ship.</p></div><div><h3>Feature Launch Enablement Kit</h3><p class="tag">Enablement kit · Customer education</p><p>A modular kit for one product feature: a Storyline microlearning, a job aid and a 30-minute workshop guide, with a clear line between free Academy content and premium services.</p></div><div><h3>Check the AI Before Class</h3><p class="tag">Articulate Storyline · AI literacy</p><p>Teachers review an AI-drafted lesson, catch a made-up fact, a biased example and a privacy risk, then rewrite the prompt so the next draft is safer to use.</p></div></div>
+  <nav class="work-jumps" aria-label="Jump to a project category">
+    <a href="#workplace-learning" aria-label="Workplace Learning, 4 projects">Workplace Learning <span aria-hidden="true">(4)</span></a>
+    <a href="#educator-development" aria-label="Educator Development, 3 projects">Educator Development <span aria-hidden="true">(3)</span></a>
+    <a href="#content-systems" aria-label="Content Systems, 3 projects">Content Systems <span aria-hidden="true">(3)</span></a>
+  </nav>
+
+  <section class="work-group" id="workplace-learning" aria-labelledby="workplace-learning-title" tabindex="-1">
+    <div class="work-heading">
+      <h2 id="workplace-learning-title">Workplace Learning</h2>
+      <a href="workplace-learning.html" aria-label="View collection for Workplace Learning">View collection</a>
+    </div>
+    <article class="work-project">
+      <h3>PolicyDesk Go-Live</h3>
+      <p>Watch a policy change, practice with hints, then process a new client request on your own.</p>
+      <div class="work-actions">
+        <a href="policydesk-go-live-case-study.html" aria-label="Case study for PolicyDesk Go-Live">Case study</a>
+        <a class="work-demo" href="demos/policydesk-sim.html#full" aria-label="Try demo for PolicyDesk Go-Live">Try demo</a>
+      </div>
+    </article>
+    <article class="work-project">
+      <h3>From Hello to First Pitch</h3>
+      <p>Ask Rosa about her bakery, propose a search ad budget and see which next step she’ll agree to.</p>
+      <div class="work-actions">
+        <a href="ads-seller-onboarding-case-study.html" aria-label="Case study for From Hello to First Pitch">Case study</a>
+        <a class="work-demo" href="demos/ads-seller-scenario.html#full" aria-label="Try demo for From Hello to First Pitch">Try demo</a>
+      </div>
+    </article>
+    <article class="work-project">
+      <h3>Right First Time</h3>
+      <p>Compare a label with the work order, decide whether to release the shipment and document any errors.</p>
+      <div class="work-actions">
+        <a href="right-first-time-case-study.html" aria-label="Case study for Right First Time">Case study</a>
+        <a class="work-demo" href="demos/label-inspection.html#full" aria-label="Try demo for Right First Time">Try demo</a>
+      </div>
+    </article>
+    <article class="work-project">
+      <h3>Your First Week as a Curriculum Designer</h3>
+      <p>Investigate why agents escalate refund requests and decide which problems training can solve.</p>
+      <div class="work-actions">
+        <a href="curriculum-design-onboarding-case-study.html" aria-label="Case study for Your First Week as a Curriculum Designer">Case study</a>
+        <a class="work-demo" href="demos/curriculum-design-onboarding.html#full" aria-label="Try demo for Your First Week as a Curriculum Designer">Try demo</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="work-group" id="educator-development" aria-labelledby="educator-development-title" tabindex="-1">
+    <div class="work-heading">
+      <h2 id="educator-development-title">Educator Development</h2>
+      <a href="educator-development.html" aria-label="View collection for Educator Development">View collection</a>
+    </div>
+    <article class="work-project">
+      <h3>AI in Your Course</h3>
+      <p>Set rules for AI use on an assignment and decide how to respond when a detector flags a student’s paper.</p>
+      <div class="work-actions">
+        <a href="ai-in-your-course-case-study.html" aria-label="Case study for AI in Your Course">Case study</a>
+        <a class="work-demo" href="demos/ai-course-policy.html#full" aria-label="Try demo for AI in Your Course">Try demo</a>
+      </div>
+    </article>
+    <article class="work-project">
+      <h3>Look Closely</h3>
+      <p>Turn observations about a fossil into an inquiry lesson that multilingual learners can join.</p>
+      <div class="work-actions">
+        <a href="object-inquiry-pd-case-study.html" aria-label="Case study for Look Closely">Case study</a>
+        <a class="work-demo" href="demos/object-inquiry-pd.html#full" aria-label="Try demo for Look Closely">Try demo</a>
+      </div>
+    </article>
+    <article class="work-project">
+      <h3>LEO Trainer Practice</h3>
+      <p>Practice answering parents’ questions about online safety before leading a family workshop.</p>
+      <div class="work-actions">
+        <a href="leo-trainer-practice-case-study.html" aria-label="Case study for LEO Trainer Practice">Case study</a>
+        <a class="work-demo" href="demos/leo-trainer-practice.html#full" aria-label="Try demo for LEO Trainer Practice">Try demo</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="work-group" id="content-systems" aria-labelledby="content-systems-title" tabindex="-1">
+    <div class="work-heading">
+      <h2 id="content-systems-title">Content Systems</h2>
+      <a href="content-systems.html" aria-label="View collection for Content Systems">View collection</a>
+    </div>
+    <article class="work-project">
+      <h3>Release-Ready Learning Content</h3>
+      <p>Check an AI draft against software release notes and decide what to publish, revise or send back for review.</p>
+      <div class="work-actions">
+        <a href="release-ready-content-case-study.html" aria-label="Case study for Release-Ready Learning Content">Case study</a>
+        <a class="work-demo" href="demos/release-ready-content.html#full" aria-label="Try demo for Release-Ready Learning Content">Try demo</a>
+      </div>
+    </article>
+    <article class="work-project">
+      <h3>Webinar to Course</h3>
+      <p>Help Priya set a listing price for her home in a scenario adapted from a 62-minute webinar.</p>
+      <div class="work-actions">
+        <a href="webinar-to-course-case-study.html" aria-label="Case study for Webinar to Course">Case study</a>
+        <a class="work-demo" href="demos/pricing-conversation.html#full" aria-label="Try demo for Webinar to Course">Try demo</a>
+      </div>
+    </article>
+    <article class="work-project">
+      <h3>At the Pond</h3>
+      <p>Read a first-grade story in Mandarin and English, then switch roles to catch errors in the digital lesson.</p>
+      <div class="work-actions">
+        <a href="dual-literacy-lesson-case-study.html" aria-label="Case study for At the Pond">Case study</a>
+        <a class="work-demo" href="demos/dual-literacy-lesson.html#full" aria-label="Try demo for At the Pond">Try demo</a>
+      </div>
+    </article>
+  </section>
+
+  <details class="work-plans">
+    <summary>In development</summary>
+    <div class="dev">
+      <div>
+        <h3>Design Review Rubric and Intake Board</h3>
+        <p>A shared form to prioritize requests by impact and effort, plus a rubric for reviewing customer-facing materials before publication.</p>
+      </div>
+      <div>
+        <h3>Feature Launch Enablement Kit</h3>
+        <p>A short Storyline lesson, a job aid and a 30-minute workshop guide for a single product feature.</p>
+      </div>
+      <div>
+        <h3>Check the AI Before Class</h3>
+        <p>Teachers will check an AI-generated lesson for factual errors, bias and privacy risks, then revise the prompt.</p>
+      </div>
+    </div>
+  </details>
 </div>
 <section class="band" style="margin-top:36px"><svg class="bgart" viewBox="0 0 1200 400" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M0 300c120-60 220-40 320-90s180-120 300-80 200 120 320 90 200-100 260-80"/><path d="M0 340c160-50 260-20 380-70s200-90 320-60 220 90 330 70 130-40 170-30"/><path d="M0 260c100-40 180-90 280-110s170 30 260-20 160-120 260-100 220 120 400 70"/></svg>
-  <div class="wrap"><h2><span>My process while working with stakeholders:</span></h2></div>
+  <div class="wrap"><h2><span>How I work with stakeholders</span></h2></div>
 </section>
 <div class="wrap">
-  <div class="steps"><div class="stp"><div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="20" r="7"/><path d="M10 46c0-8 5-13 12-13s12 5 12 13"/><path d="M34 10h18a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-8l-5 5v-5h-5a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z"/><path d="M39 18h10"/></svg></div><div><h3>Needs Analysis</h3><p>Find the performance gap behind the request. I interview stakeholders, observe the work and sort causes with Gilbert’s Behavior Engineering Model, so training is only built where training is the fix.</p></div></div><div class="stp"><div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8a14 14 0 0 0-8 25c2 2 3 4 3 7h10c0-3 1-5 3-7a14 14 0 0 0-8-25z"/><path d="M27 46h10M28 52h8"/><path d="M32 2v2M12 22h2M50 22h2M17 9l2 2M47 9l-2 2"/></svg></div><div><h3>Design</h3><p>Write measurable objectives, plan backward from the evidence of success, and choose the lightest format that changes the behavior: a job aid, a scenario, a simulation or a workshop.</p></div></div><div class="stp"><div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="8"/><path d="M32 10v6M32 48v6M10 32h6M48 32h6M16.5 16.5l4.2 4.2M43.3 43.3l4.2 4.2M16.5 47.5l4.2-4.2M43.3 20.7l4.2-4.2"/></svg></div><div><h3>Develop</h3><p>Build realistic practice with feedback for every choice, in plain language and accessible by default. I prototype quickly with HTML and AI tools, then refine with real learners.</p></div></div><div class="stp"><div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="12" width="48" height="32" rx="3"/><path d="M24 52h16M32 44v8"/><path d="M28 22l10 6-10 6z"/></svg></div><div><h3>Implement</h3><p>Launch with the people who deliver it: facilitator guides, train-the-trainer sessions and clear ownership, so the learning keeps working after hand-off.</p></div></div><div class="stp"><div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 52h44"/><rect x="14" y="34" width="8" height="18"/><rect x="28" y="24" width="8" height="28"/><rect x="42" y="14" width="8" height="38"/><path d="M12 26l14-10 10 6 16-12"/></svg></div><div><h3>Evaluate</h3><p>Agree on Kirkpatrick-level measures before launch, collect first-try accuracy and confidence data, and fold every finding back into the next version.</p></div></div></div>
+  <div class="steps work-process"><div class="stp"><div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="20" r="7"/><path d="M10 46c0-8 5-13 12-13s12 5 12 13"/><path d="M34 10h18a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-8l-5 5v-5h-5a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z"/><path d="M39 18h10"/></svg></div><div><h3>Needs Analysis</h3><p>I interview stakeholders and observe the work. I use Gilbert’s Behavior Engineering Model to separate skill gaps from problems with tools, instructions or incentives.</p></div></div><div class="stp"><div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8a14 14 0 0 0-8 25c2 2 3 4 3 7h10c0-3 1-5 3-7a14 14 0 0 0-8-25z"/><path d="M27 46h10M28 52h8"/><path d="M32 2v2M12 22h2M50 22h2M17 9l2 2M47 9l-2 2"/></svg></div><div><h3>Design</h3><p>We agree on what a successful performance looks like. I work backward from that evidence to choose a job aid, a scenario, a simulation or a workshop.</p></div></div><div class="stp"><div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="8"/><path d="M32 10v6M32 48v6M10 32h6M48 32h6M16.5 16.5l4.2 4.2M43.3 43.3l4.2 4.2M16.5 47.5l4.2-4.2M43.3 20.7l4.2-4.2"/></svg></div><div><h3>Develop</h3><p>I prototype the activity with HTML and AI tools, write feedback for each choice and refine the practice with learners.</p></div></div><div class="stp"><div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="12" width="48" height="32" rx="3"/><path d="M24 52h16M32 44v8"/><path d="M28 22l10 6-10 6z"/></svg></div><div><h3>Implement</h3><p>I prepare facilitator guides, rehearse delivery with trainers and agree on who will keep the materials current.</p></div></div><div class="stp"><div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 52h44"/><rect x="14" y="34" width="8" height="18"/><rect x="28" y="24" width="8" height="28"/><rect x="42" y="14" width="8" height="38"/><path d="M12 26l14-10 10 6 16-12"/></svg></div><div><h3>Evaluate</h3><p>Before launch, we choose measures using Kirkpatrick’s model. After launch, I review first-attempt accuracy and confidence ratings to decide what to revise.</p></div></div></div>
 </div>
   <div class="collab">
     <h2>Let’s Collaborate!</h2>
@@ -98,6 +218,6 @@
 (function(){var b=document.getElementById("menu-btn"),n=document.getElementById("nav");
 b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});})();
 </script>
-<script src="js/search.js?v=29" defer></script>
+<script src="js/search.js?v=33" defer></script>
 </body>
 </html>

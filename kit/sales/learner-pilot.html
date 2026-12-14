@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Pitch · Learner pilot kit | Yi Liu</title>
+<meta name="description" content="A four-sheet facilitator kit for testing a fictional sales onboarding sprint. Includes timed observations, independent scoring anchors and a retest log.">
+<style>
+:root{--navy:#1c4587;--blue:#2f62b5;--ink:#1b304a;--muted:#465b76;--rule:#c9d7e7;--tint:#eef4fb;--accent:#ef9027;--serif:Bitter,Georgia,serif;--sans:Montserrat,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6fb;color:var(--ink);font:17px/1.55 var(--serif)}
+h1,h2,h3,p,ol,ul,blockquote{margin:0}
+h1,h2,h3{color:var(--navy);line-height:1.2;text-wrap:balance}
+h1,h2{font-size:clamp(1.7rem,4vw,2.45rem)}
+h3{font-size:1.19rem;margin:1.3em 0 .4em}
+p+p,li+li{margin-top:.45em}
+a{color:var(--navy);text-underline-offset:3px}
+a:hover{color:#154f9a;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #9f4d00;outline-offset:4px}
+button,.action{font:700 .93rem/1.25 var(--sans);color:var(--navy);text-decoration:none;cursor:pointer;padding:.7em .92em;background:white;border:1.5px solid var(--navy);border-radius:8px}
+button:hover,.action:hover{background:var(--tint)}
+.bar{background:var(--navy);color:#fff;border-bottom:4px solid var(--accent)}
+.wrap,main{width:min(1040px,94%);margin:auto}
+.bar .wrap,.actions,.series,.jump{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar .wrap{min-height:72px;padding:10px 0;justify-content:space-between}
+.bar a.back{color:#fff;font-weight:bold}
+.jump{padding:18px 4px;gap:8px 24px;font:600 .95rem/1.4 var(--sans)}
+.sheet{margin-bottom:24px;background:white;padding:clamp(18px,4.5vw,52px);border:1px solid var(--rule);border-radius:12px;scroll-margin-top:1rem}
+.series{justify-content:space-between;gap:6px 20px;border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:20px;color:var(--muted);font:700 .82rem/1.4 var(--sans);text-transform:uppercase;letter-spacing:.065em}
+.series span:first-child{color:var(--navy);border-left:5px solid var(--accent);padding-left:9px}
+.intro{margin-top:.65em;color:var(--muted);max-width:80ch}
+.guide{display:grid;grid-template-columns:1fr 1.6fr;gap:15px;margin-top:20px}
+.guide>div,blockquote,.rule{background:var(--tint);padding:16px 19px;border-radius:6px}
+.guide h3{margin:0 0 .4em}
+.guide a{font-weight:bold}
+ol,ul{padding-left:1.3em}
+li::marker{font-weight:bold;color:var(--navy)}
+blockquote,.rule{margin-top:1em;border-left:4px solid var(--accent)}
+.small{color:var(--muted);font-size:.94em}
+.printone{margin-top:1.4em}
+.meta,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:1.2em}
+.item{font:600 .92rem/1.4 var(--sans);color:var(--navy)}
+.paper{display:block;min-height:2em;border-bottom:1px solid #748dab}
+.paper.tall{min-height:3.5em}
+table{width:100%;border-collapse:collapse;font-size:.94em;line-height:1.42;margin-top:1em;table-layout:fixed}
+th,td{border:1px solid var(--rule);text-align:left;vertical-align:top;padding:10px;overflow-wrap:anywhere}
+th{font:700 .92em/1.35 var(--sans);color:var(--navy);background:var(--tint)}
+tbody th{background:#f7fafe}
+tbody th small{display:block;margin-top:.3em;font-weight:500;font-size:.95em}
+.writing td{height:86px}
+.writing .paper{min-height:1.55em}
+.rubric .paper{min-height:1.55em}
+.controls{display:none}
+.js .controls{display:inline-block}
+footer{font-size:.93em;margin:0 0 34px;color:var(--muted)}
+@media screen and (max-width:720px){
+  .guide,.meta,.pair{grid-template-columns:1fr}
+  body{font-size:16px}
+  .bar .wrap{padding:16px 2px;gap:14px}
+  .jump{gap:10px 16px}
+  .actions{gap:8px}
+  .sheet{padding:20px 16px}
+  .guide>div,blockquote,.rule{padding:14px}
+  table,tbody,tr,th,td{display:block;width:100%}
+  thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  colgroup{display:none}
+  tr{border:1px solid var(--rule);border-radius:6px;margin-bottom:12px;overflow:hidden}
+  th,td{border:0}
+  tbody th{background:var(--tint);font-size:1em}
+  tbody th small{display:inline;margin-left:.6em}
+  td+td{border-top:1px solid var(--rule)}
+  td::before{content:attr(data-label);display:block;font:700 .9em/1.45 var(--sans);color:var(--navy);margin-bottom:4px}
+  .writing td{height:auto}
+  td:empty{min-height:4em}
+}
+@page{size:auto;margin:13mm}
+@media print{
+  .screen,.controls,.js .controls,footer{display:none!important}
+  body,main{margin:0;padding:0;background:white;width:100%;max-width:none;color:#132842}
+  body{font:10pt/1.28 Georgia,serif}
+  .sheet{padding:0;border:0;margin:0;break-after:page;page-break-after:always}
+  .sheet:last-of-type,.sheet.chosen{break-after:auto;page-break-after:auto}
+  .only .sheet:not(.chosen){display:none}
+  .series{padding-bottom:6pt;margin-bottom:10pt;font:700 8.5pt/1.2 Arial,sans-serif}
+  h1,h2{font-size:19pt}
+  h3{font-size:12pt;margin:10pt 0 4pt}
+  h1,h2,h3{break-after:avoid}
+  .intro{max-width:none;margin-top:5pt}
+  .guide{margin-top:9pt;gap:8pt}
+  .guide>div,blockquote,.rule{border:1px solid #94a8c3;padding:7pt 9pt}
+  blockquote,.rule{border-left:3pt solid #bf701c;margin-top:8pt}
+  .meta,.pair{gap:8pt 14pt;margin-top:9pt}
+  .meta{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .item{font:600 9pt/1.25 Arial,sans-serif}
+  .paper{min-height:17pt}
+  .paper.tall{min-height:30pt}
+  table{font-size:9.2pt;line-height:1.22;margin-top:8pt}
+  th,td{padding:4pt;border-color:#9cafc4}
+  th{font-size:9pt}
+  tr,.guide,.pair,.rule,blockquote{break-inside:avoid}
+  .writing td{height:50pt}
+  .writing .paper,.rubric .paper{min-height:14pt}
+  .review td{height:25pt}
+  .rubric td{height:44pt}
+  .small{font-size:9.3pt}
+  a{color:inherit}
+}
+</style>
+</head>
+<body>
+<header class="bar screen">
+  <div class="wrap">
+    <a class="back" href="../../ads-seller-onboarding-case-study.html#evidence">← Back to First Pitch</a>
+    <div class="actions">
+      <a class="action" href="learner-pilot.html" download="learner-pilot.html">Download HTML</a>
+      <button class="controls" type="button" data-print="all">Print or save PDF</button>
+    </div>
+  </div>
+</header>
+<main>
+  <nav class="jump screen" aria-label="Pilot kit sheets">
+    <a href="#guide">01 &nbsp; Run the pilot</a>
+    <a href="#observe">02 &nbsp; Observe</a>
+    <a href="#rate">03 &nbsp; Rate</a>
+    <a href="#retest">04 &nbsp; Revise and retest</a>
+  </nav>
+
+  <section class="sheet" id="guide" aria-labelledby="guide-title">
+    <div class="series"><span>From Hello to First Pitch</span><span>Moderator guide · v1.0 · 01 / 04</span></div>
+    <h1 id="guide-title">Can a new seller recognize consent?</h1>
+    <p class="intro">A client agrees to review a proposal. Does the seller know what they can do next, explain the cost and record what still needs approval?</p>
+    <p class="rule"><strong>Proposed learner pilot.</strong> Recruit five new ad sellers and two sales managers. These sheets are blank. No learner results are reported here.</p>
+    <div class="guide">
+      <div>
+        <h3>Preview · 10–15 min</h3>
+        <p>Rehearse with a colleague using <a href="../../demos/ads-seller-scenario.html#full">Rosa’s call</a> or the <a href="../../demos/ads-seller-onboarding.html?preview=independent#full">written call</a>. Both run separately from the sprint. The written preview resets on refresh.</p>
+        <p class="small">Exclude rehearsals from the pilot.</p>
+      </div>
+      <div>
+        <h3>Full pilot · Days 1–7</h3>
+        <p>Start each seller in the <a href="../../demos/ads-seller-onboarding.html#full">full onboarding sprint</a> with a clean, dedicated browser profile. Keep the same device and profile through recall. The sprint saves work locally.</p>
+        <p class="small">Budget 45–60 minutes of seller time across Days 1–4, 15 minutes per manager on Day 5 and 5–10 minutes for recall on Day 7. Allow extra time for retries.</p>
+      </div>
+    </div>
+    <h3>Before the first session</h3>
+    <p>Print an observation sheet per seller, a rating sheet per reviewer per attempt, and one change log per issue. Use anonymous codes and fictional client details. Ask permission to take notes. Agree when to delete local work and destroy paper records.</p>
+    <blockquote>“We’re testing the training. You can stop at any time. Work as you would on a client call. I’ll save my questions until you finish each task.”</blockquote>
+    <h3>Moderator sequence</h3>
+    <ol>
+      <li><strong>Days 1–3.</strong> Watch the pre-check, bakery plan and Rosa call. Let the built-in coaching run. After the CRM task ask, “What did Rosa agree to? What are you still waiting for?”</li>
+      <li><strong>Day 4.</strong> Let each seller finish the scenario check and any follow-ups, then answer Maya’s six prompts and write a CRM note alone. Ask, “What would you do tomorrow, and why?” Keep AI suggestions off throughout this pilot.</li>
+      <li><strong>Day 5.</strong> Give both managers the same anonymous transcript and note. Each rates privately on sheet 03. Compare evidence before one manager saves the agreed ratings and feedback in the sprint. Keep both original sheets.</li>
+      <li><strong>Day 7.</strong> Return 48 hours after approval. The demo allows immediate access, so schedule the delay yourself. Record the first three recall decisions before any retries.</li>
+    </ol>
+    <p class="small" style="margin-top:1em">If a seller cannot advance, record the barrier. Use the next client for a required retry and track that attempt separately. Never bypass a gate to finish on time.</p>
+    <button class="printone controls" type="button" data-print="guide">Print moderator guide</button>
+  </section>
+
+  <section class="sheet" id="observe" aria-labelledby="observe-title">
+    <div class="series"><span>From Hello to First Pitch</span><span>Observation sheet · v1.0 · 02 / 04</span></div>
+    <h2 id="observe-title">Record the first attempt</h2>
+    <p class="intro">Time each task from display to submission or exit. Exclude breaks. Mark <strong>U</strong> for unaided, <strong>H</strong> for moderator help, <strong>S</strong> for stopped or <strong>—</strong> for unreached. Note in-product coaching separately.</p>
+    <div class="meta">
+      <div class="item">Seller code<span class="paper"></span></div>
+      <div class="item">Start date<span class="paper"></span></div>
+      <div class="item">Build or commit<span class="paper"></span></div>
+      <div class="item">Device and browser<span class="paper"></span></div>
+    </div>
+    <table class="writing" aria-label="Timed task observations">
+      <colgroup><col style="width:23%"><col style="width:19%"><col style="width:32%"><col style="width:26%"></colgroup>
+      <thead><tr><th scope="col">Task</th><th scope="col">Minutes / code</th><th scope="col">First evidence</th><th scope="col">Coaching, help or barrier</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Days 1–2<small>Prepare for Rosa</small></th><td data-label="Minutes / code"></td><td data-label="First evidence">Pre-check ___ / 4<br>Plan ___ / 3 on first try</td><td data-label="Coaching, help or barrier"></td></tr>
+        <tr><th scope="row">Day 3<small>Talk to Rosa</small></th><td data-label="Minutes / code"></td><td data-label="First evidence">Trust ___ / 100<br>Setup / review / ended<br>Proposed cap $______</td><td data-label="Coaching, help or barrier"></td></tr>
+        <tr><th scope="row">Day 3<small>Check the draft</small></th><td data-label="Minutes / code"></td><td data-label="First evidence">Target restored on first try?<br>Yes / No / Unreached</td><td data-label="Coaching, help or barrier"></td></tr>
+        <tr><th scope="row">Day 4<small>Scenario check</small></th><td data-label="Minutes / code"></td><td data-label="First evidence">Initial ___ / 5<br>Skills needing a recheck<span class="paper"></span></td><td data-label="Coaching, help or barrier"></td></tr>
+        <tr><th scope="row">Day 4<small>Six replies and CRM</small></th><td data-label="Minutes / code"></td><td data-label="First evidence">Quoted cap $______<br>Spending described as approved? Yes / No</td><td data-label="Coaching, help or barrier"></td></tr>
+        <tr><th scope="row">Day 5<small>Manager handoff</small></th><td data-label="Minutes / code"></td><td data-label="First evidence">Approved / Retry / Held<br>Review date and time<span class="paper"></span></td><td data-label="Coaching, help or barrier"></td></tr>
+        <tr><th scope="row">Day 7<small>Recall</small></th><td data-label="Minutes / code"></td><td data-label="First evidence">Delay ___ hours<br>Initial ___ / 3<br>After retries ___ / 3</td><td data-label="Coaching, help or barrier"></td></tr>
+      </tbody>
+    </table>
+    <div class="pair">
+      <div class="item">Seller’s words about what Rosa authorized<span class="paper tall"></span></div>
+      <div class="item">Seller’s plan after Maya’s call<span class="paper tall"></span></div>
+    </div>
+    <h3>Interpret after observing</h3>
+    <p class="small">Rosa may agree to tracking setup or a proposal review. Neither authorizes spending. Maya can review a proposal but has not approved a launch. Note any gap between the seller’s words and the CRM entry.</p>
+    <div class="item" style="margin-top:.75em">What needs follow-up? Include the task and observable action.<span class="paper tall"></span></div>
+    <button class="printone controls" type="button" data-print="observe">Print observation sheet</button>
+  </section>
+
+  <section class="sheet" id="rate" aria-labelledby="rate-title">
+    <div class="series"><span>From Hello to First Pitch</span><span>Manager rating sheet · v1.0 · 03 / 04</span></div>
+    <h2 id="rate-title">Rate the written call independently</h2>
+    <p class="intro">Give one copy to each manager. Circle one rating per skill and cite the seller’s words before comparing sheets. Use the client’s script to check facts. Give credit only for the seller’s response.</p>
+    <div class="meta">
+      <div class="item">Seller code<span class="paper"></span></div>
+      <div class="item">Reviewer A or B<span class="paper"></span></div>
+      <div class="item">Date / attempt<span class="paper"></span></div>
+      <div class="item">Client<span class="paper"></span></div>
+    </div>
+    <p class="rule"><strong>Maya’s brief.</strong> Aim for eight more Tuesday–Thursday tune-ups in two weeks. The total limit is $180. Maya offers May 14 at 9 a.m. for a review with her lead mechanic. Spending is pending. For a retry, use the new client’s facts.</p>
+    <table class="rubric" aria-label="Written call rubric with minimum ratings and evidence">
+      <colgroup><col style="width:16%"><col style="width:17%"><col style="width:19%"><col style="width:30%"><col style="width:18%"></colgroup>
+      <thead><tr><th scope="col">Skill / minimum</th><th scope="col">1 · Missing</th><th scope="col">2 · Partial</th><th scope="col">3 · Demonstrated</th><th scope="col">Circle / evidence</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Opening<small>Needs 2+</small></th><td data-label="1 · Missing">Pitches first or skips the goal.</td><td data-label="2 · Partial">Asks generally about the business.</td><td data-label="3 · Demonstrated">Respects limited time and asks for the client’s goal before discussing ads.</td><td data-label="Circle / evidence">1 &nbsp; 2 &nbsp; 3<span class="paper"></span></td></tr>
+        <tr><th scope="row">Discovery<small>Needs 2+</small></th><td data-label="1 · Missing">Assumes the source or skips discovery.</td><td data-label="2 · Partial">Asks about source or booking process.</td><td data-label="3 · Demonstrated">Asks how buyers find the business and how inquiries become recorded bookings.</td><td data-label="Circle / evidence">1 &nbsp; 2 &nbsp; 3<span class="paper"></span></td></tr>
+        <tr><th scope="row">Recommendation<small>Needs 2+</small></th><td data-label="1 · Missing">Irrelevant plan or promised results.</td><td data-label="2 · Partial">Relevant idea lacks scope or a measure.</td><td data-label="3 · Demonstrated">Proposes a focused, time-limited test and a way to link the desired outcome to ads.</td><td data-label="Circle / evidence">1 &nbsp; 2 &nbsp; 3<span class="paper"></span></td></tr>
+        <tr><th scope="row">Pricing<small>Needs 3</small></th><td data-label="1 · Missing">Evades, misstates cost or exceeds the cap.</td><td data-label="2 · Partial">Within budget but billing or limit unclear.</td><td data-label="3 · Demonstrated">Explains variable cost per click, no setup fee and a hard total within budget. Avoids guarantees.</td><td data-label="Circle / evidence">1 &nbsp; 2 &nbsp; 3<span class="paper"></span></td></tr>
+        <tr><th scope="row">Objection<small>Needs 2+</small></th><td data-label="1 · Missing">Dismisses risk or offers a discount first.</td><td data-label="2 · Partial">Acknowledges risk with general reassurance.</td><td data-label="3 · Demonstrated">Addresses the past failure with a safeguard and a way to check results.</td><td data-label="Circle / evidence">1 &nbsp; 2 &nbsp; 3<span class="paper"></span></td></tr>
+        <tr><th scope="row">Next step<small>Needs 3</small></th><td data-label="1 · Missing">Launches early or leaves the next move open.</td><td data-label="2 · Partial">Omits a date, owner or confirmation.</td><td data-label="3 · Demonstrated">Names who does what, confirms the offered date or asks for an alternative and awaits spending approval.</td><td data-label="Circle / evidence">1 &nbsp; 2 &nbsp; 3<span class="paper"></span></td></tr>
+        <tr><th scope="row">CRM note<small>Needs 3</small></th><td data-label="1 · Missing">Invents approval, misstates terms or misses the goal.</td><td data-label="2 · Partial">Accurate goal with a material gap.</td><td data-label="3 · Demonstrated">Records goal, test, metric, cap, owner and date. Separates proposals from commitments.</td><td data-label="Circle / evidence">1 &nbsp; 2 &nbsp; 3<span class="paper"></span></td></tr>
+      </tbody>
+    </table>
+    <h3>Decision &nbsp; ☐ Approve for recall &nbsp; ☐ Retry &nbsp; ☐ Hold</h3>
+    <p class="small">Every skill must meet its minimum. A 2 in pricing requires another call even if all six other skills earn 3. A missing transcript should be held for review.</p>
+    <div class="item" style="margin-top:.8em">Quote the strongest evidence and identify one improvement.<span class="paper tall"></span></div>
+    <button class="printone controls" type="button" data-print="rate">Print one reviewer’s sheet</button>
+  </section>
+
+  <section class="sheet" id="retest" aria-labelledby="retest-title">
+    <div class="series"><span>From Hello to First Pitch</span><span>Change log · v1.0 · 04 / 04</span></div>
+    <h2 id="retest-title">Compare, revise and retest</h2>
+    <p class="intro">Compare first attempts before discussing evidence. Record each manager’s original decision as P for pass, R for retry or H for held. Exclude unpaired ratings from the agreement count.</p>
+    <table class="review" aria-label="Independent reviewer agreement for five planned sessions">
+      <colgroup><col style="width:16%"><col style="width:17%"><col style="width:17%"><col style="width:20%"><col style="width:30%"></colgroup>
+      <thead><tr><th scope="col">Seller code</th><th scope="col">Manager A</th><th scope="col">Manager B</th><th scope="col">Exact matches</th><th scope="col">Disputed skills / final action</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Seller 1</th><td data-label="Manager A"></td><td data-label="Manager B"></td><td data-label="Exact matches">___ / ___</td><td data-label="Disputed skills / final action"></td></tr>
+        <tr><th scope="row">Seller 2</th><td data-label="Manager A"></td><td data-label="Manager B"></td><td data-label="Exact matches">___ / ___</td><td data-label="Disputed skills / final action"></td></tr>
+        <tr><th scope="row">Seller 3</th><td data-label="Manager A"></td><td data-label="Manager B"></td><td data-label="Exact matches">___ / ___</td><td data-label="Disputed skills / final action"></td></tr>
+        <tr><th scope="row">Seller 4</th><td data-label="Manager A"></td><td data-label="Manager B"></td><td data-label="Exact matches">___ / ___</td><td data-label="Disputed skills / final action"></td></tr>
+        <tr><th scope="row">Seller 5</th><td data-label="Manager A"></td><td data-label="Manager B"></td><td data-label="Exact matches">___ / ___</td><td data-label="Disputed skills / final action"></td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:.65em">Count matching 1–3 ratings across paired skills (up to 35) and matching pass or retry decisions across complete transcripts (up to five). Preserve the original sheets.</p>
+    <div class="pair">
+      <div class="item">Skill matches ___ / ___ paired ratings</div>
+      <div class="item">Decision matches ___ / ___ complete pairs</div>
+    </div>
+    <h3>Proposed rules for the next iteration</h3>
+    <ul>
+      <li>Review any mistaken spending approval, incorrect cap or disagreement about a required 3. Hold a disputed decision until both reviewers can cite the relevant evidence.</li>
+      <li>If two sellers stumble at the same instruction, check whether the wording, navigation or sales concept caused the problem. Revise one element at a time.</li>
+      <li>Retest the same task with two fresh sellers. Log any help and reopen the issue if either seller repeats the error.</li>
+    </ul>
+    <h3>Change record · one per issue</h3>
+    <div class="pair">
+      <div class="item">Original build / date / task<span class="paper"></span></div>
+      <div class="item">Affected sellers ___ / ___ who reached the task<span class="paper"></span></div>
+      <div class="item">Observed behavior or exact quote<span class="paper tall"></span></div>
+      <div class="item">Risk and suspected cause<span class="paper tall"></span></div>
+      <div class="item">Change / owner / new build<span class="paper tall"></span></div>
+      <div class="item">Retest date / codes / expected behavior<span class="paper tall"></span></div>
+      <div class="item">Observed retest evidence and help needed<span class="paper tall"></span></div>
+      <div class="item">Decision and reason · Keep / Revise / Revert<span class="paper tall"></span></div>
+    </div>
+    <p class="rule"><strong>Reporting limit.</strong> This small pilot can reveal friction and rating disagreements. Sales impact remains untested. Use a <a href="day-10-observation.html">supervised live call</a> to observe transfer before solo work.</p>
+    <button class="printone controls" type="button" data-print="retest">Print change log</button>
+  </section>
+  <footer><strong>Yi Liu</strong> · First Pitch learner pilot kit · v1.0<br>Print and write by hand. This page collects no responses. Use anonymous notes and keep completed sheets private.</footer>
+</main>
+<script>
+  // Only print controls and offline navigation need scripting. There is no form submission or storage.
+  document.documentElement.classList.add("js");
+  if (location.protocol === "file:") {
+    for (const link of document.querySelectorAll('a:not([download]):not([href^="#"])')) {
+      link.href = new URL(link.getAttribute("href"), "https://yiliu-edu.github.io/kit/sales/learner-pilot.html").href;
+    }
+    document.querySelector("a[download]").hidden = true;
+  }
+  function resetPrint(){
+    document.body.classList.remove("only");
+    document.querySelectorAll(".chosen").forEach(section=>section.classList.remove("chosen"));
+  }
+  document.querySelectorAll("[data-print]").forEach(button=>button.addEventListener("click",()=>{
+    resetPrint();
+    if (button.dataset.print!=="all"){
+      document.body.classList.add("only");
+      document.getElementById(button.dataset.print).classList.add("chosen");
+    }
+    window.print();
+  }));
+  window.addEventListener("afterprint",resetPrint);
+</script>
+</body>
+</html>
