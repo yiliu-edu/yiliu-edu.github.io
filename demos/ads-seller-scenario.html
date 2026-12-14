@@ -93,10 +93,10 @@ button{font:inherit;cursor:pointer}
 .layer .coach.bad{background:var(--warn-soft);border-left-color:var(--warn)}
 .layer .coach b{font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px}
 .layer .go{align-self:flex-end}
-.big{font:700 16px var(--sans);border:0;border-radius:10px;padding:12px 26px;background:var(--orange);color:#fff;box-shadow:0 6px 0 #C8601A;transition:transform .1s,box-shadow .1s}
+.big{font:700 16px var(--sans);border:0;border-radius:10px;padding:12px 26px;background:var(--orange);color:#18263A;box-shadow:0 6px 0 #C8601A;transition:transform .1s,box-shadow .1s}
 .big:hover{transform:translateY(-2px);box-shadow:0 8px 0 #C8601A}
 .big:active{transform:translateY(4px);box-shadow:0 2px 0 #C8601A}
-.big.blue{background:var(--bar);box-shadow:0 6px 0 var(--navy)}
+.big.blue{background:var(--bar);color:#fff;box-shadow:0 6px 0 var(--navy)}
 .pulse{animation:zoom .45s cubic-bezier(.2,1.4,.4,1) both,pl 1.8s 1s ease-in-out infinite}
 @keyframes pl{50%{box-shadow:0 6px 0 #C8601A,0 0 0 10px rgba(242,138,38,.25)}}
 
@@ -116,10 +116,14 @@ button{font:inherit;cursor:pointer}
 .rosa.react{animation:react .4s ease}
 @keyframes react{40%{transform:translateY(-8px)}}
 .panelcard{background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(28,69,135,.18);padding:22px 26px}
-.stars{display:flex;gap:10px}
-.stars span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:800 14px var(--sans);color:#fff;background:var(--line)}
-.stars span.ok{background:var(--good)}
-.stars span.retry{background:var(--orange)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:7px 18px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:8px;align-items:center;font:600 14px/1.3 var(--sans);color:var(--ink)}
+.steps i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px var(--sans);font-style:normal;color:#fff;background:var(--good)}
+.steps i.retry{background:var(--warn)}
+.reflect{margin:12px 0 0;padding:9px 12px;border-radius:10px;background:var(--tint);font-size:15px;line-height:1.4;color:var(--ink)}
+.guide ol{margin:0;padding-left:22px;font-size:16px;line-height:1.45}
+.guide ol li{margin-bottom:5px}
+.wait{visibility:hidden}
 .crm{font:13px/1.6 ui-monospace,Menlo,monospace;background:#1B2A41;color:#E3EAF3;border-radius:10px;padding:12px 14px;white-space:pre-wrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .foot{max-width:1240px;margin:0 auto 26px;font:12.5px/1.5 var(--sans);color:var(--muted);padding:0 14px}
@@ -141,7 +145,8 @@ button{font:inherit;cursor:pointer}
   <nav class="menu" id="menu" aria-label="Slides"><div class="mh">Scenario</div><div id="mlist"></div></nav>
   <div class="stagewrap" id="sw"><div id="stage" role="region" aria-label="Scenario slide" aria-live="polite"></div>
     <div class="res" id="res" hidden><b style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Resources</b>
-      <a href="../kit/sales/storyline-build-guide.md" target="_blank" rel="noopener">Storyline 360 build guide</a>
+      <a href="#" id="resguide">Call guide (the six steps)</a>
+      <a href="../kit/sales/storyline-build-guide.md" target="_blank" rel="noopener">Storyline build guide</a>
       <a href="../kit/sales/client-persona-prompt.md" target="_blank" rel="noopener">AI client persona prompt</a>
       <a href="ads-seller-onboarding.html" target="_blank" rel="noopener">Full onboarding sprint</a></div>
   </div>
@@ -312,9 +317,13 @@ const CALL = [
 ];
 const SLIDES = [{nm:"Welcome"},{nm:"Meet Rosa"}, ...CALL.map((c, i) => ({nm:`${i + 1}. ${c.stage}`})), {nm:"Results"}];
 const BAR = 70;
+const STEPS = ["Ask about her goals before any product.", "Find out how customers find her.", "Find out whether she can measure results.", "Recommend a small test tied to her goal.", "Meet her doubt with empathy and one clear measure.", "Agree a specific next step with a date."];
+const SHORT = ["Asked about her goals first", "Found how customers find her", "Checked if she can measure results", "Recommended a small, targeted test", "Met doubt with one clear measure", "Agreed a dated next step"];
 
-/* ---------- variables (Storyline: Trust, FirstTry, Tried) ---------- */
-let v; const reset = () => v = {slide:0, far:0, trust:40, firstTry:Array(CALL.length).fill(null), tried:CALL.map(() => []), solved:Array(CALL.length).fill(false)};
+/* ---------- variables (Storyline: Trust, FirstTry, Missed) ----------
+   Trust starts at 28, so a perfect call ends at exactly 100. The best reply earns full points on the
+   first try and half points after a miss. Pass: Trust 70+ (in practice, at most two weak replies). */
+let v; const reset = () => v = {slide:0, far:0, trust:28, firstTry:Array(CALL.length).fill(null), tried:CALL.map(() => []), solved:Array(CALL.length).fill(false)};
 reset();
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
@@ -421,12 +430,14 @@ function sIntro(){
       <p style="margin:0 0 12px;font-size:17px;line-height:1.5">She agreed to a 10-minute call. She hasn’t said what she wants yet, and she’s been burned by ads before.</p>
       <ul style="margin:0;padding-left:20px;font-size:16px;line-height:1.6" id="goals">
         <li class="hide">Find out what she wants to grow</li><li class="hide">Recommend something small and measurable</li><li class="hide">Leave with a dated next step</li></ul>
+      <button class="cbtn hide" id="guide" style="margin-top:14px">Call guide (optional)</button>
     </div>
-    <div class="obj hide" id="tip" style="left:40px;top:430px;width:520px;font:600 14px var(--sans);color:#fff;background:var(--orange);border-radius:10px;padding:10px 14px;z-index:3">Watch her face and the trust meter. Every choice changes both.</div>
+    <div class="obj hide" id="tip" style="left:40px;top:430px;width:520px;font:600 14px var(--sans);color:#18263A;background:var(--orange);border-radius:10px;padding:10px 14px;z-index:3">Watch her face and the trust meter. Every choice changes both.</div>
     ${trustHTML()}</div>`;
   $("trust").classList.add("hide");
   const li = [...$("goals").children];
-  timeline(3400, [[100, () => show($("rw"), "in-right")], [500, () => show($("card"), "in-left")], [1100, () => show(li[0], "in-up")], [1500, () => show(li[1], "in-up")], [1900, () => show(li[2], "in-up")], [2500, () => show($("trust"), "in-zoom")], [3000, () => { show($("tip"), "in-up"); $("next").disabled = false; }]]);
+  timeline(3400, [[100, () => show($("rw"), "in-right")], [500, () => show($("card"), "in-left")], [1100, () => show(li[0], "in-up")], [1500, () => show(li[1], "in-up")], [1900, () => show(li[2], "in-up")], [2500, () => show($("trust"), "in-zoom")], [3000, () => { show($("tip"), "in-up"); show($("guide"), "in-up"); $("next").disabled = false; }]]);
+  $("guide").onclick = showGuide;
 }
 function sQ(k){
   const q = CALL[k], solved = v.solved[k];
@@ -448,9 +459,11 @@ function sQ(k){
 }
 function choose(k, j){
   const o = CALL[k].o[j];
+  const missed = v.tried[k].length > 0;
   if (v.firstTry[k] === null) v.firstTry[k] = !!o.ok;
   v.tried[k].push(j);
-  const before = v.trust; v.trust = Math.max(0, Math.min(100, v.trust + o.d));
+  const gain = o.ok && missed ? Math.floor(o.d / 2) : o.d;
+  const before = v.trust; v.trust = Math.max(0, Math.min(100, v.trust + gain));
   if (o.ok) v.solved[k] = true;
   layer(k, j, true, v.trust - before);
   chrome();
@@ -458,40 +471,64 @@ function choose(k, j){
 function layer(k, j, animate, delta){
   const o = CALL[k].o[j], last = k === CALL.length - 1;
   setRosa(o.ok ? "happy" : "skeptical");
-  $("bt").textContent = o.rep; if (animate) say(`m${k}-o${j}`);
+  $("bt").textContent = o.rep; const spoken = animate ? say(`m${k}-o${j}`) : null;
+  const later = animate && !RM; // the coach waits until Rosa has finished replying
   $("ch").classList.add("hide");
   $("lay").innerHTML = `<div class="layer" role="dialog" aria-label="Feedback">
       <div class="you"><b>You said</b>${esc(o.t)}</div>
-      <div class="coach ${o.ok ? "" : "bad"}"><b>${o.ok ? "Coach · strong move" : "Coach · try another way"}</b>${esc(o.c)}</div>
-      <div class="go">${o.ok ? `<button class="big blue" id="cont">${last ? "See your results ›" : "Continue ›"}</button>` : `<button class="big" id="again">Try again</button>`}</div></div>
+      <div class="coach ${o.ok ? "" : "bad"}${later ? " hide wait" : ""}"><b>${o.ok ? "Coach · strong move" : "Coach · try another way"}</b>${esc(o.c)}</div>
+      <div class="go${later ? " hide wait" : ""}">${o.ok ? `<button class="big blue" id="cont">${last ? "See your results ›" : "Continue ›"}</button>` : `<button class="big" id="again">Try again</button>`}</div></div>
     ${animate && delta ? `<div class="delta" style="color:${delta > 0 ? "var(--good)" : "var(--warn)"}">${delta > 0 ? "+" : ""}${delta}</div>` : ""}`;
   $("b").style.cssText += ";left:24px;top:auto;bottom:24px;width:560px;z-index:6;opacity:1"; // Rosa's reply sits below the layer
   $("b").classList.remove("hide");
   requestAnimationFrame(() => { $("tv").textContent = v.trust; const tb = $("tb"); tb.style.width = v.trust + "%"; tb.classList.toggle("up", !!o.ok); });
   $("say").textContent = `Rosa: ${o.rep}. Coach: ${o.c}`;
-  if ($("cont")) { $("cont").onclick = () => go(v.slide + 1); $("cont").focus({preventScroll:true}); }
-  if ($("again")) { $("again").onclick = () => sQ(k); $("again").focus({preventScroll:true}); }
+  if ($("cont")) $("cont").onclick = () => go(v.slide + 1);
+  if ($("again")) $("again").onclick = () => sQ(k);
+  const focusBtn = () => { const b = $("cont") || $("again"); if (b) b.focus({preventScroll:true}); };
+  if (!later) { focusBtn(); return; }
+  const token = RT, lay = $("lay").firstElementChild;
+  Promise.all([spoken, new Promise(r => setTimeout(r, 1200))]).then(() => {
+    if (token !== RT || !lay.isConnected) return;
+    lay.querySelectorAll(".wait").forEach(el => { el.classList.remove("wait"); show(el, "in-up"); });
+    focusBtn();
+  });
 }
 function sResults(){
   const first = v.firstTry.filter(x => x === true).length, pass = v.trust >= BAR;
   const note = `Call: Rosa Alvarez, bakery owner (2 locations)\nGoal: grow catering orders; slow since spring\nChannel: repeat customers; some search “catering near me”; phone orders, not tracked\nConcern: $500 on ads 2 years ago, no measurement\nRecommendation: 2-week search test on catering terms, call tracking\nNext step: tracking setup Thursday; 15-min review on the 28th`;
   $("stage").innerHTML = `<div class="slide" style="background:linear-gradient(135deg,#F3F6FA,#EAF1FB)">
     <div style="position:absolute;right:-20px;bottom:-60px;transform:scale(.9);transform-origin:bottom right">${ROSA}</div>
-    <div class="obj panelcard hide" id="card" style="left:40px;top:40px;width:600px">
+    <div class="obj panelcard hide" id="card" style="left:40px;top:26px;width:610px">
       <div style="font:700 12px var(--sans);letter-spacing:.1em;color:var(--blue)">CALL RESULTS</div>
-      <div style="display:flex;align-items:baseline;gap:14px;margin:6px 0"><span id="score" style="font:800 64px var(--sans);color:var(--navy)">0</span><span style="font:600 16px var(--sans);color:var(--muted)">client trust (goal ${BAR})</span></div>
-      <p style="margin:0 0 14px;font-size:18px" id="msg" class="hide">${pass ? "Rosa agreed to a dated next step. You’re ready to try this with a real client." : "Rosa stayed guarded. Replay and try discovery before recommending."}</p>
-      <div style="font:700 12px var(--sans);letter-spacing:.08em;color:var(--muted);margin-bottom:6px">STRONG MOVE ON THE FIRST TRY: ${first} OF ${CALL.length}</div>
-      <div class="stars">${v.firstTry.map((x, i) => `<span class="hide ${x ? "ok" : "retry"}" title="${esc(CALL[i].stage)}">${i + 1}</span>`).join("")}</div>
-      <div style="display:flex;gap:12px;margin-top:20px"><button class="big blue hide" id="note">View CRM note</button><button class="big hide" id="again">Replay the call</button></div>
+      <div style="display:flex;align-items:baseline;gap:14px;margin:2px 0 4px"><span id="score" style="font:800 52px var(--sans);color:var(--navy)">0</span><span style="font:600 16px var(--sans);color:var(--muted)">client trust (goal ${BAR})</span></div>
+      <p style="margin:0 0 12px;font-size:16px;line-height:1.45" id="msg" class="hide">${pass ? "Rosa agreed to a dated next step: call tracking set up on Thursday, results reviewed on the 28th. You found her real goal and her real risk, and built your recommendation around both." : "Rosa stayed guarded. She didn’t hear enough about her own business before hearing about ads. Look at the steps below: which one cost you the most trust?"}</p>
+      <div style="font:700 12px var(--sans);letter-spacing:.08em;color:var(--muted);margin-bottom:8px">THE CALL, STEP BY STEP · BEST REPLY FIRST: ${first} OF ${CALL.length}</div>
+      <ul class="steps">${SHORT.map((t, i) => `<li class="hide"><i class="${v.firstTry[i] ? "" : "retry"}" aria-hidden="true">${v.firstTry[i] ? "✓" : "↻"}</i><span>${esc(t)}<span class="sr"> (${v.firstTry[i] ? "best reply first" : "needed another try"})</span></span></li>`).join("")}</ul>
+      <p class="reflect hide" id="refl"><b>Before you replay:</b> which moment cost you the most trust, and what would you say instead?</p>
+      <div style="display:flex;gap:12px;margin-top:14px"><button class="big blue hide" id="note">View CRM note</button><button class="big hide" id="again">Replay the call</button></div>
     </div><div id="lay"></div></div>`;
   setRosa(pass ? "happy" : "skeptical");
-  const st = [...document.querySelectorAll(".stars span")];
-  timeline(2600, [[100, () => show($("card"), "in-up")], [400, () => { const t0 = performance.now(), go2 = () => { const p = Math.min(1, RM ? 1 : (performance.now() - t0) / 900); $("score").textContent = Math.round(v.trust * p); if (p < 1) requestAnimationFrame(go2); }; go2(); }], [1300, () => show($("msg"), "in-fade")], ...st.map((s, i) => [1500 + i * 120, () => show(s, "in-zoom")]), [2300, () => { show($("note"), "in-up"); show($("again"), "in-up"); }]]);
+  const st = [...document.querySelectorAll(".steps li")];
+  timeline(2800, [[100, () => show($("card"), "in-up")], [400, () => { const t0 = performance.now(), go2 = () => { const p = Math.min(1, RM ? 1 : (performance.now() - t0) / 900); $("score").textContent = Math.round(v.trust * p); if (p < 1) requestAnimationFrame(go2); }; go2(); }], [1300, () => show($("msg"), "in-fade")], ...st.map((s, i) => [1500 + i * 120, () => show(s, "in-up")]), [2300, () => show($("refl"), "in-fade")], [2500, () => { show($("note"), "in-up"); show($("again"), "in-up"); }]]);
   $("say").textContent = `Call complete. Trust ${v.trust}. ${pass ? "Goal met." : "Goal not met."}`;
   $("note").onclick = () => { $("lay").innerHTML = `<div class="layer" style="left:40px;width:600px;top:40px;bottom:40px" role="dialog" aria-label="CRM note"><div style="font:700 12px var(--sans);letter-spacing:.1em;color:var(--blue)">AI-DRAFTED CRM NOTE · CHECK BEFORE SAVING</div><div class="crm">${esc(note)}</div><p style="margin:0;font-size:15px">Is anything missing? The success metric (10 catering calls) isn’t in the note yet. A seller would add it before saving.</p><div class="go"><button class="big blue" id="close">Close</button></div></div>`; $("close").onclick = () => $("lay").innerHTML = ""; $("close").focus(); };
   $("again").onclick = () => { reset(); go(0); };
 }
+function showGuide(e){
+  if (e) e.preventDefault();
+  $("res").hidden = true; $("rtog").setAttribute("aria-expanded", "false");
+  const old = $("guideLay"); if (old) old.remove();
+  const back = document.activeElement;
+  $("stage").insertAdjacentHTML("beforeend", `<div id="guideLay"><div class="layer guide" role="dialog" aria-label="Call guide" style="z-index:20;top:40px">
+    <div style="font:700 12px var(--sans);letter-spacing:.1em;color:var(--blue)">CALL GUIDE · OPTIONAL</div>
+    <ol>${STEPS.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+    <p style="margin:0;font-size:14px;color:var(--muted)">Real sellers prep with notes like these. Open this again any time from Resources.</p>
+    <div class="go"><button class="big blue" id="gclose">Close</button></div></div></div>`);
+  $("gclose").onclick = () => { $("guideLay").remove(); if (back && back.isConnected && back.focus) back.focus({preventScroll:true}); };
+  $("gclose").focus({preventScroll:true});
+}
+$("resguide").onclick = showGuide;
 function render(){ chrome(); $("res").hidden = true; $("rtog").setAttribute("aria-expanded", "false");
   const i = v.slide; if (i === 0) sTitle(); else if (i === 1) sIntro(); else if (i === SLIDES.length - 1) sResults(); else sQ(i - 2);
   chrome(); if (i === 1) $("next").disabled = true; fit(); }

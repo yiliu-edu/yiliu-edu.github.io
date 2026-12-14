@@ -379,7 +379,7 @@ const BAR = {checks:3, trust:70, assess:4};
 /* ---------- state ---------- */
 const ONCALL = {auction:"“Why is my competitor above me when I bid more?”", match:"“Why am I paying for clicks from job seekers?”", quality:"“What can I improve without raising my budget?”", measure:"“How will I know the ads worked?”"};
 const KEY = "ads-onb-v2";
-const fresh = () => ({i:0, pre:{}, conf:{pre:null, post:null}, useful:null, chk:{}, test:{}, client:null, call:{k:0, trust:40, h:[], done:false, firstOk:0}, note:null, as:{items:null, ans:{}, attempts:0, best:null}, recall:{items:null, ans:{}}});
+const fresh = () => ({i:0, pre:{}, conf:{pre:null, post:null}, useful:null, chk:{}, test:{}, client:null, call:{k:0, trust:28, h:[], done:false, firstOk:0}, note:null, as:{items:null, ans:{}, attempts:0, best:null}, recall:{items:null, ans:{}}});
 let st = fresh();
 try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && typeof x.i === "number") st = Object.assign(fresh(), x); } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
@@ -574,7 +574,8 @@ function s3(){
     if (busy) return; busy = true;
     const k = C.k, o = CALL[k].o[j];
     const first = !C.h.some(h => h[0] === k);
-    C.h.push([k, j]); C.trust = Math.max(0, Math.min(100, C.trust + o.d));
+    // Trust starts at 28 (a perfect call ends at 100); the best reply earns half points after a miss
+    C.h.push([k, j]); C.trust = Math.max(0, Math.min(100, C.trust + (o.ok && !first ? Math.floor(o.d / 2) : o.d)));
     if (o.ok && first) C.firstOk++;
     hush(); $("replies").innerHTML = ""; add("me", "You", esc(o.t)); await wait(500);
     add("them", "Rosa", esc(o.rep)); add(o.ok ? "coach" : "coach warn", "", `<strong>Coach:</strong> ${esc(o.c)}${o.ok ? "" : " Try a different reply."}`);
@@ -599,7 +600,7 @@ function s3(){
       b.classList.add("bad"); b.disabled = true; bump(b); $("nfb").innerHTML = `<div class="note warn">${esc(NOTE_OPTS[j].fb)}</div>`;
     });
     if ($("copyn")) $("copyn").onclick = async () => { try { await navigator.clipboard.writeText(FIXED); $("cn").textContent = "Copied."; } catch { $("cn").textContent = "Copy isn’t available here."; } };
-    $("replay").onclick = () => { st.call = {k:0, trust:40, h:[], done:false, firstOk:0}; st.note = null; save(); s3(); side(); };
+    $("replay").onclick = () => { st.call = {k:0, trust:28, h:[], done:false, firstOk:0}; st.note = null; save(); s3(); side(); };
   }
   wireNav();
 }
