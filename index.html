@@ -15,6 +15,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Bowlby+One&family=Montserrat:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/site.css?v=16">
+<style>
+  main section {padding-block:0;scroll-margin-top:80px}
+  .nums {grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+  .nums span {max-width:27ch;margin:5px auto 0;text-wrap:balance}
+  .tl li {grid-template-columns:120px minmax(0,1fr);padding:16px 0}
+  .tl li:first-child {padding-top:0}
+  .tl li:last-child {border-bottom:0;padding-bottom:0}
+  .role {display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;margin-bottom:4px}
+  .role h3 {font-size:17px;color:var(--navy)}
+  .role em {font-size:14px;color:var(--muted);text-wrap:balance}
+  .tl p,.decision p,.two p {text-wrap:pretty}
+  .decision a,.two a {color:var(--navy);text-underline-offset:3px}
+  .two {margin-top:32px;font-size:15.5px}
+  @media (max-width:820px) {
+    .nums {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+  }
+  @media (max-width:640px) {
+    .tl li {grid-template-columns:minmax(0,1fr);gap:4px}
+    .role {flex-direction:column}
+  }
+</style>
 </head>
 <body>
 <header class="bar">
@@ -111,10 +132,18 @@
 </svg><span>Instructional Designer · Educator</span></div></div>
   </div>
   <hr class="rule">
+  <section class="nums" id="highlights" aria-label="Experience highlights">
+    <div><b>5+</b><span>years in curriculum design and training</span></div>
+    <div><b>20K+</b><span>learners each year in ITI’s coding courses</span></div>
+    <div><b>20%</b><span>of UK Metrotown’s teachers recruited and trained</span></div>
+    <div><b>2</b><span>educator programs in partnership with Google</span></div>
+  </section>
+  <hr class="rule">
   <div class="me">
     <div><img class="photo" src="images/yi-liu.jpg" alt="Portrait of Yi Liu" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="mono" style="display:none" aria-hidden="true">YL</div></div>
     <div>
       <p>I am an instructional designer, educator, curriculum developer and content creator who designs learning experiences that turn knowledge into measurable performance. I build onboarding, train-the-trainer enablement and interactive practice for adult learners, and AI-assisted workflows that keep learning content current as products change.</p>
+      <p>I’ve designed 300+ customized K–12 lesson plans and co-lead a STEM education channel with 1.5M+ views.</p>
       <p class="k">Technical Skills</p>
       <p>Articulate Rise, Canvas LMS, Canva, HTML, Claude, Gemini, CapCut, Microsoft Office 365, Google Workspace</p>
       <p class="k">Education</p>
@@ -124,18 +153,73 @@
     </div>
   </div>
   <hr class="rule">
-  <div class="nums">
-    <div><b>5+</b><span>years designing curriculum and training</span></div>
-    <div><b>300+</b><span>customized lesson plans for K–12 learners</span></div>
-    <div><b>20%</b><span>of a school’s teaching staff recruited, onboarded and trained</span></div>
-    <div><b>2</b><span>Google-partnered <span style="white-space:nowrap">train-the-trainer</span> webinar series hosted</span></div>
-    <div><b>20K+</b><span>learners a year in nonprofit coding courses I co-founded</span></div>
-    <div><b>1.5M+</b><span>views on a STEM education channel I <span style="white-space:nowrap">co-lead</span></span></div>
-  </div>
-  <hr class="rule">
   <div class="bigbtns">
     <a class="big" href="workplace-learning.html">Workplace Learning</a><a class="big" href="educator-development.html">Educator Development</a><a class="big" href="content-systems.html">Content Systems</a>
   </div>
+  <hr class="rule">
+  <section id="experience" aria-labelledby="experience-title">
+    <h2 class="sec" id="experience-title">Professional Experience</h2>
+    <ul class="tl">
+      <li>
+        <span class="when">2026–present</span>
+        <div>
+          <div class="role"><h3>Digital4Good × #ICANHELP</h3><em>Curriculum Development Intern</em></div>
+          <p>I lead curriculum design for Meet LEO and Meet LEA, which train educators to teach online safety and AI literacy.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2018–present</span>
+        <div>
+          <div class="role"><h3>ITI Informatics Academy</h3><em>Co-founder</em></div>
+          <p>I co-founded this nonprofit academy and helped launch its coding courses.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2021–2025</span>
+        <div>
+          <div class="role"><h3>UK Metrotown Academy</h3><em>Learning Experience Designer and Student Success Manager</em></div>
+          <p>I designed lessons in math, science, Mandarin and English. I also recruited, onboarded and trained new teachers.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <hr class="rule">
+  <section id="expertise" aria-labelledby="expertise-title">
+    <h2 class="sec" id="expertise-title">Areas of Expertise</h2>
+    <div class="decisions">
+      <div class="decision">
+        <h3>Performance Consulting</h3>
+        <p>In <a href="right-first-time-case-study.html">Right First Time</a>, a needs analysis revealed that inspectors often skipped a barcode check. I built practice around that step.</p>
+      </div>
+      <div class="decision">
+        <h3>Learning Experience Design</h3>
+        <p>In <a href="curriculum-design-onboarding-case-study.html">Your First Week</a>, new designers practice interviewing a stakeholder before choosing a course or a job aid.</p>
+      </div>
+      <div class="decision">
+        <h3>Assessment &amp; Evaluation</h3>
+        <p>For <a href="ads-seller-onboarding-case-study.html">First Pitch</a>, I paired a scoring rubric with a guide for managers to observe a seller’s first live call.</p>
+      </div>
+      <div class="decision">
+        <h3>Learning Technology</h3>
+        <p>I built the <a href="policydesk-go-live-case-study.html">PolicyDesk simulation</a> in HTML and packaged it for a learning management system using SCORM 2004.</p>
+      </div>
+      <div class="decision">
+        <h3>AI-Assisted Learning</h3>
+        <p>In <a href="release-ready-content-case-study.html">Release-Ready Learning Content</a>, editors check AI drafts against release notes before deciding what to publish.</p>
+      </div>
+      <div class="decision">
+        <h3>Trainer Development</h3>
+        <p>I built <a href="leo-trainer-practice-case-study.html">LEO Trainer Practice</a> so educators can rehearse difficult conversations with parents before a workshop.</p>
+      </div>
+    </div>
+  </section>
+  <section class="two" id="how-i-design" aria-labelledby="design-title">
+    <h2 id="design-title">How I Design</h2>
+    <div class="prose">
+      <p>I start with a decision someone has to make at work. When Rosa says “Thursday works,” has she approved the ad budget or just a meeting? Sellers practice confirming consent in <a href="demos/ads-seller-scenario.html#full">Rosa’s call</a>, then write their own replies to a new client without hints.</p>
+      <p><a href="approach.html">Explore my design approach →</a></p>
+    </div>
+  </section>
 </div>
   <div class="collab">
     <h2>Let’s Collaborate!</h2>
@@ -148,6 +232,6 @@
 (function(){var b=document.getElementById("menu-btn"),n=document.getElementById("nav");
 b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});})();
 </script>
-<script src="js/search.js?v=29" defer></script>
+<script src="js/search.js?v=36" defer></script>
 </body>
 </html>
