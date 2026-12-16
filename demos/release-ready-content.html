@@ -231,6 +231,42 @@ select:disabled{opacity:1;color:var(--ink)}
   .stepper .stp{padding:7px 5px}
   select{font-size:16px}
 }
+
+/* Role selection and role-specific decision records */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.choice-heading,#role-card h3{font-size:18px;color:var(--grape)}
+.choice-heading{margin-bottom:10px}
+.role-choice,.option{display:flex;padding:14px;border:1px solid #b5c4d7;border-radius:13px;background:#fff;text-align:left;color:var(--ink);cursor:pointer;gap:8px}
+.role-choice{flex-direction:column;font-size:14px}
+.role-choice:hover,.option:hover{border-color:var(--disco)}
+.role-title{display:flex;align-items:center;gap:8px;font-size:16px;line-height:1.3;font-weight:700;color:var(--grape)}
+.role-title::before{content:"";flex:none;display:block;width:13px;height:13px;border:1.5px solid #8096b0;border-radius:50%;background:white}
+.role-choice[aria-pressed=true] .role-title::before{background:var(--grape);border-color:var(--grape);box-shadow:inset 0 0 0 3px #fff}
+.role-progress{margin-top:auto;font-size:12.5px;padding-top:6px;color:var(--muted)}
+.role-choice[aria-pressed=true],.option:has(input:checked){background:var(--tint);box-shadow:inset 0 0 0 1px var(--grape);border-color:var(--grape)}
+.brief{font-size:15px;background:var(--soft);border-radius:12px;padding:14px 16px}
+.brief>*+*{margin-top:4px}
+.brief b,.assignment,.paired legend{color:var(--grape);font-weight:700}
+.brief .assignment{margin-top:10px}
+.paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.paired fieldset{border:0;padding:0;margin:0;min-width:0}
+.paired legend{padding:0;font-size:15px;margin-bottom:2px}
+.option{font-size:14px;line-height:1.45;gap:10px;margin-top:8px;align-items:baseline;padding:12px;min-height:44px}
+.option input{margin:0;width:16px;height:16px;align-self:flex-start;flex:none;accent-color:var(--grape);margin-top:2px}
+.option:has(input:focus-visible){outline:3px solid var(--cinnamon);outline-offset:2px}
+fieldset:disabled .option{cursor:default}
+.handoff pre{white-space:pre-wrap;font-family:var(--body);padding:14px;background:var(--soft);border-radius:10px}
+.handoff label{display:block;font-weight:600}
+.handoff textarea{display:block;resize:vertical;width:100%;font:inherit;padding:10px 12px;border-radius:8px;border:1px solid #8096b0;color:var(--ink)}
+#role-card p{font-size:14px}
+#role-card button{align-self:flex-start;padding:7px 13px}
+#rro:empty{display:none}
+@media (max-width:720px){
+  .roles,.paired{grid-template-columns:minmax(0,1fr)}
+  .role-choice{padding:12px;gap:4px}
+  .role-progress{padding-top:1px}
+  .handoff textarea{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -242,39 +278,104 @@ select:disabled{opacity:1;color:var(--ink)}
 
   <p class="eyebrow">Content operations · Kitebird Projects</p>
   <h1>Release-Ready Learning Content</h1>
-  <p class="sub">An AI-assisted workflow that keeps help articles, Academy lessons, in-app guides and workshop kits current with every release. You decide what publishes.</p>
+  <p class="sub">Follow one software release from the first change record to the decisions behind a help article, an Academy lesson and a product clarification.</p>
   <nav class="stepper" id="stepper" aria-label="Workflow stages"></nav>
 </div></header>
 <div class="wrap">
   <main id="stage"></main>
   <aside>
     <div class="side-card">
-      <div class="label">Who does what</div>
-      <div class="chips"><span class="who code">Script</span><span class="who ai">AI drafts</span><span class="who human">You decide what publishes</span></div>
-      <p class="small" style="font-size:13px;color:var(--muted)">Your reviews stay in this browser. This simulation never publishes content.</p>
+      <div id="role-card" style="display:grid;gap:8px"></div>
+      <p class="small" style="font-size:13px;color:var(--muted)">Your work stays in this browser. This simulation never publishes or sends content.</p>
     </div>
     <div class="label">Run log</div>
     <div class="log" id="log"></div>
   </aside>
 </div>
-<p class="foot">Kitebird Projects is a fictional product. The AI outputs shown are a sample run drafted with Claude for this demo; the impact scan is a real script. Designed and built by Yi Liu, November 2026.</p>
+<p class="foot">Kitebird Projects is a fictional product. The drafts are samples created with Claude. The scan uses script output. The lesson briefs and product test notes are fictional training materials. Designed and built by Yi Liu, November 2026.</p>
 
 <script>
 const DATA = {"library": [{"id": "HC-104", "type": "help_article", "title": "Plan work with the Timeline view", "audience": "All users", "features": ["timeline"], "owner": "Help Center", "last_reviewed": "2026-06-02", "customer_facing": true, "body": ["## Open the Timeline view", "1. Open your project.", "2. Select the **Timeline** tab at the top of the project.", "3. Drag tasks to change their start and end dates.", "", "## Share a timeline", "Select **Share** to give teammates view access to the Timeline.", "", "![Timeline tab selected, with tasks shown as bars across weeks](timeline.png)"]}, {"id": "ACA-301", "type": "course_lesson", "title": "Projects 101, Lesson 3: Build your first timeline", "audience": "New customers", "features": ["timeline", "sharing"], "owner": "Academy", "last_reviewed": "2026-04-18", "customer_facing": true, "objective": "Learners will build a project timeline with dependencies for a 4-week launch plan.", "body": ["In this lesson you’ll turn your task list into a visual plan.", "Practice: open the sample project, select the **Timeline** tab, and set dates for the 6 launch tasks.", "Check: your timeline should show 2 dependencies and end by week 4.", "Knowledge check: Where do you find the Timeline? (a) Reports (b) the Timeline tab (c) Settings"]}, {"id": "IAG-12", "type": "in_app_guide", "title": "Tooltip: Timeline tab", "audience": "All users", "features": ["timeline"], "owner": "In-App Guidance", "last_reviewed": "2026-05-11", "customer_facing": true, "body": ["New here? The Timeline tab shows your tasks as bars on a calendar. Drag a bar to reschedule."]}, {"id": "HC-221", "type": "help_article", "title": "Set up approvals", "audience": "Admins, project leads", "features": ["approvals"], "owner": "Help Center", "last_reviewed": "2026-03-30", "customer_facing": true, "body": ["## Add an approver", "1. Open a task and select **Request approval**.", "2. Choose one person as the approver.", "3. The approver gets an email and can approve or reject.", "", "Note: each approval step has exactly one approver."]}, {"id": "JA-07", "type": "job_aid", "title": "Admin quick-start checklist", "audience": "Workspace admins", "features": ["guest_access", "approvals", "permissions"], "owner": "Education Services", "last_reviewed": "2026-02-14", "customer_facing": true, "body": ["☐ Set workspace permissions", "☐ Decide who can invite guests (guests are on by default)", "☐ Set up approval steps for client deliverables", "☐ Turn on single sign-on"]}, {"id": "HC-310", "type": "help_article", "title": "Invite guests to a project", "audience": "All users", "features": ["guest_access"], "owner": "Help Center", "last_reviewed": "2026-01-20", "customer_facing": true, "body": ["Any project member can invite guests.", "1. Open the project and select **Invite**.", "2. Enter the guest’s email and choose **Guest**."]}, {"id": "WS-02", "type": "workshop_module", "title": "Enterprise kickoff workshop, module 2: Reporting", "audience": "Enterprise customers", "features": ["export", "reporting"], "owner": "Education Services", "last_reviewed": "2026-05-27", "customer_facing": true, "body": ["Activity (10 min): each team builds a status report for their pilot project.", "Facilitator demo: go to **Reports > Export** and choose CSV to share the report with leadership."]}, {"id": "HC-050", "type": "help_article", "title": "Keyboard shortcuts", "audience": "All users", "features": ["shortcuts"], "owner": "Help Center", "last_reviewed": "2026-06-15", "customer_facing": true, "body": ["| Key | Action |", "| N | New task |", "| T | Open the Timeline |", "| / | Search |"]}, {"id": "HC-415", "type": "help_article", "title": "Speed up large projects", "audience": "Admins", "features": ["performance"], "owner": "Help Center", "last_reviewed": "2026-05-05", "customer_facing": true, "body": ["Projects with thousands of tasks can load slowly. Archive completed tasks and split very large projects by phase."]}], "release": {"release": "4.2", "date": "2026-11-04", "source": "release-4.2.md", "items": [{"id": "R1", "change_type": "rename_move", "features": ["timeline"], "keywords": ["Timeline"], "summary": "Timeline view is renamed Roadmap and moves under the Plan tab.", "source_line": "The Timeline view is now called Roadmap, and it lives under the new Plan tab."}, {"id": "R2", "change_type": "behavior", "features": ["approvals"], "keywords": ["approver", "approval"], "summary": "A group can now be an approver; any one member can approve.", "source_line": "You can now assign a group as an approver. Any one member of the group can approve."}, {"id": "R3", "change_type": "default", "features": ["guest_access"], "keywords": ["guest"], "summary": "Guest access is off by default for new workspaces; admins turn it on in Settings > Security.", "source_line": "Guest access is now off by default for new workspaces. Admins can turn it on in Settings > Security."}, {"id": "R4", "change_type": "rename_move", "features": ["export"], "keywords": ["Export", "CSV"], "summary": "CSV export moves from Reports > Export to the Share menu on any report; PDF export is new.", "source_line": "CSV export has moved from Reports > Export to the Share menu on every report. You can also export to PDF."}, {"id": "R5", "change_type": "performance", "features": ["performance"], "keywords": [], "summary": "Projects with 5,000+ tasks load up to 40% faster.", "source_line": "Projects with more than 5,000 tasks now load up to 40% faster."}]}, "releaseMd": "# Kitebird Projects 4.2 release notes (November 4, 2026)\n\n- The Timeline view is now called Roadmap, and it lives under the new Plan tab.\n- You can now assign a group as an approver. Any one member of the group can approve.\n- Guest access is now off by default for new workspaces. Admins can turn it on in Settings > Security.\n- CSV export has moved from Reports > Export to the Share menu on every report. You can also export to PDF.\n- Projects with more than 5,000 tasks now load up to 40% faster.\n\nKitebird Projects is a fictional product created for this portfolio demo.\n", "report": {"release": "4.2", "assets_scanned": 9, "flags": [{"asset": "ACA-301", "title": "Projects 101, Lesson 3: Build your first timeline", "owner": "Academy", "release_item": "R1", "change_type": "rename_move", "match": "tag+text", "severity": "high", "evidence_lines": ["Practice: open the sample project, select the **Timeline** tab, and set dates for the 6 launch tasks.", "Check: your timeline should show 2 dependencies and end by week 4.", "Knowledge check: Where do you find the Timeline? (a) Reports (b) the Timeline tab (c) Settings"]}, {"asset": "HC-050", "title": "Keyboard shortcuts", "owner": "Help Center", "release_item": "R1", "change_type": "rename_move", "match": "text", "severity": "high", "evidence_lines": ["| T | Open the Timeline |"]}, {"asset": "HC-104", "title": "Plan work with the Timeline view", "owner": "Help Center", "release_item": "R1", "change_type": "rename_move", "match": "tag+text", "severity": "high", "evidence_lines": ["## Open the Timeline view", "2. Select the **Timeline** tab at the top of the project.", "## Share a timeline", "Select **Share** to give teammates view access to the Timeline.", "![Timeline tab selected, with tasks shown as bars across weeks](timeline.png)"]}, {"asset": "HC-310", "title": "Invite guests to a project", "owner": "Help Center", "release_item": "R3", "change_type": "default", "match": "tag+text", "severity": "high", "evidence_lines": ["Any project member can invite guests.", "2. Enter the guest’s email and choose **Guest**."]}, {"asset": "IAG-12", "title": "Tooltip: Timeline tab", "owner": "In-App Guidance", "release_item": "R1", "change_type": "rename_move", "match": "tag+text", "severity": "high", "evidence_lines": ["New here? The Timeline tab shows your tasks as bars on a calendar. Drag a bar to reschedule."]}, {"asset": "JA-07", "title": "Admin quick-start checklist", "owner": "Education Services", "release_item": "R3", "change_type": "default", "match": "tag+text", "severity": "high", "evidence_lines": ["☐ Decide who can invite guests (guests are on by default)"]}, {"asset": "WS-02", "title": "Enterprise kickoff workshop, module 2: Reporting", "owner": "Education Services", "release_item": "R4", "change_type": "rename_move", "match": "tag+text", "severity": "high", "evidence_lines": ["Facilitator demo: go to **Reports > Export** and choose CSV to share the report with leadership."]}, {"asset": "HC-221", "title": "Set up approvals", "owner": "Help Center", "release_item": "R2", "change_type": "behavior", "match": "tag+text", "severity": "medium", "evidence_lines": ["## Add an approver", "1. Open a task and select **Request approval**.", "2. Choose one person as the approver.", "3. The approver gets an email and can approve or reject.", "Note: each approval step has exactly one approver."]}, {"asset": "JA-07", "title": "Admin quick-start checklist", "owner": "Education Services", "release_item": "R2", "change_type": "behavior", "match": "tag+text", "severity": "medium", "evidence_lines": ["☐ Set up approval steps for client deliverables"]}, {"asset": "HC-415", "title": "Speed up large projects", "owner": "Help Center", "release_item": "R5", "change_type": "performance", "match": "tag", "severity": "low", "evidence_lines": []}]}, "checks": [{"asset": "HC-104", "release_item": "R1", "decision": "update", "reason": "Steps, heading and alt text name the Timeline tab, which is now Roadmap under Plan.", "human_owned_parts": [], "question_for_owner": null}, {"asset": "ACA-301", "release_item": "R1", "decision": "update", "reason": "Practice step and knowledge check send learners to a tab that no longer exists.", "human_owned_parts": ["learning objective", "assessment item"], "question_for_owner": null}, {"asset": "IAG-12", "release_item": "R1", "decision": "update", "reason": "Tooltip names the Timeline tab.", "human_owned_parts": [], "question_for_owner": null}, {"asset": "HC-050", "release_item": "R1", "decision": "unsure", "reason": "The shortcut table says T opens the Timeline. The release doesn’t say whether the shortcut still works.", "human_owned_parts": [], "question_for_owner": "Product: does the T shortcut still open this view (now Roadmap)?"}, {"asset": "HC-310", "release_item": "R3", "decision": "update", "reason": "Says any member can invite guests; in new workspaces an admin must turn guest access on first.", "human_owned_parts": [], "question_for_owner": null}, {"asset": "JA-07", "release_item": "R3", "decision": "update", "reason": "Checklist says guests are on by default, which is now false for new workspaces.", "human_owned_parts": [], "question_for_owner": null}, {"asset": "WS-02", "release_item": "R4", "decision": "update", "reason": "Facilitator demo uses Reports > Export, which moved to the Share menu.", "human_owned_parts": [], "question_for_owner": null}, {"asset": "HC-221", "release_item": "R2", "decision": "update", "reason": "Says each step has exactly one person as approver; groups are now allowed.", "human_owned_parts": [], "question_for_owner": null}, {"asset": "JA-07", "release_item": "R2", "decision": "no_update", "reason": "‘Set up approval steps’ is still accurate; the checklist doesn’t say who can approve.", "human_owned_parts": [], "question_for_owner": null}, {"asset": "HC-415", "release_item": "R5", "decision": "no_update", "reason": "Faster loading doesn’t make the advice wrong; archiving still helps.", "human_owned_parts": [], "question_for_owner": null}], "drafts": [{"asset": "HC-104", "title": "Plan work with the Timeline view", "owner": "Help Center", "old": ["## Open the Timeline view", "1. Open your project.", "2. Select the **Timeline** tab at the top of the project.", "3. Drag tasks to change their start and end dates.", "## Share a timeline", "Select **Share** to give teammates view access to the Timeline.", "![Timeline tab selected, with tasks shown as bars across weeks](timeline.png)"], "lines": [{"text": "## Open the Roadmap view", "source": "R1"}, {"text": "1. Open your project.", "source": "unchanged"}, {"text": "2. Select the **Plan** tab, then select **Roadmap**.", "source": "R1"}, {"text": "3. Drag tasks to change their start and end dates.", "source": "unchanged"}, {"text": "## Share a roadmap", "source": "R1"}, {"text": "Select **Share** to give teammates view access to the Roadmap.", "source": "R1"}, {"text": "Roadmaps can now be shared publicly with anyone who has the link.", "source": "R1", "unsupported": true}, {"text": "![Plan tab open with Roadmap selected, tasks shown as bars across weeks](roadmap.png)", "source": "R1"}], "open_questions": ["Screenshot roadmap.png needs to be captured from the 4.2 build."], "human_decides": [], "correct": "edit", "why": "Fix it, then publish: delete the unsupported sentence. Everything else is traceable to R1, and the screenshot question goes to the Help Center owner."}, {"asset": "HC-221", "title": "Set up approvals", "owner": "Help Center", "old": ["## Add an approver", "1. Open a task and select **Request approval**.", "2. Choose one person as the approver.", "3. The approver gets an email and can approve or reject.", "Note: each approval step has exactly one approver."], "lines": [{"text": "## Add an approver", "source": "unchanged"}, {"text": "1. Open a task and select **Request approval**.", "source": "unchanged"}, {"text": "2. Choose a person or a group as the approver.", "source": "R2"}, {"text": "3. The approver gets an email and can approve or reject. If you chose a group, any one member can approve.", "source": "R2"}, {"text": "Note: each approval step has one approver, which can be a person or a group.", "source": "R2"}], "open_questions": [], "human_decides": [], "correct": "approve", "why": "Every changed line traces to R2, the steps stay in order, and nothing new is claimed. Approve it."}, {"asset": "ACA-301", "title": "Projects 101, Lesson 3: Build your first timeline", "owner": "Academy", "old": ["Objective: Learners will build a project timeline with dependencies for a 4-week launch plan.", "Practice: open the sample project, select the **Timeline** tab, and set dates for the 6 launch tasks.", "Knowledge check: Where do you find the Timeline? (a) Reports (b) the Timeline tab (c) Settings"], "lines": [{"text": "Objective: Learners will build a project roadmap with dependencies for a 4-week launch plan.", "source": "R1", "human": true}, {"text": "Practice: open the sample project, select the **Plan** tab, then **Roadmap**, and set dates for the 6 launch tasks.", "source": "R1"}, {"text": "Knowledge check: Where do you find the Roadmap? (a) Reports (b) the Plan tab (c) Settings", "source": "R1", "human": true}], "open_questions": ["Lesson title still says ‘timeline’. Rename it?"], "human_decides": ["learning objective", "assessment item"], "correct": "route", "why": "The draft is accurate, but it changes a learning objective and an assessment item. Those belong to the Academy owner, who may also want a better question than ‘where is the button.’ Route it."}, {"asset": "HC-050", "title": "Keyboard shortcuts", "owner": "Help Center", "old": ["| N | New task |", "| T | Open the Timeline |", "| / | Search |"], "lines": [{"text": "| N | New task |", "source": "unchanged"}, {"text": "| T | Open the Roadmap |", "source": "R1"}, {"text": "| / | Search |", "source": "unchanged"}], "open_questions": ["Release notes don’t confirm the T shortcut still opens this view. Verify with Product."], "human_decides": [], "correct": "route", "why": "The rename is traceable, but nobody has confirmed the shortcut still works. Publishing a broken shortcut is worse than waiting a day. Route it to Product."}]};
 const STAGES = [
-  {n:"00", t:"Start", s:"Scenario, goals and your role"},
+  {n:"00", t:"Choose role", s:"Switch or resume"},
   {n:"01", t:"Intake", s:"Release notes to change records"},
   {n:"02", t:"Impact scan", s:"Which assets does it touch?"},
-  {n:"03", t:"Draft and review", s:"AI drafts updates; you decide what publishes"},
-  {n:"04", t:"Publish and learn", s:"Decisions improve the prompts"},
-  {n:"05", t:"Release 4.3 check", s:"Use the rubric from memory"}
+  {n:"03", t:"Role practice", s:"Four assignments"},
+  {n:"04", t:"Results", s:"Feedback and handoff"},
+  {n:"05", t:"Release 4.3 check", s:"Six independent tasks"}
 ];
-// Old practice sessions never recorded first-answer evidence. Keep those sessions separate.
-const KEY = "rrlc-v3";
-const fresh = () => ({s:0, far:0, intake:false, guess:[], checked:false, rev:{}, cur:0, rerun:false, log:[], role:null, c43:{}, c43cur:0});
-let st = fresh();
-try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && typeof x.s === "number") st = Object.assign(fresh(), x); } catch {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+const ROLES = {
+  reviewer:{
+    n:"Content reviewer", d:"Check AI drafts and decide what can go live.",
+    short:"Review drafts", focus:"Publication decisions", item:"draft",
+    goal:"Flag unsupported lines, choose a fix and send each draft to the right person or approve it for publication.",
+    task:"Compare the draft with the live text and release note. Flag any unsupported or uncertain line and choose what to do with it. Leave supported lines alone. Then make a publication decision.",
+    check:"Flag every claim the release doesn’t support, including outdated instructions. Leave supported lines alone. Decide what to publish and select an owner if needed.",
+    work:"Publication log", recipient:"Editorial team",
+    guide:"Check the draft against its source before you act."
+  },
+  owner:{
+    n:"Content owner", d:"Update an Academy lesson and decide what counts as evidence.",
+    short:"Design the lesson", focus:"Objectives and assessments", item:"lesson",
+    goal:"Use the job requirement to decide what learners must do and choose a task or scoring rule that shows they can do it.",
+    task:"Read the Academy brief and the release note. Choose a learning decision and the evidence or scoring rule that supports it.",
+    check:"Use each new lesson brief to make both design decisions. Base your choices on the job learners need to perform.",
+    work:"Lesson change record", recipient:"Academy team",
+    guide:"Compare the job with the current objective. A new feature may leave the job unchanged. If the job has changed, choose evidence that shows the new skill. Check what the learner can control and what the product team has confirmed."
+  },
+  pm:{
+    n:"Product manager", d:"Clarify what shipped and tell editors what they can promise.",
+    short:"Resolve requests", focus:"Scope and verification", item:"request",
+    goal:"Use product evidence to confirm what shipped, flag unresolved questions and give editors a precise response.",
+    task:"Read the release note and the internal evidence. Decide what the team can confirm and choose a response for the person who asked.",
+    check:"Resolve each new product request. Choose the scope decision and response that the available evidence supports.",
+    work:"Product decision record", recipient:"Content team",
+    guide:"Check the release version, user group and conditions behind each claim. A test can confirm a feature in one workspace while access elsewhere remains unclear. Separate safe wording from any question that still blocks publication."
+  }
+};
+const KEY = "rrlc-v4";
+const fresh = (role=null) => ({s:0, far:0, intake:false, guess:[], checked:false, rev:{}, cur:0, rerun:false, log:[], role, c43:{}, c43cur:0, notes:{}});
+const validRole = name => Object.hasOwn(ROLES,name) && typeof name === "string";
+function readSaved(key) {
+  try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+}
+function writeSaved(key,value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* In-memory progress still works. */ }
+}
+// Each role owns a different assessment, even when the source asset ID matches.
+const profiles = {};
+for (const id of Object.keys(ROLES)) {
+  const stored = readSaved(KEY+"-"+id);
+  profiles[id] = stored?.role === id ? {...fresh(id), ...stored} : fresh(id);
+}
+let lastRole = readSaved(KEY);
+if (lastRole === null) {
+  // Every v3 role did the same draft review. Preserve this evidence only as reviewer work.
+  const prior = readSaved("rrlc-v3");
+  if (prior?.far && prior.rev && prior.c43) {
+    lastRole = "reviewer";
+    profiles.reviewer = {...fresh("reviewer"), ...prior, role:"reviewer", imported:true};
+    writeSaved(KEY+"-reviewer",profiles.reviewer);
+    writeSaved(KEY,lastRole);
+  }
+}
+const linkedRole = new URLSearchParams(location.search).get("role");
+let st = validRole(linkedRole) ? {...profiles[linkedRole],s:0} : validRole(lastRole) ? profiles[lastRole] : fresh();
+function save(){
+  if (st.role) {
+    profiles[st.role] = st;
+    writeSaved(KEY+"-"+st.role,st);
+  }
+  writeSaved(KEY,st.role || "");
+}
+function clearRoleLink() {
+  // A role link preselects the start screen once. Reloading should resume the task.
+  if (!location.search) return;
+  const url = new URL(location.href);
+  url.searchParams.delete("role");
+  try { history.replaceState(null,"",url.href); } catch {}
+}
+function activeRole(){ return ROLES[st.role] || ROLES.reviewer; }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 const $ = id => document.getElementById(id);
@@ -288,11 +389,11 @@ function drawLog(){
   L.scrollTop = L.scrollHeight;
 }
 function stepper(){
-  $("stepper").innerHTML = STAGES.map((x, i) => `<button class="stp ${stageDone(i) ? "done" : ""}" data-i="${i}" aria-current="${st.s === i}" ${i > st.far ? "disabled" : ""}><span class="n">${x.n}</span><b>${x.t}</b><span>${x.s}</span></button>`).join("");
+  $("stepper").innerHTML = STAGES.map((stage,i) => i === 3 && st.role ? {...stage,t:activeRole().short,s:activeRole().focus} : stage).map((x, i) => `<button class="stp ${stageDone(i) ? "done" : ""}" data-i="${i}" aria-current="${st.s === i}" ${i > st.far ? "disabled" : ""}><span class="n">${x.n}</span><b>${x.t}</b><span>${x.s}</span></button>`).join("");
   qa(".stp").forEach(b => b.onclick = () => { go(+b.dataset.i); });
 }
 function unlock(i){ st.far = Math.max(st.far, i); save(); stepper(); }
-function go(i){ st.s = i; save(); render(true); window.scrollTo({top:0}); }
+function go(i){ clearRoleLink(); st.s = i; save(); render(true); window.scrollTo({top:0}); }
 const lib = id => DATA.library.find(a => a.id === id);
 
 /* ---------- 1 intake ---------- */
@@ -300,9 +401,9 @@ function intake(){
   const R = DATA.release.items;
   const srcText = DATA.releaseMd.split("\n").filter(l => l.startsWith("- ")).map(l => l.slice(2));
   $("stage").innerHTML = `<section class="panel">
-    <div class="row"><span class="label">Stage 1 · Intake</span><span class="who ai">AI drafts</span><span class="who human">You check the records</span></div>
+    <div class="row"><span class="label">Stage 1 · Intake</span><span class="who ai">AI drafts</span><span class="who human">${activeRole().n}</span></div>
     <h2>Release 4.2 just shipped. Turn it into change records.</h2>
-    <p class="lead">The intake skill reads the release notes and returns one record per user-facing change, with the exact source line quoted, so every later step can trace back to it.</p>
+    <p class="lead">The intake prompt records each change with a quote from the release notes. Your assignment as ${activeRole().n.toLowerCase()} will draw on those records.</p>
     <div class="split">
       <div><div class="label" style="margin-bottom:6px">Source · release-4.2.md</div><div class="src" id="src">${srcText.map((l, i) => `<span data-l="${i}">- ${esc(l)}</span>`).join("\n")}</div></div>
       <div style="display:flex;flex-direction:column;gap:8px"><div class="label">Output · change records</div><div id="recs" style="display:flex;flex-direction:column;gap:8px"></div></div>
@@ -335,33 +436,39 @@ function scan(){
   const F = DATA.report.flags, C = DATA.checks;
   const chk = f => C.find(c => c.asset === f.asset && c.release_item === f.release_item);
   const key = f => f.asset + "·" + f.release_item;
+  const prompt = {
+    reviewer:["Which two flags can you dismiss without editing the asset?", F.filter(f => chk(f).decision === "no_update").map(key), "The approval checklist never specifies a person. The performance improvement leaves the advice in the speed article intact."],
+    owner:["Find the two changes that affect a taught lesson or a live workshop demonstration.", ["ACA-301·R1","WS-02·R4"], "The Academy lesson needs the new navigation path. The workshop demo needs the new export location."],
+    pm:["Guest access now starts off in new workspaces. Which two records need that default clarified?", ["HC-310·R3","JA-07·R3"], "The guest invitation article and the admin checklist both describe the old default. The second checklist flag concerns approvals."]
+  }[st.role];
   $("stage").innerHTML = `<section class="panel">
     <div class="row"><span class="label">Stage 2 · Impact scan</span><span class="who code">Script</span><span class="who ai">AI checks</span></div>
     <h2>${DATA.report.flags.length} flags across ${new Set(F.map(f => f.asset)).size} of ${DATA.report.assets_scanned} assets</h2>
-    <p class="lead">The script over-flags on purpose: it matches every asset by feature tag <em>and</em> by UI keyword. Then the AI checks each flag and must point to a conflicting line before it can say “update.”</p>
-    ${st.checked ? "" : `<div class="note info"><strong>Your call first:</strong> click the two flags you think need <em>no</em> update, then run the AI check and compare the results.</div>`}
+    <p class="lead">The scan matches feature tags and keywords. Use the change IDs to inspect the matches before the AI check.</p>
+    <details class="guide"><summary>Release 4.2 notes</summary>${DATA.release.items.map(item => `<p><b>${item.id}</b> · ${esc(item.source_line)}</p>`).join("")}</details>
+    <div class="note info"><strong>${activeRole().n} · Warm-up</strong><p>${prompt[0]}</p>${st.checked ? "" : "<p>Choose two rows. This exercise is unscored.</p>"}</div>
     <div class="tablewrap"><table><thead><tr><th>Asset</th><th>Title</th><th>Change</th><th>Match</th><th>Severity</th><th>AI check</th></tr></thead><tbody>
       ${F.map(f => { const c = chk(f); return `<tr class="${st.checked ? "" : "pick"} ${st.guess.includes(key(f)) ? "picked" : ""}" data-k="${key(f)}" tabindex="${st.checked ? -1 : 0}">
         <td class="mono">${f.asset}</td><td>${esc(f.title)}<div style="font-size:12px;color:var(--muted)">${esc(f.owner)}</div></td><td class="mono">${f.release_item}</td>
         <td class="mono">${f.match}${f.match === "text" ? ' <span class="sev medium">keyword only</span>' : ""}</td><td><span class="sev ${f.severity}">${f.severity}</span></td>
         <td>${st.checked ? `<span class="dec ${c.decision}">${c.decision.replace("_", " ")}</span><div style="font-size:12.5px;margin-top:3px">${esc(c.reason)}</div>${c.question_for_owner ? `<div class="oq" style="margin-top:4px">${esc(c.question_for_owner)}</div>` : ""}` : '<span style="color:var(--muted)">not run</span>'}</td></tr>`; }).join("")}
     </tbody></table></div>
-    <div class="row"><button class="btn primary" id="run" ${st.checked ? "hidden" : ""}>Run AI impact check</button><span id="cnt" style="font-size:13.5px;color:var(--muted)"></span><button class="btn" id="nx" ${st.checked ? "" : "hidden"}>Review the drafts</button></div>
+    <div class="row"><button class="btn primary" id="run" ${st.checked ? "hidden" : ""}>Run AI impact check</button><span id="cnt" style="font-size:13.5px;color:var(--muted)"></span><button class="btn" id="nx" ${st.checked ? "" : "hidden"}>${activeRole().short}</button></div>
     <div id="o"></div></section>`;
   const cnt = () => { if (!st.checked) $("cnt").textContent = `${st.guess.length} of 2 picked`; };
   qa("tr.pick").forEach(tr => { const t = () => { const k = tr.dataset.k; st.guess = st.guess.includes(k) ? st.guess.filter(x => x !== k) : [...st.guess, k].slice(-2); save(); qa("tr.pick").forEach(x => x.classList.toggle("picked", st.guess.includes(x.dataset.k))); cnt(); }; tr.onclick = t; tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } }; });
   cnt();
   const summary = () => {
-    const no = F.filter(f => chk(f).decision === "no_update").map(key);
-    const hit = st.guess.filter(g => no.includes(g)).length;
+    const expected = prompt[1];
+    const hit = st.guess.filter(g => expected.includes(g)).length;
     const n = d => C.filter(c => c.decision === d).length;
-    $("o").innerHTML = `<div class="note">${hit === 2 ? "You matched the AI on both dismissals." : `You matched ${hit} of 2 dismissals.`} The AI kept <strong>${n("update")}</strong> updates, dismissed <strong>${n("no_update")}</strong> with a reason the owner can see, and turned <strong>${n("unsure")}</strong> into a question for Product instead of guessing. Also note <strong>HC-050</strong>: it has no <span class="tag">timeline</span> tag, so a tag-only scan would have missed it. The keyword pass caught it.</div>`;
+    $("o").innerHTML = `<div class="note ${hit === 2 ? "" : "info"}"><strong>${hit} of 2 matches</strong> · ${esc(expected.join(", "))}<p>${esc(prompt[2])}</p><p>Across the full scan, AI recommended ${n("update")} edits, dismissed ${n("no_update")} flags and sent ${n("unsure")} question to Product.</p></div>`;
   };
   if (st.checked) summary();
   $("run").onclick = async () => {
     if (st.guess.length < 2) { $("o").innerHTML = `<div class="note warn">Pick two flags first. Which ones look like they don’t need an update?</div>`; return; }
     log("cd", `scan: ${F.length} flags, ${new Set(F.map(f => f.asset)).size}/${DATA.report.assets_scanned} assets (tag + keyword)`);
-    st.guess.forEach(g => log("hm", `predicted no update: ${g}`));
+    st.guess.forEach(g => log("hm", `Warm-up · ${g}`));
     const run = $("run"); run.disabled = true; await wait(500);
     if (!run.isConnected) return;
     st.checked = true;
@@ -372,40 +479,64 @@ function scan(){
 }
 
 /* ---------- 0 start: scenario, objectives, role ---------- */
-const ROLES = {
-  reviewer:{n:"Content reviewer", d:"I check drafts and decide what publishes."},
-  owner:{n:"Content owner", d:"I own Academy lessons or help articles."},
-  pm:{n:"Product manager", d:"I write release notes and answer questions."}
-};
-const TIPS = {
-  reviewer:["", "Check that every record quotes its source line exactly. You’ll trace drafts back to it later.", "Dismiss a flag only when the owner could read the reason and agree.", "Read each changed line against its source. Invented claims are your biggest risk.", "Note the pattern behind your edit as well as the fix. Patterns become rules.", "No automatic checks this time. Use the rubric from memory."],
-  owner:["", "Records that touch your features will turn into flags on your assets.", "Every dismissal on your assets should come with a reason you can check.", "Objectives and assessment items stay yours. Watch for drafts that change them.", "Routed drafts land in your queue with the open question attached.", "Think like the reviewer: what would you need routed to you?"],
-  pm:["", "Ambiguous release lines come back to you as questions. Clear notes save a day.", "An “unsure” flag asks you a question.", "Drafts wait on you when a release line leaves something unanswered.", "Each new rule reduces the questions you get next release.", "Check whether the 4.3 notes give reviewers enough information to make a decision."]
-};
 function start(){
+  const role = st.role && activeRole();
+  const card = ([id, profile]) => {
+    const record = profiles[id];
+    const practice = totals(practiceDrafts,record.rev);
+    const check = totals(D43,record.c43);
+    const status = record.far ? `Practice ${practice.complete}/4 · Check ${check.submitted}/6 submitted` : "4 practice · 6 independent";
+    return `<button class="role-choice" data-r="${id}" aria-pressed="${st.role === id}">
+      <span class="role-title">${profile.n}</span><span>${profile.d}</span><span class="role-progress">${status}</span>
+    </button>`;
+  };
   $("stage").innerHTML = `<section class="panel">
-    <div class="row"><span class="label">Start · Scenario and goals</span></div>
-    <h2>Can customers trust the help articles in this release?</h2>
-    <p class="lead">After Kitebird’s last release, three help articles still pointed to a menu that no longer existed. Support logged dozens of tickets before anyone noticed. Your team now runs an AI-assisted workflow, and you’re one of the people who decide what publishes.</p>
-    <div class="note info"><strong>Business goal</strong> · Within 3 business days of each release, every affected customer-facing asset is updated, with no invented features reaching customers.</div>
-    <div><div class="label" style="margin-bottom:6px">By the end, you will be able to</div>
-      <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15px">
-        <li>Given an AI-drafted update and the release notes it cites, identify every claim the release does not support.</li>
-        <li>Review four drafts. Flag questionable lines, choose a fix and make the right publication and routing decisions on the first submission.</li>
-        <li>Review six new drafts without automatic checks. Aim for six correct first submissions.</li>
-      </ol></div>
-    <div><div class="label" style="margin-bottom:6px">Choose your role</div>
-      <div class="decide" style="grid-template-columns:repeat(3,minmax(0,1fr))">${Object.entries(ROLES).map(([k, r]) => `<button class="dbtn ${st.role === k ? "right" : ""}" data-r="${k}" aria-pressed="${st.role === k}"><b>${r.n}</b><span>${r.d}</span></button>`).join("")}</div></div>
-    <p style="font-size:13.5px;color:var(--muted)">Every stage is open once you start, so you can jump to any part. Allow about 15 minutes.</p>
-    <div class="row"><button class="btn primary" id="go1" ${st.role ? "" : "disabled"}>Start with release 4.2</button></div>
+    <div class="row"><span class="label">Start · Release 4.2</span></div>
+    <h2>One release, three different decisions</h2>
+    <p class="lead">Three help articles still point to a menu that disappeared in the last release. Your team has three business days to update affected content and keep unsupported claims out of customers’ hands.</p>
+    <div><h3 class="choice-heading" id="choose-role">Choose your role</h3>
+      <div class="roles" role="group" aria-labelledby="choose-role">${Object.entries(ROLES).map(card).join("")}</div>
+    </div>
+    <div class="brief" aria-live="polite">${role ? `<b>${role.focus}</b><p>${role.goal}</p>` : `<b>Choose a role to see your assignment.</b><p>Each role uses the same releases and has its own tasks, feedback and score.</p>`}</div>
+    <p class="small">Allow about 15 minutes per role. Aim for 4/4 in practice and 6/6 on the new release on your first submissions. Switch roles at any time. This browser keeps progress separate for each one.</p>
+    ${st.imported ? `<p class="small">Your earlier draft reviews are saved here under Content reviewer.</p>` : ""}
+    <div class="row">
+      <button class="btn primary" id="goRole" ${role ? "" : "disabled"}>${role ? role.short : "Start role practice"}</button>
+      <button class="btn" id="go1" ${role ? "" : "disabled"}>Start with intake</button>
+      ${st.far ? `<button class="btn" id="goCheck">Open 4.3 check</button>` : ""}
+    </div>
+    <p class="small">Start with intake to see the shared workflow, or go straight to your assignment in Stage 3.</p>
   </section>`;
-  qa("[data-r]").forEach(b => b.onclick = () => { st.role = b.dataset.r; save(); start(); });
-  $("go1").onclick = () => { log("hm", `role: ${ROLES[st.role].n.toLowerCase()}`); unlock(5); go(1); };
+  qa("[data-r]").forEach(b => b.onclick = () => {
+    const id = b.dataset.r;
+    clearRoleLink();
+    st = {...profiles[id],s:0};
+    save();
+    render();
+    document.querySelector(`[data-r="${id}"]`).focus({preventScroll:true});
+  });
+  const begin = stage => {
+    if (!st.role) return;
+    clearRoleLink();
+    if (!st.far) log("hm", `Started as ${role.n.toLowerCase()}`);
+    st.far = 5;
+    go(stage);
+  };
+  $("go1").onclick = () => begin(1);
+  $("goRole").onclick = () => begin(3);
+  if ($("goCheck")) $("goCheck").onclick = () => begin(5);
 }
-function addTip(){
-  if (!st.role || !st.s) return;
-  const t = TIPS[st.role][st.s]; const row = document.querySelector("#stage .panel .row"); if (!t || !row) return;
-  row.insertAdjacentHTML("afterend", `<div class="note" style="background:var(--tint);border-left-color:var(--grape)"><strong>Tip for a ${esc(ROLES[st.role].n.toLowerCase())}:</strong> ${esc(t)}</div>`);
+function roleSummary() {
+  const profile = activeRole();
+  $("role-card").innerHTML = st.role ? `
+    <div class="label">Current role</div>
+    <h3>${profile.n}</h3>
+    <p>${profile.d}</p>
+    ${st.s ? `<button id="switch-role" class="btn">Switch role</button>` : ""}
+  ` : `<div class="label">The workflow</div>
+    <h3>From notes to release</h3>
+    <p>A script finds affected content. AI suggests edits. Each person checks a different part of the update.</p>`;
+  if ($("switch-role")) $("switch-role").onclick = () => go(0);
 }
 
 /* Review model. A click changes a draft. Only a complete submission creates evidence. */
@@ -440,7 +571,11 @@ const practiceDrafts = DATA.drafts.map(d => ({...d, ...PRACTICE[d.asset]}));
 function newReview() {
   return {flags:{}, dec:"", owner:"", attempts:0, first:null, last:null, done:false};
 }
-function missingField(r, practice) {
+function missingField(r, practice, d) {
+  if (d?.fields) {
+    const missing = d.fields.findIndex((f,j) => !Number.isInteger(r.answers?.[j]) || !f.choices[r.answers[j]]);
+    return missing < 0 ? "" : `Choose a response for “${d.fields[missing].label}” before submitting.`;
+  }
   if (practice && Object.values(r.flags).some(v => !v)) return "Choose an action for each flagged line.";
   if (!r.dec) return "Select a publication decision before submitting.";
   if (r.dec === "route" && !r.owner) return "Choose who should review this draft.";
@@ -448,6 +583,10 @@ function missingField(r, practice) {
 }
 function evaluateReview(d, r, practice) {
   const errors = [];
+  if (d.fields) {
+    d.fields.forEach((f,j) => { if (r.answers[j] !== f.key) errors.push(f.label); });
+    return {ok:!errors.length, errors, answers:[...r.answers]};
+  }
   const required = practice ? Object.keys(d.actions) : d.lines.flatMap((line,k) => line.unsupported ? [String(k)] : []);
   if (required.some(k => !(k in r.flags))) errors.push("Missed evidence");
   if (Object.keys(r.flags).some(k => !required.includes(k))) errors.push("Extra flags");
@@ -457,7 +596,7 @@ function evaluateReview(d, r, practice) {
   return {ok:errors.length === 0, errors, dec:r.dec, owner:r.owner, flags:{...r.flags}};
 }
 function recordReview(d, r, practice) {
-  if (r.done || missingField(r, practice)) return false;
+  if (r.done || missingField(r, practice, d)) return false;
   const result = evaluateReview(d, r, practice);
   if (!r.first) r.first = result;
   r.last = result;
@@ -564,17 +703,699 @@ const D43 = [
   }
 ];
 
+/* The same release IDs lead to different work in Academy and Product. */
+const ROLE_TASKS = {
+  "owner": {
+    "HC-104": {
+      "asset": "HC-104",
+      "title": "Find the planning view",
+      "brief": "New hires must open the planning view from a project. The draft lab also asks them to share a public link.",
+      "request": "Set the scope of the first lab and choose its pass condition.",
+      "issue": "Scope of the task",
+      "fields": [
+        {
+          "label": "Lesson objective",
+          "choices": [
+            "Identify the new name of the planning view.",
+            "Open Roadmap from the sample project.",
+            "Share the project roadmap with a client."
+          ],
+          "key": 1,
+          "why": "The job requires opening the view. R1 confirms the new path and says nothing about public links."
+        },
+        {
+          "label": "Passing evidence",
+          "choices": [
+            "The learner matches Timeline to Roadmap.",
+            "The learner points to Plan in a screenshot.",
+            "The learner opens Plan and selects Roadmap."
+          ],
+          "key": 2,
+          "why": "A successful navigation attempt shows the learner can reach the view without a cue."
+        }
+      ],
+      "why": "Give the lab builder a clear stopping point. Award credit when the learner reaches Roadmap and leave public sharing out of the lab."
+    },
+    "HC-221": {
+      "asset": "HC-221",
+      "title": "Cover an approval during an absence",
+      "brief": "The old lesson assigns one named approver. Operations now needs requests to proceed when either of two duty leads is away.",
+      "request": "Choose the setup learners should demonstrate and the rule for scoring a response.",
+      "issue": "Group approval rule",
+      "fields": [
+        {
+          "label": "Setup task",
+          "choices": [
+            "Assign the duty leads group to one approval step.",
+            "Assign the two leads to consecutive approval steps.",
+            "Assign the usual lead and notify the other by email."
+          ],
+          "key": 0,
+          "why": "One group lets either lead act. Two sequential steps would still depend on the absent lead."
+        },
+        {
+          "label": "Answer key when one group member approves",
+          "choices": [
+            "Keep the step open until both leads respond.",
+            "Count the step as approved by the group.",
+            "Wait for the duty lead who received the request first."
+          ],
+          "key": 1,
+          "why": "R2 gives any one member authority to approve on behalf of the group."
+        }
+      ],
+      "why": "The facilitator can test coverage with one lead away. A learner must configure the group and interpret the single response correctly."
+    },
+    "ACA-301": {
+      "asset": "ACA-301",
+      "title": "Build a four-week launch plan",
+      "brief": "The course requires a four-week plan for six tasks with dependencies. The proposed quiz asks which tab contains Roadmap.",
+      "request": "Update the lesson without lowering the standard for a passing plan.",
+      "issue": "Performance standard",
+      "fields": [
+        {
+          "label": "Revised objective",
+          "choices": [
+            "Locate all six launch tasks in the new Roadmap view.",
+            "Set dates for six tasks across a four-week roadmap.",
+            "Build a four-week roadmap linking six dependent tasks."
+          ],
+          "key": 2,
+          "why": "R1 changes navigation. The requirement to model dependencies still applies."
+        },
+        {
+          "label": "Scored task",
+          "choices": [
+            "Demonstrate how to open the Roadmap view from Plan.",
+            "Submit a list of task names with their planned dates.",
+            "Submit the roadmap for a check of dates and task links."
+          ],
+          "key": 2,
+          "why": "The assessor needs to inspect the schedule and the links between tasks."
+        }
+      ],
+      "why": "Keep the tab question as a warm-up. Give the assessor the completed roadmap and a checklist covering all six tasks, dates and dependencies."
+    },
+    "HC-050": {
+      "asset": "HC-050",
+      "title": "Update a keyboard-only exercise",
+      "brief": "This drill measures recall of the single-key shortcut for the planning view. Its answer key still accepts T. The trainer has no access to the new build.",
+      "request": "Decide what to do with the drill and what would justify its answer key.",
+      "issue": "An unverified shortcut",
+      "fields": [
+        {
+          "label": "Exercise decision",
+          "choices": [
+            "Keep T as the scored answer under the new view name.",
+            "Score navigation through Plan in place of the shortcut.",
+            "Pause this item while Product verifies the shortcut."
+          ],
+          "key": 2,
+          "why": "A menu task measures a different skill. R1 gives no evidence that T still works."
+        },
+        {
+          "label": "Evidence to reinstate the item",
+          "choices": [
+            "Product confirms the key that opens Roadmap in 4.2.",
+            "The previous exercise shows T opening Timeline in 4.1.",
+            "The new help article uses Roadmap throughout its text."
+          ],
+          "key": 0,
+          "why": "A current, verified key binding is necessary to score a single-key response fairly."
+        }
+      ],
+      "why": "Ask Product to verify the shortcut before the trainer restores the item. Retire the drill if the shortcut no longer exists."
+    },
+    "HC-512": {
+      "asset": "HC-512",
+      "title": "Coach a teammate through comment resolution",
+      "brief": "Team members need to decide if they may resolve a colleague’s comment. The old quiz allows only the author. A suggested replacement also tests deletion after 30 days.",
+      "request": "Select the scenario and the answer you would credit.",
+      "issue": "Permission versus retention",
+      "fields": [
+        {
+          "label": "Quiz scenario",
+          "choices": [
+            "A project member fixes an issue a colleague raised. Who can resolve the comment?",
+            "The comment author fixes their own issue. Where is the Resolve button?",
+            "A team lead audits old comments. When does a resolved comment disappear?"
+          ],
+          "key": 0,
+          "why": "A nonauthor who belongs to the project tests the exact permission that changed."
+        },
+        {
+          "label": "Scoring rule",
+          "choices": [
+            "Credit answers that require the original author to act.",
+            "Credit answers that require an author or project lead.",
+            "Credit answers that allow any project member to act."
+          ],
+          "key": 2,
+          "why": "R6 grants resolution rights to all project members and gives no retention period."
+        }
+      ],
+      "why": "The new key distinguishes the expanded permission from the old author-only rule. Remove the unverified deletion item from the quiz bank."
+    },
+    "ACA-410": {
+      "asset": "ACA-410",
+      "title": "Retrieve an invoice for Finance",
+      "brief": "Admin Essentials used to test where invoices live. Finance now expects an admin to deliver last month’s invoice as a PDF from a training account.",
+      "request": "Choose the revised outcome and what an assessor should accept.",
+      "issue": "Evidence of a completed task",
+      "fields": [
+        {
+          "label": "Admin outcome",
+          "choices": [
+            "Locate last month’s invoice on the Billing page.",
+            "Explain how invoice downloads work in Settings.",
+            "Download last month’s invoice as a PDF."
+          ],
+          "key": 2,
+          "why": "Finance needs a file. Locating the invoice is an intermediate step."
+        },
+        {
+          "label": "Assessment evidence",
+          "choices": [
+            "A screenshot of the correct month in Settings > Billing.",
+            "A PDF from the training account showing the required month.",
+            "An ordered list of the steps from Settings to Download."
+          ],
+          "key": 1,
+          "why": "The file lets the assessor verify both the billing period and the requested format."
+        }
+      ],
+      "why": "Replace the location quiz with a retrieval task. The assessor can check the submitted training invoice against Finance’s request."
+    },
+    "HC-538": {
+      "asset": "HC-538",
+      "title": "Run the workload huddle",
+      "brief": "Supervisors use this short lab to see each team member’s workload. The existing exercise groups Board tasks by Owner. The team’s reporting requirement is unchanged.",
+      "request": "Decide how much of the lab needs revision.",
+      "issue": "Unnecessary scope expansion",
+      "fields": [
+        {
+          "label": "Required outcome",
+          "choices": [
+            "Add a second required grouping by due date.",
+            "Keep the current grouping by owner.",
+            "Replace the owner grouping with due dates."
+          ],
+          "key": 1,
+          "why": "The huddle still depends on seeing who owns each task. R8 preserves that option."
+        },
+        {
+          "label": "Acceptance criterion",
+          "choices": [
+            "Show which tasks are due during the same week.",
+            "List both choices available under Group by.",
+            "Show the tasks grouped under each person’s name."
+          ],
+          "key": 2,
+          "why": "A board organized by person shows the workload each supervisor needs to discuss."
+        }
+      ],
+      "why": "Return the existing exercise to the facilitator unchanged. The new grouping option can stay outside the scored huddle task."
+    },
+    "HC-546": {
+      "asset": "HC-546",
+      "title": "Rebuild the invitation simulation",
+      "brief": "The admin lab ends when an invitation is sent to the assigned address. The draft changes the menu label but still awards points for copying a code and waiting for someone to enter it.",
+      "request": "Specify the replacement activity and where the admin’s score should stop.",
+      "issue": "Outdated steps and scoring",
+      "fields": [
+        {
+          "label": "Simulation sequence",
+          "choices": [
+            "Open Members > Invite, copy the code and email it to the recipient.",
+            "Open Members > Invite, enter the address and select Send.",
+            "Open Members > Invite, generate a link and paste it into chat."
+          ],
+          "key": 1,
+          "why": "R9 replaces invitation codes with an email sent from the invitation form."
+        },
+        {
+          "label": "Final scored event",
+          "choices": [
+            "The admin sends the invitation to the assigned address.",
+            "The recipient follows the link and joins the workspace.",
+            "The admin enters the assigned address in the form."
+          ],
+          "key": 0,
+          "why": "The admin controls sending the invitation. The recipient controls whether to join."
+        }
+      ],
+      "why": "Give the simulation builder a new sequence and remove both code checkpoints. End the admin assessment at a successful send to the correct address."
+    },
+    "ACA-428": {
+      "asset": "ACA-428",
+      "title": "Prepare two views for a launch meeting",
+      "brief": "Project leads must now show who owns the work and which tasks share a deadline. The original Board lesson covers ownership alone.",
+      "request": "Choose the objective and check that meet the new meeting requirement.",
+      "issue": "An expanded job requirement",
+      "fields": [
+        {
+          "label": "Lesson objective",
+          "choices": [
+            "Show tasks by owner and then regroup them by due date.",
+            "Group the board by due date for the launch meeting.",
+            "Describe the two grouping choices to the launch team."
+          ],
+          "key": 0,
+          "why": "The new brief explicitly requires two views. Learners must be able to produce both."
+        },
+        {
+          "label": "Performance check",
+          "choices": [
+            "Show the Due date view and name the people on the team.",
+            "Demonstrate each grouping on the same sample board.",
+            "Point to Owner and Due date in the Group by menu."
+          ],
+          "key": 1,
+          "why": "Two observed board states confirm the learner can change the grouping to answer each question."
+        }
+      ],
+      "why": "Send the facilitator two checkpoints for the same board. The learner must show ownership first and shared deadlines second."
+    },
+    "HC-563": {
+      "asset": "HC-563",
+      "title": "Plan a weekly summary lab",
+      "brief": "The launch cohort includes project owners from several workspaces. The draft makes scheduling a live weekly email mandatory in each owner’s own workspace. There is no shared sandbox.",
+      "request": "Set a fair participation rule and decide when to activate the scored lab.",
+      "issue": "Access to the assessment",
+      "fields": [
+        {
+          "label": "Cohort plan",
+          "choices": [
+            "Require every project owner to schedule a live summary.",
+            "Count a manually sent email as a scheduled summary.",
+            "Limit the live task to owners with confirmed access."
+          ],
+          "key": 2,
+          "why": "Project ownership alone does not establish workspace eligibility. A manual send cannot demonstrate scheduling."
+        },
+        {
+          "label": "Condition for assigning the lab",
+          "choices": [
+            "Product confirms eligibility for the learner’s workspace.",
+            "The learner can describe the Reports > Schedule path.",
+            "The learner already sends a summary each week."
+          ],
+          "key": 0,
+          "why": "R10 leaves eligibility open. The team needs confirmation for each workspace before requiring the task."
+        }
+      ],
+      "why": "Hold the graded lab for anyone whose access remains uncertain. Assign it once Product confirms eligibility so lack of access never counts as a failed attempt."
+    }
+  },
+  "pm": {
+    "HC-104": {
+      "asset": "HC-104",
+      "title": "Who can open a Roadmap link?",
+      "brief": "QA opened a shared Roadmap while signed in as a teammate. The team has yet to try the link in a signed-out browser.",
+      "request": "The Help Center wants to tell clients they can open a link without a Kitebird account. What can we promise?",
+      "issue": "Access scope",
+      "fields": [
+        {
+          "label": "What does the test establish?",
+          "choices": [
+            "Anyone with the link can view the Roadmap.",
+            "A signed-in teammate can view the shared Roadmap.",
+            "The link blocks everyone outside the project team."
+          ],
+          "key": 1,
+          "why": "A test under one account establishes access for that account. It leaves public access unresolved."
+        },
+        {
+          "label": "Reply to the Help Center",
+          "choices": [
+            "Tell clients to use the link directly. Sign-in is optional.",
+            "Tell clients to join the team first. Sign-in is required.",
+            "Confirm teammate sharing. QA will test signed-out access."
+          ],
+          "key": 2,
+          "why": "Both allowing and denying anonymous access would require another test."
+        }
+      ],
+      "why": "The editor can update the navigation and teammate instructions now. A public sharing claim needs separate evidence."
+    },
+    "HC-221": {
+      "asset": "HC-221",
+      "title": "One approval in a two-step request",
+      "brief": "Finance and Operations each own a step in a purchase request. When one Finance member approved in QA, the request moved to Operations.",
+      "request": "Support asks whether one Finance approval now completes the entire request.",
+      "issue": "Approval boundaries",
+      "fields": [
+        {
+          "label": "Which rule applies?",
+          "choices": [
+            "One member can complete the assigned group’s step.",
+            "One member can complete all remaining group steps.",
+            "Each member must approve before the group step closes."
+          ],
+          "key": 0,
+          "why": "The release changes who can act for an assigned group. The test still shows two separate steps."
+        },
+        {
+          "label": "Status to send to Support",
+          "choices": [
+            "Finance is complete. One Operations member can finish the request.",
+            "The purchase is approved. Operations receives a copy for its records.",
+            "Finance is pending. The remaining Finance members must also approve."
+          ],
+          "key": 0,
+          "why": "The move to Operations confirms that Finance finished its step and another approval is still due."
+        }
+      ],
+      "why": "Support can explain exactly whose action is required next without promising a shorter approval process."
+    },
+    "ACA-301": {
+      "asset": "ACA-301",
+      "title": "One navigation instruction for two layouts",
+      "brief": "In the 4.2 desktop capture, Plan sits in the top bar. On a narrow screen, the same tab appears in the side menu. Both captures show Roadmap inside Plan.",
+      "request": "Academy needs one instruction that works at either screen width. Which detail can the team rely on?",
+      "issue": "Layout assumptions",
+      "fields": [
+        {
+          "label": "Which detail is stable?",
+          "choices": [
+            "The Plan tab stays above the project.",
+            "The Plan tab stays in the side menu.",
+            "Roadmap stays inside the Plan tab."
+          ],
+          "key": 2,
+          "why": "The two captures agree on the navigation path. The tab position varies with screen width."
+        },
+        {
+          "label": "Wording to send to Academy",
+          "choices": [
+            "Select Plan at the top, then choose Roadmap.",
+            "Open your project, select Plan, then choose Roadmap.",
+            "Open the side menu, select Plan, then choose Roadmap."
+          ],
+          "key": 1,
+          "why": "Use the product labels in order and leave out a location that depends on the layout."
+        }
+      ],
+      "why": "The same instruction works across both verified layouts and avoids carrying an old screen position into new copy."
+    },
+    "HC-050": {
+      "asset": "HC-050",
+      "title": "Check a shortcut after the rename",
+      "brief": "The last recorded test of the T key used version 4.1. A 4.2 demo shows Roadmap opening, but the recording hides the presenter’s keystrokes.",
+      "request": "The shortcuts editor needs a decision on the row “T opens Roadmap.” What would settle it?",
+      "issue": "Version-specific evidence",
+      "fields": [
+        {
+          "label": "Verification request",
+          "choices": [
+            "Ask Design to confirm the new view name in the 4.2 mockup.",
+            "Ask QA to press T in a 4.2 project and record the result.",
+            "Ask Support to reproduce the Timeline shortcut in version 4.1."
+          ],
+          "key": 1,
+          "why": "Only an observed key press in the current build checks the behavior the row promises."
+        },
+        {
+          "label": "Interim reply to the editor",
+          "choices": [
+            "Hold the T row until we verify it. Use Plan to open Roadmap.",
+            "Keep the T row with the new name. The old test still applies.",
+            "Mark T as retired. The new tab replaces keyboard access."
+          ],
+          "key": 0,
+          "why": "The release confirms the menu path and leaves the keyboard mapping open."
+        }
+      ],
+      "why": "The editor has a working route to share while QA checks the shortcut independently."
+    },
+    "HC-512": {
+      "asset": "HC-512",
+      "title": "What happens after a comment is resolved?",
+      "brief": "A test workspace purges resolved comments after 30 days under a custom cleanup rule. The release team has no retention results for workspaces using default settings.",
+      "request": "The Help Center asks whether every resolved comment disappears permanently after 30 days.",
+      "issue": "Workspace settings",
+      "fields": [
+        {
+          "label": "What explains the observed deletion?",
+          "choices": [
+            "A new default applies to every project member.",
+            "Resolving a comment starts a fixed deletion timer.",
+            "The test workspace has its own retention rule."
+          ],
+          "key": 2,
+          "why": "A local cleanup rule explains this result. R6 describes who can resolve a comment."
+        },
+        {
+          "label": "Response for the general help article",
+          "choices": [
+            "Tell members their resolved comments expire after 30 days.",
+            "Tell members resolved comments stay available indefinitely.",
+            "Explain who can resolve comments. Omit a retention period."
+          ],
+          "key": 2,
+          "why": "Neither automatic deletion nor indefinite retention is established for the general audience."
+        }
+      ],
+      "why": "The article can explain the permission change while the team verifies default retention separately."
+    },
+    "ACA-410": {
+      "asset": "ACA-410",
+      "title": "Invoice delivery for standard accounts",
+      "brief": "A pilot group receives invoices by email each month. That pilot remains separate from 4.3. QA downloaded a PDF manually in a standard admin account.",
+      "request": "Academy wants to tell standard account admins how to get their next invoice. Which workflow is available?",
+      "issue": "Pilot versus general availability",
+      "fields": [
+        {
+          "label": "Feature scope for standard accounts",
+          "choices": [
+            "On-demand PDF downloads from Billing",
+            "Scheduled PDF attachments from Billing",
+            "A choice of monthly email or direct download"
+          ],
+          "key": 0,
+          "why": "The general release and the standard account test both cover manual downloads. Email delivery belongs to the pilot."
+        },
+        {
+          "label": "Instruction to send to Academy",
+          "choices": [
+            "Go to Settings, open Account and download the invoice PDF.",
+            "Go to Settings, open Billing and download the invoice PDF.",
+            "Go to Settings, open Billing and enable monthly PDF delivery."
+          ],
+          "key": 1,
+          "why": "The new destination is Billing. Standard users can initiate the download there."
+        }
+      ],
+      "why": "Academy can direct admins to the current screen without promising access to the pilot."
+    },
+    "HC-538": {
+      "asset": "HC-538",
+      "title": "Which grouping options shipped?",
+      "brief": "QA tested both choices in the Board menu. Choosing Owner grouped tasks by assignee. Choosing Due date grouped tasks by deadline.",
+      "request": "The editor proposes “In Board view, open Group by and choose Owner or Due date.” Does this match the release?",
+      "issue": "Verified functionality",
+      "fields": [
+        {
+          "label": "Change to the existing control",
+          "choices": [
+            "Due date joins Owner as another grouping option.",
+            "Due date becomes the default grouping on every board.",
+            "Due date replaces the existing Owner option."
+          ],
+          "key": 0,
+          "why": "The original grouping still works. The release adds a choice without specifying a new default."
+        },
+        {
+          "label": "Product confirmation for the editor",
+          "choices": [
+            "Describe Due date as the default. Users can switch to Owner.",
+            "Omit Owner from the instruction. It is a legacy setting.",
+            "Keep the proposed instruction. QA verified both menu choices."
+          ],
+          "key": 2,
+          "why": "The proposed wording matches both tests and makes no claim about the default."
+        }
+      ],
+      "why": "The editor already has an accurate instruction. A further change would introduce a product claim the tests never established."
+    },
+    "HC-546": {
+      "asset": "HC-546",
+      "title": "An invitation code in an old support script",
+      "brief": "A support agent is helping an admin invite a new member today. The agent’s saved script still offers a code if the invitation email is delayed.",
+      "request": "What should the agent tell the admin and the recipient about starting a new invitation?",
+      "issue": "Retired workflow",
+      "fields": [
+        {
+          "label": "Which fallback remains available?",
+          "choices": [
+            "Existing workspaces can still choose a code for new invites.",
+            "Admins can generate a code if delivery takes too long.",
+            "The new flow uses an email link with no code fallback."
+          ],
+          "key": 2,
+          "why": "R9 retires invitation codes. It gives no exception for delayed mail or older workspaces."
+        },
+        {
+          "label": "Replacement steps for Support",
+          "choices": [
+            "In Members, select Invite, enter the email and select Send. The recipient opens the link.",
+            "In Members, select Generate code and email the link. The recipient follows the link.",
+            "In Members, choose Invite and send a code by email. The recipient enters the code."
+          ],
+          "key": 0,
+          "why": "The admin sends an invitation to the address entered. The recipient joins from the emailed link."
+        }
+      ],
+      "why": "Support can replace both halves of the retired procedure, including the action the recipient takes."
+    },
+    "ACA-428": {
+      "asset": "ACA-428",
+      "title": "Can two groupings run together?",
+      "brief": "QA selected Owner, then Due date on the same board. The owner headings disappeared and the board displayed date headings in their place.",
+      "request": "Academy plans to demonstrate grouping by due date within each owner’s tasks. Can the presenter show that result?",
+      "issue": "Combined behavior",
+      "fields": [
+        {
+          "label": "Behavior shown by the test",
+          "choices": [
+            "A second choice creates a subgroup under each owner.",
+            "A second choice replaces the active grouping.",
+            "A second choice sorts tasks inside each owner group."
+          ],
+          "key": 1,
+          "why": "The owner headings disappeared. The second choice changed the active grouping."
+        },
+        {
+          "label": "Guidance for the presenter",
+          "choices": [
+            "Select Owner followed by Due date to show each owner’s deadlines in subgroups.",
+            "Show owner groups first. Switch to Due date for a separate view of deadlines.",
+            "Choose Due date first and then Owner to show both sets of headings together."
+          ],
+          "key": 1,
+          "why": "QA demonstrated switching between two views. Neither the release nor the test establishes nested grouping in either order."
+        }
+      ],
+      "why": "Academy can demonstrate both options in sequence without implying that the board displays them simultaneously."
+    },
+    "HC-563": {
+      "asset": "HC-563",
+      "title": "Weekly summaries at launch",
+      "brief": "Project owners in two pilot workspaces scheduled summaries successfully. The rollout team has yet to approve the launch list for other workspaces.",
+      "request": "The launch editor wants to announce weekly summaries to every project owner today. What needs confirmation?",
+      "issue": "Rollout eligibility",
+      "fields": [
+        {
+          "label": "Evidence needed for the audience claim",
+          "choices": [
+            "A recording of a pilot owner scheduling another summary",
+            "The rollout team’s approved list of eligible workspaces",
+            "A screenshot of the Schedule control on a pilot report"
+          ],
+          "key": 1,
+          "why": "Another pilot demonstration would confirm the workflow again. Only the rollout decision settles the audience."
+        },
+        {
+          "label": "Message to the launch editor",
+          "choices": [
+            "Prepare the setup steps. Wait for eligibility details before announcing.",
+            "Announce access for all project owners. Both pilots completed the setup.",
+            "Announce a pilot-only launch. Other workspaces will join in the next release."
+          ],
+          "key": 0,
+          "why": "The team has verified the feature and path. Access beyond the pilots and the date of any expansion remain undecided."
+        }
+      ],
+      "why": "The editor can prepare accurate instructions now and target the announcement once the rollout team confirms who has access."
+    }
+  }
+};
+function queueFor(role,practice) {
+  const source = practice ? practiceDrafts : D43;
+  if (!ROLE_TASKS[role]) return source;
+  return source.map(d => ({
+    ...ROLE_TASKS[role][d.asset],
+    sourceIds:practice ? [...new Set(d.lines.map(l => l.source).filter(id => id !== "unchanged"))] : d.sourceIds
+  }));
+}
+function roleFields(d,r,locked) {
+  const owner = st.role === "owner";
+  return `<div class="brief">
+    <div class="label">${owner ? "Academy brief" : "Internal product evidence"}</div>
+    <p>${esc(d.brief)}</p>
+    <p class="assignment">${esc(d.request)}</p>
+  </div>
+  <div class="paired">${d.fields.map((field,j) => `<fieldset ${locked ? "disabled" : ""}>
+    <legend>${esc(field.label)}</legend>
+    ${field.choices.map((text,k) => `<label class="option">
+      <input type="radio" name="field${j}" value="${k}" data-field="${j}" ${r.answers?.[j] === k ? "checked" : ""}>
+      <span>${esc(text)}</span></label>`).join("")}
+  </fieldset>`).join("")}</div>`;
+}
+function handoff(drafts,records,practice) {
+  const profile = activeRole();
+  const finished = drafts.filter(d => records[d.asset]?.done);
+  if (!finished.length) return "";
+  const noteId = practice ? "practice" : "check";
+  const question = {
+    reviewer:"What should the next editor check before publishing?",
+    owner:"What would you ask a trainer to look for in a learner’s performance?",
+    pm:"What still needs verification, and who should confirm it?"
+  }[st.role];
+  const responses = finished.map(d => {
+    const last = records[d.asset].last;
+    if (d.fields) return [d.asset+" · "+d.title,...d.fields.map((f,j) => f.choices[last.answers[j]])].join("\n");
+    const action = decisionName(last.dec)+(last.owner ? " → "+last.owner : "");
+    const flags = Object.entries(last.flags).map(([k,v]) => `${ACTIONS[v] || "Flagged"} · ${d.lines[k].text}`);
+    return [d.asset+" · "+d.title,action,...flags].join("\n");
+  });
+  const record = `${profile.work} · Release ${practice ? "4.2" : "4.3"}\n${profile.n} → ${profile.recipient}\n\n${responses.join("\n\n")}`;
+  return `<details class="guide handoff">
+    <summary>${profile.work} · ${finished.length} of ${drafts.length}</summary>
+    <p>These are your completed decisions, including corrections. Add a note for the ${profile.recipient} if you like. Notes are unscored and stay in this browser.</p>
+    <pre id="record">${esc(record)}</pre>
+    <label for="handoff-note">${question}</label>
+    <textarea id="handoff-note" data-note="${noteId}" maxlength="1000" rows="3" placeholder="Optional handoff note">${esc(st.notes[noteId] || "")}</textarea>
+    <div class="row"><button class="btn" id="copy-record">Copy record</button><span id="copy-result" role="status"></span></div>
+  </details>`;
+}
+function bindHandoff(){
+  const note = $("handoff-note");
+  if (!note) return;
+  note.oninput = () => {
+    st.notes[note.dataset.note] = note.value;
+    save();
+    $("copy-result").textContent = "";
+  };
+  $("copy-record").onclick = async () => {
+    const record = $("record").innerText + (note.value.trim() ? "\n\nNote\n"+note.value.trim() : "");
+    const status = $("copy-result");
+    try {
+      await navigator.clipboard.writeText(record);
+      status.textContent = "Record copied.";
+    } catch {
+      const box = document.createElement("textarea");
+      box.readOnly = true;
+      box.value = record;
+      box.setAttribute("aria-label","Decision record to copy");
+      status.replaceChildren("Select and copy the record below.",box);
+      box.select();
+    }
+  };
+}
+
+
 function decisionName(key) {
   return DEC.find(([id]) => id === key)[1];
 }
 function resultsPanel(drafts, records, practice) {
   const t = totals(drafts, records);
   const next = drafts.findIndex(d => !records[d.asset]?.done);
-  const earlier = !practice && totals(practiceDrafts,st.rev);
+  const earlier = !practice && totals(queueFor(st.role,true),st.rev);
   const status = next !== -1 ? "Incomplete" : t.first === t.total ? "First-try target met" : "Completed with corrections";
   const nextStep = next !== -1
-    ? `${t.submitted} of ${t.total} submitted. Finish any missing reviews and revise any that need another look.`
-    : t.first === t.total ? `You completed all ${t.total} reviews correctly on your first submission.`
+    ? `${t.submitted} of ${t.total} submitted. Finish the remaining tasks and revisit any missed decisions.`
+    : t.first === t.total ? `You completed all ${t.total} tasks correctly on your first submission.`
     : `You resolved every issue. The first-try target was ${t.total}/${t.total}.`;
   const button = next === -1 ? "" : `<button class="btn primary" id="resume">Review ${drafts[next].asset}</button>`;
   return `<section id="score" tabindex="-1" aria-label="Your ${practice ? "practice" : "independent"} results">
@@ -590,21 +1411,23 @@ function resultsPanel(drafts, records, practice) {
       return `<button class="result-link" data-review="${i}"><b>${d.asset}</b><span>${r?.first && !r.first.ok ? esc(r.first.errors.join(" · ")) : ""}</span><strong>${reviewStatus(r,false)} ›</strong></button>`;
     }).join("")}</div>
     ${button ? `<div class="row">${button}</div>` : ""}
+    ${handoff(drafts,records,practice)}
     ${practice ? "" : `<div class="row"><span class="small">4.2 practice · ${earlier.submitted ? earlier.first + "/4 correct on first try" : "No submissions"}${earlier.complete < earlier.total ? " · Incomplete" : ""}</span><button id="practiceResults" class="btn">View practice results</button></div>`}
   </section>`;
 }
 function bindResults(drafts, records, show) {
+  bindHandoff();
   qa("[data-review]").forEach(b => b.onclick = () => show(+b.dataset.review));
   if ($("resume")) $("resume").onclick = () => show(drafts.findIndex(d => !records[d.asset]?.done));
 }
 function feedback(d, r, blind) {
   if (!r.first) return "";
-  if (blind) return `<div class="note info">Review submitted. You’ll see feedback after all six submissions.</div>`;
+  if (blind) return `<div class="note info">Submitted. You’ll see feedback after all six submissions.</div>`;
   if (r.done) {
     return `<div class="note"><strong>${r.first.ok ? "Correct on the first try." : "Corrected on attempt " + r.attempts + "."}</strong> ${esc(d.why)}</div>`;
   }
   const last = r.last;
-  const prompts = {
+  const prompts = d.fields ? Object.fromEntries(d.fields.map(field => [field.label,field.why])) : {
     "Missed evidence":"Compare each instruction with the release note. Check for a new promise or an old step that may no longer work.",
     "Extra flags":"Remove flags from lines the live content and release note support. An ownership check alone doesn’t make a claim false.",
     "Line action":d.asset === "HC-104" ? "A new feature claim has no basis in the source. Can the article stand without it?" : "The shortcut is the entire entry. Who can confirm it still works?",
@@ -612,7 +1435,7 @@ function feedback(d, r, blind) {
     "Wrong owner":"Academy owns learning goals and assessments. Product verifies how the software works and who has access."
   };
   return `<div class="note warn"><strong>${esc(d.issue)} · Last submission</strong>
-    <ul>${last.errors.map(k => `<li><b>${esc(k)}.</b> ${esc(prompts[k])}</li>`).join("")}</ul></div>`;
+    <ul>${last.errors.map(k => `<li><b>${esc(k)}${k.endsWith("?") ? "" : "."}</b> ${esc(prompts[k])}</li>`).join("")}</ul></div>`;
 }
 function focusResult(el, position="nearest") {
   el.focus({preventScroll:true});
@@ -624,7 +1447,8 @@ function focusResult(el, position="nearest") {
 function review(){ renderQueue(true); }
 function check43(){ renderQueue(false); }
 function renderQueue(practice) {
-  const drafts = practice ? practiceDrafts : D43;
+  const drafts = queueFor(st.role,practice);
+  const role = activeRole();
   const records = practice ? st.rev : st.c43;
   const cursor = practice ? "cur" : "c43cur";
   const i = st[cursor], d = drafts[i];
@@ -632,11 +1456,9 @@ function renderQueue(practice) {
   const t = totals(drafts, records);
   const blind = !practice && t.submitted < t.total;
   const locked = r.done || (blind && !!r.first);
-  const ids = practice ? [...new Set(d.lines.map(l => l.source).filter(id => id !== "unchanged"))] : d.sourceIds;
+  const ids = d.sourceIds || [...new Set(d.lines.map(l => l.source).filter(id => id !== "unchanged"))];
   const source = id => practice ? DATA.release.items.find(x => x.id === id).source_line : R43[id];
-  const instructions = practice
-    ? "Compare the draft with the live text and release note. Flag any unsupported or uncertain line and choose what to do with it. Leave supported lines alone. Then make a publication decision."
-    : "Flag every claim the release doesn’t support, including outdated instructions. Leave supported lines alone. Decide what to publish and select an owner if needed.";
+  const instructions = practice ? role.task : role.check;
   const progress = practice ? `${t.complete} of ${t.total} complete` : `${t.submitted} of ${t.total} submitted`;
   const disabled = locked ? "disabled" : "";
   const queue = drafts.map((draft,j) => {
@@ -654,7 +1476,7 @@ function renderQueue(practice) {
         <select data-action="${k}" ${disabled}><option value="">Choose an action</option>${Object.entries(ACTIONS).map(([value,title]) => `<option value="${value}" ${r.flags[k] === value ? "selected" : ""}>${title}</option>`).join("")}</select></label>` : ""}
     </div>`;
   }
-  const guidance = `<details class="guide"><summary>Review guide and automatic checks</summary>
+  const guidance = d.fields ? `<details class="guide"><summary>${role.n} guide</summary><p>${role.guide}</p></details>` : `<details class="guide"><summary>Review guide and automatic checks</summary>
     <p>Remove a claim that has no basis in the notes. Revise a local error when the notes give you a precise replacement. Verify an essential detail with Product if the release leaves it unclear.</p>
     <p>Route changes to objectives and assessments to Academy. Ask Product about unresolved behavior. Reject a draft if the main procedure needs a rewrite.</p>
     <div class="checks">
@@ -666,17 +1488,18 @@ function renderQueue(practice) {
   const nextOpen = drafts.findIndex(x => blind ? !records[x.asset]?.first : !records[x.asset]?.done);
   const showScore = !practice && !blind;
   $("stage").innerHTML = `<section class="panel review-panel">
-    <div class="row"><span class="label">${practice ? "Stage 3 · Draft and review" : "Stage 5 · Release 4.3 check"}</span><span class="who human">${progress}</span></div>
-    <h2>${practice ? "Review the 4.2 drafts" : "Review a new release on your own"}</h2>
+    <div class="row"><span class="label">${practice ? "Stage 3 · Release 4.2" : "Stage 5 · Release 4.3 check"} · ${role.n}</span><span class="who human">${progress}</span></div>
+    <h2>${practice ? role.short : role.focus + " · Independent check"}</h2>
     <p class="lead">${instructions}</p>
     ${practice ? guidance : `<p class="small">The target is 6/6 on your first try. Each submission locks until all six are in. You can then review feedback and correct mistakes.</p>`}
     ${showScore ? resultsPanel(drafts, records, false) : ""}
-    <div class="queue" aria-label="Drafts">${queue}</div>
+    <div class="queue" aria-label="Assignments">${queue}</div>
     <div id="current-draft" tabindex="-1">
-      <div class="label">${d.asset} · ${esc(d.owner)} · ${reviewStatus(r,blind)}</div>
+      <div class="label">${d.asset} · ${esc(d.owner || role.n)} · ${reviewStatus(r,blind)}</div>
       <h3>${esc(d.title)}</h3>
     </div>
     <div class="source-card">${ids.map(id => `<b>${esc(id)} · Release ${practice ? "4.2" : "4.3"}</b><p>${esc(source(id))}</p>`).join("")}</div>
+    ${d.fields ? roleFields(d,r,locked) : `
     ${d.context ? `<p class="small">${esc(d.context)}</p>` : ""}
     <div class="diff">
       <div class="col"><h4>Live version</h4>${d.old.map(text => `<div class="ln old"><span>${md(text)}</span></div>`).join("")}</div>
@@ -686,12 +1509,12 @@ function renderQueue(practice) {
     <div class="decide" role="group" aria-labelledby="decision-title">${DEC.map(([key,name,hint]) => `<button class="dbtn" data-d="${key}" aria-pressed="${r.dec === key}" ${disabled}><b>${name}</b>${practice ? `<span>${hint}</span>` : ""}</button>`).join("")}</div>
     <label class="owner-pick" ${r.dec === "route" ? "" : "hidden"}>Send to
       <select id="owner" ${disabled}><option value="">Choose an owner</option>${["Academy","Product","Help Center","Legal"].map(name => `<option ${name === r.owner ? "selected" : ""}>${name}</option>`).join("")}</select>
-    </label>
-    ${locked ? "" : `<div class="row"><button class="btn primary" id="sub">${r.first ? "Submit correction" : "Submit my review"}</button></div>`}
+    </label>`}
+    ${locked ? "" : `<div class="row"><button class="btn primary" id="sub">${r.first ? "Submit correction" : st.role === "owner" ? "Submit lesson decision" : st.role === "pm" ? "Submit product reply" : "Submit my review"}</button></div>`}
     <div id="o" role="status" tabindex="-1">${feedback(d,r,blind)}</div>
     <div class="row draft-nav">
-      <button class="btn" id="pv" ${i === 0 ? "disabled" : ""}>Previous draft</button>
-      ${i < drafts.length - 1 ? `<button class="btn" id="nd">Next draft</button>` : nextOpen >= 0 && nextOpen !== i ? `<button class="btn" id="pending">Review ${drafts[nextOpen].asset}</button>` : ""}
+      <button class="btn" id="pv" ${i === 0 ? "disabled" : ""}>Previous ${role.item}</button>
+      ${i < drafts.length - 1 ? `<button class="btn" id="nd">Next ${role.item}</button>` : nextOpen >= 0 && nextOpen !== i ? `<button class="btn" id="pending">Review ${drafts[nextOpen].asset}</button>` : ""}
       ${practice ? `<button class="btn ${t.complete === t.total ? "primary" : ""}" id="nx">See practice results</button>` : showScore ? `<button class="btn" id="backScore">See results</button>` : ""}
     </div>
   </section>`;
@@ -739,9 +1562,14 @@ function renderQueue(practice) {
     if (r.dec !== "route") $("owner").value = r.owner = "";
     edited();
   });
-  $("owner").onchange = () => { r.owner = $("owner").value; edited(); };
+  qa("input[data-field]").forEach(input => input.onchange = () => {
+    r.answers ??= [];
+    r.answers[+input.dataset.field] = +input.value;
+    edited();
+  });
+  if ($("owner")) $("owner").onchange = () => { r.owner = $("owner").value; edited(); };
   $("sub").onclick = () => {
-    const missing = missingField(r,practice);
+    const missing = missingField(r,practice,d);
     if (missing) {
       $("o").innerHTML = `<div class="note warn">${missing}</div>`;
       focusResult($("o"));
@@ -749,9 +1577,9 @@ function renderQueue(practice) {
     }
     if (!recordReview(d,r,practice)) return;
     const showResults = blind && t.submitted+1 === t.total;
-    const detail = r.owner ? ` → ${r.owner}` : "";
+    const detail = d.fields ? role.focus : `${decisionName(r.dec)}${r.owner ? " → "+r.owner : ""} · ${Object.keys(r.flags).length} flagged`;
     const outcome = blind ? "submitted" : r.done ? (r.first.ok ? "correct" : "corrected") : r.last.errors.join(", ");
-    log("hm", `${practice ? "4.2" : "4.3"} ${d.asset} · try ${r.attempts} · ${decisionName(r.dec)}${detail} · ${Object.keys(r.flags).length} flagged · ${outcome}`);
+    log("hm", `${practice ? "4.2" : "4.3"} ${d.asset} · try ${r.attempts} · ${detail} · ${outcome}`);
     if (showResults) log("ok", `4.3 check · ${totals(drafts,records).first}/${drafts.length} on first try`);
     stepper();
     renderQueue(practice);
@@ -761,16 +1589,34 @@ function renderQueue(practice) {
 }
 
 /* ---------- 4 sample workflow and personal results ---------- */
+function workExample(){
+  const owner = st.role === "owner";
+  return `<section class="panel">
+    <div class="row"><span class="label">Release 4.2 · Worked example</span><span class="who ai">Sample decision</span></div>
+    <h2>${owner ? "Would a menu quiz prove the skill?" : "Can the help team promise a shortcut?"}</h2>
+    <p>${owner ? "The Academy lesson asks learners to build a launch plan. A quiz about finding a tab can show that they know where to start, but it leaves their planning skills untested." : "The release confirms the planning view has moved. The only shortcut test predates this release. Telling customers the old key still works could send them to the wrong place."}</p>
+    <div class="row"><button class="btn" id="rr" ${st.rerun ? "disabled" : ""}>${owner ? "Show the revised assessment" : "Show the reply to the editor"}</button></div>
+    <div id="rro" tabindex="-1"></div>
+    <div class="row"><button class="btn" id="nextCheck">Continue to the 4.3 check</button></div>
+  </section>`;
+}
+function exampleResponse(){
+  const owner = st.role === "owner";
+  return `<div class="note info"><strong>${owner ? "Assessment brief" : "Reply to the Help Center"}</strong>
+    <p>${owner ? "Give learners the six launch tasks and four weeks to plan for. Ask them to build the roadmap. Check that each task has dates within the launch window and that the links respect the required dependencies." : "Use Plan → Roadmap for now. Keep the shortcut entry on hold until QA tests T on the 4.2 build and records which view opens."}</p></div>`;
+}
+
 function learn(){
-  const D = practiceDrafts;
+  const D = queueFor(st.role,true);
+  const specialist = st.role !== "reviewer";
   const count = decision => D.filter(d => d.correct === decision).length;
   $("stage").innerHTML = `<section class="panel">
-    <div class="row"><span class="label">Stage 4 · Publish and learn</span><span class="who human">Your results</span></div>
-    <h2>Review your decisions</h2>
+    <div class="row"><span class="label">Stage 4 · ${activeRole().n}</span><span class="who human">Your results</span></div>
+    <h2>${activeRole().focus}</h2>
     ${resultsPanel(D,st.rev,true)}
-    <div class="row"><button class="btn primary" id="to43">${totals(D43,st.c43).submitted ? "Return to the 4.3 check" : "Start the 4.3 check"}</button><button class="btn" id="reset">Start over</button></div>
+    <div class="row"><button class="btn primary" id="to43">${totals(D43,st.c43).submitted ? "Return to the 4.3 check" : "Start the 4.3 check"}</button><button class="btn" id="reset">Reset this role</button></div>
   </section>
-  <section class="panel">
+  ${specialist ? workExample() : `<section class="panel">
     <div class="row"><span class="label">Release 4.2 · Worked example</span><span class="who ai">Sample data</span></div>
     <h2>How one review changed the prompt</h2>
     <p>The example below follows the model answers for all four drafts, regardless of your progress. No content is sent or published.</p>
@@ -790,12 +1636,13 @@ function learn(){
       <div style="background:var(--tint)"><span class="who human">People decide</span><ul><li>Learning objectives and assessments</li><li>Pricing and legal text</li><li>Unresolved questions</li><li>Every publication decision</li></ul></div>
     </div>
     <div class="row"><button class="btn" id="nextCheck">Continue to the 4.3 check</button></div>
-  </section>`;
+  </section>`}`;
   bindResults(D,st.rev,j => {
     st.cur = j;
     go(3);
   });
   const showRerun = () => {
+    if (specialist) { $("rro").innerHTML = exampleResponse(); return; }
     const d = D[0];
     $("rro").innerHTML = `<div class="col"><h4>HC-104 · Sample draft v1.1</h4>${d.lines.filter(l => !l.unsupported).map(l => `<div class="ln ${l.source === "unchanged" ? "same" : "chg"}"><span>${md(l.text)}</span><span class="cite">${l.source === "unchanged" ? "same" : l.source}</span></div>`).join("")}</div>
     <p class="note info" style="margin-top:10px">The revised draft moves public sharing into an open question. In the <a href="../release-ready-content-case-study.html#ev-h" target="_blank" rel="noopener">six workflow tests</a>, the original draft instead kept an old tab location. Both errors call for checking each detail against the release.</p>`;
@@ -804,13 +1651,15 @@ function learn(){
   $("rr").onclick = () => {
     st.rerun = true;
     $("rr").disabled = true;
-    log("ok", "Opened the sample HC-104 rerun with rule 7");
+    log("ok", `Opened the ${activeRole().n.toLowerCase()} example`);
     stepper();
     showRerun();
     focusResult($("rro"),"start");
   };
   $("reset").onclick = () => {
-    if (!confirm("Clear your practice and 4.3 reviews and start again?")) return;
+    if (!confirm(`Clear this ${activeRole().n.toLowerCase()} path, including scores and notes? Other roles will keep their progress.`)) return;
+    profiles[st.role] = fresh(st.role);
+    writeSaved(KEY+"-"+st.role, null);
     st = fresh();
     go(0);
   };
@@ -818,6 +1667,7 @@ function learn(){
 }
 
 function render(focus=false){
+  roleSummary();
   stepper();
   drawLog();
   [start, intake, scan, review, learn, check43][st.s]();
@@ -827,14 +1677,18 @@ function render(focus=false){
 }
 // Keep an embedded exercise and its full-screen tab from overwriting one another.
 window.addEventListener("storage", event => {
-  if (event.key !== KEY || !event.newValue) return;
-  const snapshot = JSON.parse(event.newValue);
-  if (snapshot && typeof snapshot.s === "number") {
-    st = Object.assign(fresh(), snapshot);
+  if (!event.newValue || !event.key?.startsWith(KEY+"-")) return;
+  const id = event.key.slice(KEY.length+1);
+  if (!validRole(id)) return;
+  const snapshot = readSaved(event.key);
+  profiles[id] = snapshot?.role === id ? snapshot : fresh(id);
+  if (st.role === id) {
+    st = snapshot?.role === id ? profiles[id] : fresh();
     render();
+  } else if (!st.s) {
+    start();
   }
 });
-new MutationObserver(() => addTip()).observe($("stage"), {childList:true});
 render();
 </script>
 </body>

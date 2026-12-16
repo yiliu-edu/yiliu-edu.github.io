@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Release-Ready Learning Content Case Study · Yi Liu</title>
-<meta name="description" content="Yi Liu’s case study follows six tests of an AI drafting workflow and a reviewer exercise using two fictional software releases.">
+<meta name="description" content="Yi Liu tested an AI drafting workflow six times and built a simulation for content reviewers, content owners and product managers across two fictional releases.">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta property="og:title" content="Release-Ready Learning Content Case Study · Yi Liu">
-<meta property="og:description" content="Yi Liu’s case study follows six tests of an AI drafting workflow and a reviewer exercise using two fictional software releases.">
+<meta property="og:description" content="Yi Liu tested an AI drafting workflow six times and built a simulation for content reviewers, content owners and product managers across two fictional releases.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +27,18 @@
   .test-result{border-left:4px solid var(--band);background:var(--tint);padding:12px 16px;line-height:1.55;font-size:15px}
   .test-result a{color:var(--navy)}
   .test-result strong{color:var(--navy)}
+  .role-links{display:grid;border-top:1px solid var(--line)}
+  .role-links a{display:grid;grid-template-columns:170px minmax(0,1fr) auto;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:14px 12px;line-height:1.5;font-size:15px;text-decoration:none}
+  .role-links a:hover,.role-links a:focus-visible{background:var(--tint)}
+  .role-links b,.role-links i{font-size:16px;color:var(--navy)}
+  .role-links b{text-decoration:underline;text-underline-offset:3px}
+  .role-links i{font-style:normal;font-size:20px}
+  .map-row{grid-template-columns:minmax(0,1fr);gap:12px;border-top:none;padding-top:10px}
+  .role-table td:first-child{width:22%}
+  @media (max-width:640px){
+    .role-links a{grid-template-columns:minmax(0,1fr) auto;gap:4px;padding:12px 6px}
+    .role-links span{grid-column:1/-1;grid-row:2}
+  }
   main .prose, main .tablewrap, main .two > *, main .files > *{min-width:0}
   main .amap > div{overflow-wrap:anywhere}
   @media (max-width:820px){
@@ -96,7 +108,7 @@
 <div class="ptitle wrap">
   <p style="margin:0 0 6px"><a href="content-systems.html" style="color:var(--blue);text-decoration:none">← Content Systems</a></p>
   <h1>Release-Ready Learning Content</h1>
-  <p class="measure">At Kitebird Projects, a fictional software company, a menu change left three help articles out of date. I built a workflow to find affected content and teach reviewers to check AI edits against the release notes.</p>
+  <p class="measure">At Kitebird Projects, a fictional software company, a menu change left three help articles out of date. I built an AI-assisted workflow to find affected content and a simulation where you can practice the decisions behind each update.</p>
   <div class="btns" style="justify-content:center;margin-top:16px"><a class="btn primary" href="demos/release-ready-content.html#full">Try the demo</a><a class="btn" href="#ev-h">See the six test runs</a></div>
 </div>
 <div class="wrap"><hr class="rule"></div>
@@ -119,18 +131,22 @@
   <p class="test-result">The second draft dropped the unsupported location and reduced open questions from <strong>7 to 5</strong>. All five still lacked owners, so the <a href="kit/skills/03-draft-update.md">v1.2 prompt</a> requires an owner for each question and a label showing whether it blocks publication.</p>
 </section>
 <section class="wrap prose" aria-labelledby="ld-h">
-  <h2 id="ld-h" class="sec" style="margin-bottom:4px">Learning design behind the system</h2>
-  <p class="measure">A citation tells reviewers where to look. They still need to decide what the source supports, who can approve a change and when to hold a draft.</p>
+  <h2 id="ld-h">One release, three roles</h2>
+  <p class="measure">Kitebird renamed Timeline to Roadmap and moved it under a new tab. Choose a role to see how that change affects the work.</p>
+  <nav class="role-links" aria-label="Try the demo by role">
+    <a href="demos/release-ready-content.html?role=reviewer#full"><b>Content reviewer</b><span>Do the release notes support the AI draft’s claim about public sharing?</span><i aria-hidden="true">→</i></a>
+    <a href="demos/release-ready-content.html?role=owner#full"><b>Content owner</b><span>Which task would show that a learner can find the new Roadmap view?</span><i aria-hidden="true">→</i></a>
+    <a href="demos/release-ready-content.html?role=pm#full"><b>Product manager</b><span>Can the help team still tell customers to use the old keyboard shortcut?</span><i aria-hidden="true">→</i></a>
+  </nav>
 
-  <div class="two">
+  <div class="two map-row">
     <h2>Business goal and action map</h2>
     <div class="prose">
-      <p class="measure">For a rollout, I’d aim to update all affected content within three business days and catch unsupported claims before they reach customers.</p>
       <div class="amap">
-        <div><span class="lbl">Business goal</span><p>Current content within 3 business days of every release</p></div>
-        <div><span class="lbl">What reviewers must do</span><ul><li>Trace each changed line to a release item</li><li>Flag unsupported claims and choose a fix</li><li>Route objectives, assessments and open questions to owners</li><li>Turn repeated edits into prompt rules</li></ul></div>
-        <div><span class="lbl">Practice in the demo</span><ul><li>Trace records to release notes</li><li>Review four drafts</li><li>Turn an edit into a rule</li><li>Review six new drafts without hints</li></ul></div>
-        <div><span class="lbl">Minimum information</span><ul><li>7-point review rubric</li><li>Ownership list</li><li>Release notes with quoted source lines</li></ul></div>
+        <div><span class="lbl">Business goal</span><p>Update affected content within three business days of release and catch unsupported claims before publication.</p></div>
+        <div><span class="lbl">Team actions</span><ul><li>Check AI edits</li><li>Align lessons and assessments</li><li>Resolve questions about product changes</li></ul></div>
+        <div><span class="lbl">Practice</span><ul><li>Find affected content</li><li>Make decisions in one role</li><li>Apply the same skills to a new release</li></ul></div>
+        <div><span class="lbl">Job aids</span><ul><li>Release notes</li><li>Review rubric</li><li>Academy lesson briefs</li><li>Product test and rollout notes</li></ul></div>
       </div>
     </div>
   </div>
@@ -138,14 +154,14 @@
   <div class="two">
     <h2>Gilbert’s Behavior Engineering Model</h2>
     <div class="prose">
-      <p class="measure">Training helps reviewers judge a draft. They also need to hear about a release, find the affected content and know who can resolve a question.</p>
+      <p class="measure">Even a skilled team can miss an update if nobody hears about the release or knows who can resolve a question. I mapped each barrier to the people or tools that could address it.</p>
       <div class="tablewrap" role="region" tabindex="0" aria-label="Barriers and responses"><table>
         <thead><tr><th>#</th><th>Cell</th><th>What gets in the way</th><th>How it’s addressed</th><th>Fixed by</th></tr></thead>
         <tbody>
           <tr><td>1</td><td>Information</td><td>Release changes never reach content teams</td><td>Intake creates change records. The impact check explains each flag.</td><td>System</td></tr>
           <tr><td>2</td><td>Resources</td><td>No way to find every affected asset</td><td>Tag and keyword scan over a shared content schema</td><td>System</td></tr>
           <tr><td>3</td><td>Incentives</td><td>No one is measured on updating content</td><td>Named asset owners and a 3-day update target in team goals</td><td>Process</td></tr>
-          <tr><td>4</td><td>Knowledge and skills</td><td>Reviewers haven’t learned to check AI output</td><td>Reviewer practice (this demo) and the review rubric</td><td>Training</td></tr>
+          <tr><td>4</td><td>Knowledge and skills</td><td>People are unsure which changes they can approve</td><td>Practice each role’s decisions and give feedback on missed steps</td><td>Training</td></tr>
           <tr><td>5</td><td>Capacity</td><td>Big releases overload reviewers</td><td>Sort by severity and explain why some flags need no update</td><td>System and process</td></tr>
           <tr><td>6</td><td>Motives</td><td>Teams distrust AI drafts or fear blame for errors</td><td>Citations for each change and a log of human publication decisions</td><td>System and culture</td></tr>
         </tbody>
@@ -156,13 +172,13 @@
   <div class="two">
     <h2>Objectives and evidence</h2>
     <div class="prose">
-      <p class="measure">To earn first-try credit, reviewers must get every part of a draft review right on the first submission. The demo counts corrections and completed drafts separately. Feedback points reviewers to the step they missed.</p>
-      <div class="tablewrap" role="region" tabindex="0" aria-label="Objectives and evidence"><table>
-        <thead><tr><th>#</th><th>Objective (audience, behavior, condition, degree)</th><th>Evidence in the demo</th></tr></thead>
+      <p class="measure">The target for each role is 4/4 in practice and 6/6 on a new release. A task earns first-try credit only when every part of the first submission is correct. The demo tracks corrections and completion separately for each role.</p>
+      <div class="tablewrap" role="region" tabindex="0" aria-label="Objectives and evidence"><table class="role-table">
+        <thead><tr><th>Role</th><th>Objective</th><th>What earns credit</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Compare each draft with its source. Flag every unsupported line and decide whether to remove it, revise it or verify the claim.</td><td>Stage 3 · Evidence and actions across four release 4.2 drafts</td></tr>
-          <tr><td>2</td><td>Choose the right publication decision for all four drafts. When routing a draft, identify its owner.</td><td>Stage 3 · Aim for 4 of 4 complete reviews correct on the first try</td></tr>
-          <tr><td>3</td><td>Apply the rubric to a new release without automatic hints. Identify unsupported lines, choose a publication decision and name the owner if routing.</td><td>Stage 5 · Aim for 6 of 6 release 4.3 reviews correct on the first try</td></tr>
+          <tr><td>Content reviewer</td><td>Check AI edits against release notes and decide whether a draft can go live.</td><td>Flag the right lines, select fixes during practice, choose a publication decision and name the owner if routing.</td></tr>
+          <tr><td>Content owner</td><td>Use the Academy lesson brief to decide what learners should be able to do after the change.</td><td>Choose what to teach or revise and what counts as fair evidence of learning.</td></tr>
+          <tr><td>Product manager</td><td>Use test results and rollout notes to determine what the release confirms.</td><td>Set the scope of the claim and choose a reply that communicates verified details or requests a check before publication.</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -171,10 +187,10 @@
   <div class="two">
     <h2>Adult learning and retrieval</h2>
     <div class="decisions">
-      <div class="decision"><h3>Start with a customer problem</h3><p>A customer follows an outdated help article. Reviewers see what a missed edit costs before they open the queue.</p></div>
-      <div class="decision"><h3>Use the reviewer’s perspective</h3><p>Reviewers, content owners and product managers get tips that connect each stage to their responsibilities.</p></div>
-      <div class="decision"><h3>Let experienced reviewers jump in</h3><p>Reviewers can choose a stage once they start. Someone who knows the intake process can go straight to the drafts.</p></div>
-      <div class="decision"><h3>Try a different release</h3><p>Reviewers can consult the new release notes in Stage 5. They have to recall the rubric and make each decision before they receive feedback.</p></div>
+      <div class="decision"><h3>Start with the same evidence</h3><p>Everyone traces the same release notes in Stage 1. In Stage 2, each role looks for different items in the scan, from lesson changes to product questions.</p></div>
+      <div class="decision"><h3>Practice the job</h3><p>Experienced learners can jump to Stage 3. Each submission gets feedback on the decisions that belong to their role.</p></div>
+      <div class="decision"><h3>Reflect on the result</h3><p>Stage 4 pairs individual results with a worked example. Learners can copy a record of completed decisions and add an unscored handoff note for their team.</p></div>
+      <div class="decision"><h3>Check transfer</h3><p>In Stage 5, learners use a new release without hints. Feedback waits until all six submissions are in so one explanation can’t give away a later answer.</p></div>
     </div>
   </div>
 
@@ -184,8 +200,8 @@
       <div class="tablewrap" role="region" tabindex="0" aria-label="Proposed evaluation targets"><table>
         <thead><tr><th>#</th><th>Level</th><th>Measure</th><th>How and when</th><th>Planned target</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Reaction</td><td>Reviewer trust in AI drafts and ease of review</td><td>Three-question pulse in the review log after each release</td><td>4 of 5 or higher</td></tr>
-          <tr><td>2</td><td>Learning</td><td>Complete reviews correct on first submission</td><td>Compare practice on release 4.2 with independent reviews of release 4.3</td><td>4 of 4 in practice and 6 of 6 on the new release</td></tr>
+          <tr><td>1</td><td>Reaction</td><td>Clarity of responsibilities and ease of finding evidence</td><td>Three-question survey after each release</td><td>4 of 5 or higher</td></tr>
+          <tr><td>2</td><td>Learning</td><td>Tasks correct on first submission, by role</td><td>Compare release 4.2 practice with the independent 4.3 check for the same role</td><td>4 of 4 in practice and 6 of 6 on the new release</td></tr>
           <tr><td>3</td><td>Behavior</td><td>Time to update content and unsupported claims caught before publication</td><td>Review log, every release</td><td>Update within 3 business days and catch every unsupported claim</td></tr>
           <tr><td>4</td><td>Results</td><td>Support tickets tagged “outdated docs”</td><td>Support system, quarterly</td><td>30% fewer tickets within two quarters</td></tr>
         </tbody>
@@ -216,8 +232,8 @@
 
   <section class="wrap" id="demo" aria-labelledby="demo-h" style="padding-top:8px">
     <div class="sechead">
-      <h2 id="demo-h">Review two releases yourself</h2>
-      <p class="muted measure">Allow about 15 minutes. Inspect release 4.2, review four drafts and try six more for release 4.3 without hints. The demo uses the scan script’s output and sample drafts written for practice. The six workflow tests are documented separately below.</p>
+      <h2 id="demo-h">Try the simulation</h2>
+      <p class="muted measure">Allow about 15 minutes per role. Practice on release 4.2, then try 4.3 independently. Select “Choose role” to switch roles and resume work saved in this browser. The demo pairs the scan script’s output with fictional drafts, lesson briefs and product records.</p>
     </div>
     <div class="demo">
       <div class="bar2"><span>Release-Ready Learning Content · 4.2 and 4.3</span><a href="demos/release-ready-content.html#full">Open full screen ↗</a></div>

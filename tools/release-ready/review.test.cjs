@@ -96,3 +96,65 @@ test("all ten keyed reviews are attainable, locked after success and scored sepa
   }
   assert.equal(Object.keys(rows).length,10);
 });
+
+const {queueFor, missingField} = vm.runInNewContext(data + model + "({queueFor,missingField})");
+const keys = {
+  owner: [[1,2],[0,1],[2,2],[2,0], [0,2],[2,1],[1,2],[1,0],[0,1],[2,0]],
+  pm:    [[1,2],[0,0],[2,1],[1,0], [2,2],[0,1],[0,2],[2,0],[1,1],[1,0]]
+};
+
+test("role paths share release references but require different work", () => {
+  for (const practice of [true,false]) {
+    const reviews = queueFor("reviewer",practice);
+    const lessons = queueFor("owner",practice);
+    const requests = queueFor("pm",practice);
+    reviews.forEach((d,i) => {
+      assert.equal(d.fields,undefined);
+      assert.equal(lessons[i].asset,d.asset);
+      assert.equal(requests[i].asset,d.asset);
+      assert.notEqual(lessons[i].request, requests[i].request);
+      assert.deepEqual(lessons[i].sourceIds, requests[i].sourceIds);
+      const ids = new Set(d.lines.filter(l => l.source !== "unchanged").map(l => l.source));
+      assert.deepEqual(new Set(lessons[i].sourceIds),ids);
+    });
+  }
+});
+
+for (const role of ["owner","pm"]) {
+  test(role + " requires both decisions and keeps the first full submission intact", () => {
+    for (const practice of [true,false]) {
+      const queue = queueFor(role,practice);
+      const records = {};
+      queue.forEach((item,i) => {
+        const correct = keys[role][i+(practice ? 0 : 4)];
+        assert.equal(item.fields.length,2);
+        item.fields.forEach(field => assert.equal(new Set(field.choices).size,3));
+        const r = records[item.asset] = newReview();
+        for (const answers of [[],[0],[null,1],[-1,0],[2,3]]) {
+          r.answers = answers;
+          assert.ok(missingField(r,practice,item));
+          assert.equal(recordReview(item,r,practice),false);
+          assert.equal(r.first,null);
+        }
+        for (let a=0; a<3; a++) for (let b=0; b<3; b++) {
+          const answer = {...newReview(), answers:[a,b]};
+          recordReview(item,answer,practice);
+          assert.equal(answer.done, a===correct[0] && b===correct[1],item.asset);
+        }
+        r.answers = [(correct[0]+1)%3,correct[1]];
+        assert.ok(recordReview(item,r,practice));
+        assert.equal(r.first.ok,false);
+        assert.equal(r.first.errors[0],item.fields[0].label);
+        r.answers[0] = correct[0];
+        assert.ok(recordReview(item,r,practice));
+        assert.notEqual(r.first.answers[0],r.last.answers[0]);
+        assert.equal(reviewStatus(r,false),"Corrected");
+        assert.equal(recordReview(item,r,practice),false);
+      });
+      const score = totals(queue,records);
+      assert.equal(score.first,0);
+      assert.equal(score.fixed,queue.length);
+      assert.equal(score.complete,queue.length);
+    }
+  });
+}
