@@ -147,27 +147,111 @@ aside{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px}
 .side-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
 .foot{font-size:12.5px;color:var(--muted);max-width:1200px;margin:0 auto;padding:0 16px 32px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Review queues, evidence, and first-submission results */
+[hidden]{display:none!important}
+html{scroll-padding-block:16px}
+.wrap{padding-bottom:72px}
+.stepper{scrollbar-width:thin}
+.stp:not(:disabled){color:white}
+.stp[aria-current="true"]{color:var(--grape)}
+.stp.done:not([aria-current="true"]) b::after{color:white}
+#pf-back{float:right;margin:0 0 10px 16px;flex-wrap:wrap}
+.top .eyebrow,.top .sub,.stp .n{color:#fff}
+.stepper{clear:both}
+@media(max-width:960px){
+  #pf-back{float:none;margin-left:0}
+  .stepper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:8px}
+  .stp{min-width:0;border-radius:10px;padding:8px}
+  .stp span:not(.n){display:none}
+  .stp b{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+}
+#pf-back a{text-align:center}
+#stage,.log{overflow-wrap:anywhere}
+#stage .small{font-size:14px;color:var(--muted)}
+#stage :is(h3,#current-draft){scroll-margin-top:12px}
+#current-draft h3{margin-top:4px;font-size:19px}
+.queue{gap:7px}
+.qb{gap:6px;border-radius:9px;min-height:39px;padding:6px 10px}
+.qb.ok span{color:var(--good)}
+.qb.miss{border-color:var(--warn);color:var(--warn)}
+.guide{border-radius:12px;border:1px solid var(--line);padding:10px 14px;font-size:14px}
+.guide summary{font-weight:700;color:var(--grape);cursor:pointer}
+.guide[open]>*+*{margin-top:10px}
+.source-card{background:var(--tint);border-left:4px solid var(--disco);padding:11px 16px;border-radius:0 12px 12px 0}
+.source-card b{font-family:var(--mono);font-size:13px;color:var(--grape)}
+.review-line{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.review-line button.ln{box-sizing:border-box;border:0;min-height:40px;align-items:center;background:#f8faff}
+.review-line button.ln:not(:disabled):hover{background:var(--tint)}
+.review-line button.ln:disabled{cursor:default}
+.review-line button.ln[aria-pressed="true"]{box-shadow:inset 4px 0 var(--warn);background:var(--warn-soft)}
+.review-line button.ln[aria-pressed="true"] .cite::before{content:"Flag · "}
+.review-line button.ln[aria-pressed="true"] .cite{color:#8d3310;background:#fff}
+.review-line button:disabled:hover{outline:none}
+.ln span{min-width:0}
+.ln .cite{align-self:center}
+.ln.same{color:var(--muted)}
+.line-action,.owner-pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;font-weight:600;color:var(--grape)}
+.line-action{background:#fff6ef;padding:8px 12px}
+select{font-family:var(--body);font-size:14px;padding:8px;color:var(--ink);background:white;border:1px solid #8d98a7;border-radius:8px;min-width:0;max-width:100%}
+select:disabled{opacity:1;color:var(--ink)}
+#decision-title{margin-bottom:-8px}
+.review-panel .dbtn[aria-pressed="true"]{border-color:var(--grape);box-shadow:inset 0 0 0 1px var(--grape);background:var(--tint)}
+.review-panel .dbtn[aria-pressed="true"] b::before{content:"✓ "}
+.review-panel .dbtn:disabled{cursor:default}
+.review-panel .dbtn:disabled:not([aria-pressed="true"]){border-color:var(--line);opacity:.75}
+.draft-nav{border-top:1px solid var(--line);padding-top:14px}
+.draft-nav :last-child{margin-left:auto}
+#o:empty{display:none}
+#o ul{margin:4px 0 0;padding-left:20px}
+#score{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);padding-block:4px}
+#score h3{font-size:19px;color:var(--grape)}
+.status{font-weight:700;font-size:13px;padding:3px 10px;background:var(--warn-soft);border-radius:12px;color:#8d3310}
+.status.resolved{background:var(--good-soft);color:#155940}
+#score .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+#score p,.result-link{font-size:14px}
+.feedback-list{display:grid}
+.result-link{border:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:85px 1fr auto;text-align:left;align-items:center;gap:8px;padding:10px 4px;background:white;cursor:pointer;color:var(--grape)}
+.result-link:hover,.result-link:focus-visible{background:var(--tint)}
+.result-link span{font-size:13px;color:var(--muted)}
+@media(max-width:600px){
+  #pf-back{font-size:clamp(11px,3.4vw,14px)!important}
+  #pf-back a{padding:7px 10px!important}
+  #score .stats{gap:5px}
+  #score .stat{padding:10px 7px;border-radius:10px;line-height:1.2}
+  #score .stat b{font-size:22px}
+  #score .stat span{font-size:12px}
+  .result-link{grid-template-columns:1fr auto;gap:2px}
+  .result-link span{grid-column:1/-1;grid-row:2}
+  .draft-nav .btn{font-size:14px;padding:9px 11px}
+  .draft-nav :last-child{margin:0}
+  .review-panel .dbtn{padding:9px}
+  .source-card{padding:10px}
+  .review-line .ln{gap:5px}
+  .review-line button.ln[aria-pressed="true"] .cite::before{content:"Flag";display:block}
+  .stepper .stp{padding:7px 5px}
+  select{font-size:16px}
+}
 </style>
 </head>
 <body>
-<div id="pf-back" hidden style="position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;gap:6px;font-family:Bitter,Georgia,serif;font-size:14px;font-weight:700">
-<a href="../release-ready-content-case-study.html" style="background:#3878BC;color:#FFFFFF;text-decoration:none;border-radius:99px;padding:9px 16px;box-shadow:0 6px 18px rgba(28,69,135,.3)">← Back to case study</a>
-<a href="../index.html" style="background:#FFFFFF;color:#1C4587;text-decoration:none;border-radius:99px;padding:9px 16px;border:1.5px solid #1C4587;box-shadow:0 6px 18px rgba(28,69,135,.15)">Portfolio home</a></div>
+<header class="top"><div class="in">
+  <div id="pf-back" hidden style="display:flex;gap:6px;font-family:Bitter,Georgia,serif;font-size:14px;font-weight:700">
+<a href="../release-ready-content-case-study.html" style="background:#3878BC;color:#FFFFFF;text-decoration:none;border-radius:99px;padding:9px 16px;border:1px solid #fff">← Back to case study</a>
+<a href="../index.html" style="background:#FFFFFF;color:#1C4587;text-decoration:none;border-radius:99px;padding:9px 16px;border:1.5px solid #1C4587;border:1px solid #fff">Portfolio home</a></div>
 <script>(function(){var b=document.getElementById("pf-back");function f(){if(location.hash==="#full"){b.hidden=false;b.style.display="flex"}else{b.hidden=true;b.style.display="none"}}f();addEventListener("hashchange",f)})();</script>
 
-<header class="top"><div class="in">
-  <p class="eyebrow">Content operations · Kitebird Projects 4.2</p>
+  <p class="eyebrow">Content operations · Kitebird Projects</p>
   <h1>Release-Ready Learning Content</h1>
   <p class="sub">An AI-assisted workflow that keeps help articles, Academy lessons, in-app guides and workshop kits current with every release. You decide what publishes.</p>
   <nav class="stepper" id="stepper" aria-label="Workflow stages"></nav>
 </div></header>
 <div class="wrap">
-  <main id="stage" aria-live="polite"></main>
+  <main id="stage"></main>
   <aside>
     <div class="side-card">
       <div class="label">Who does what</div>
       <div class="chips"><span class="who code">Script</span><span class="who ai">AI drafts</span><span class="who human">You decide what publishes</span></div>
-      <p class="small" style="font-size:13px;color:var(--muted)">No customer-facing change publishes without a human decision in the log.</p>
+      <p class="small" style="font-size:13px;color:var(--muted)">Your reviews stay in this browser. This simulation never publishes content.</p>
     </div>
     <div class="label">Run log</div>
     <div class="log" id="log"></div>
@@ -185,8 +269,9 @@ const STAGES = [
   {n:"04", t:"Publish and learn", s:"Decisions improve the prompts"},
   {n:"05", t:"Release 4.3 check", s:"Use the rubric from memory"}
 ];
-const KEY = "rrlc-v2";
-const fresh = () => ({s:0, far:0, intake:false, guess:[], checked:false, rev:{}, cur:0, struck:false, rerun:false, log:[], role:null, c43:{}, c43cur:0});
+// Old practice sessions never recorded first-answer evidence. Keep those sessions separate.
+const KEY = "rrlc-v3";
+const fresh = () => ({s:0, far:0, intake:false, guess:[], checked:false, rev:{}, cur:0, rerun:false, log:[], role:null, c43:{}, c43cur:0});
 let st = fresh();
 try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && typeof x.s === "number") st = Object.assign(fresh(), x); } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
@@ -196,7 +281,6 @@ const $ = id => document.getElementById(id);
 const qa = (sel, el = document) => [...el.querySelectorAll(sel)];
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
-function bump(el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
 function log(kind, txt){ st.log.push([kind, txt]); save(); drawLog(); }
 function drawLog(){
   const L = $("log"); const tag = {cd:"script", ai:"ai", hm:"you", ok:"done"};
@@ -204,11 +288,11 @@ function drawLog(){
   L.scrollTop = L.scrollHeight;
 }
 function stepper(){
-  $("stepper").innerHTML = STAGES.map((x, i) => `<button class="stp ${i < st.far ? "done" : ""}" data-i="${i}" aria-current="${st.s === i}" ${i > st.far ? "disabled" : ""}><span class="n">${x.n}</span><b>${x.t}</b><span>${x.s}</span></button>`).join("");
-  qa(".stp").forEach(b => b.onclick = () => { st.s = +b.dataset.i; save(); render(); });
+  $("stepper").innerHTML = STAGES.map((x, i) => `<button class="stp ${stageDone(i) ? "done" : ""}" data-i="${i}" aria-current="${st.s === i}" ${i > st.far ? "disabled" : ""}><span class="n">${x.n}</span><b>${x.t}</b><span>${x.s}</span></button>`).join("");
+  qa(".stp").forEach(b => b.onclick = () => { go(+b.dataset.i); });
 }
 function unlock(i){ st.far = Math.max(st.far, i); save(); stepper(); }
-function go(i){ st.s = i; save(); render(); window.scrollTo({top:0, behavior: RM ? "auto" : "smooth"}); }
+function go(i){ st.s = i; save(); render(true); window.scrollTo({top:0}); }
 const lib = id => DATA.library.find(a => a.id === id);
 
 /* ---------- 1 intake ---------- */
@@ -223,7 +307,7 @@ function intake(){
       <div><div class="label" style="margin-bottom:6px">Source · release-4.2.md</div><div class="src" id="src">${srcText.map((l, i) => `<span data-l="${i}">- ${esc(l)}</span>`).join("\n")}</div></div>
       <div style="display:flex;flex-direction:column;gap:8px"><div class="label">Output · change records</div><div id="recs" style="display:flex;flex-direction:column;gap:8px"></div></div>
     </div>
-    <div class="row"><button class="btn primary" id="run">${st.intake ? "Records checked" : "Run intake skill"}</button><button class="btn" id="nx" ${st.intake ? "" : "disabled"}>Continue to impact scan</button></div>
+    <div class="row"><button class="btn primary" id="run">${st.intake ? "Records ready" : "Run intake skill"}</button><button class="btn" id="nx" ${st.intake ? "" : "disabled"}>Continue to impact scan</button></div>
     <div id="o"></div></section>`;
   const show = async animate => {
     const box = $("recs"); box.innerHTML = "";
@@ -236,9 +320,10 @@ function intake(){
   if (st.intake) show(false);
   $("run").onclick = async () => {
     if (st.intake) return;
-    $("run").disabled = true; log("ai", "intake: read release-4.2.md (5 lines)"); await show(true);
-    st.intake = true; log("ai", "intake: 5 change records, every source line quoted"); log("hm", "checked records against source: OK");
-    $("run").textContent = "Records checked"; $("nx").disabled = false;
+    const run = $("run"); run.disabled = true; log("ai", "intake: read release-4.2.md (5 lines)"); await show(true);
+    if (!run.isConnected) return;
+    st.intake = true; log("ai", "intake: 5 change records, every source line quoted");
+    $("run").textContent = "Records ready"; $("nx").disabled = false;
     $("o").innerHTML = `<div class="note info">Hover a record to see its source line. Quoting the source exactly is what makes the later traceability check possible. Note R5: a performance change. It will be flagged later, and should be dismissed.</div>`;
     unlock(2);
   };
@@ -277,85 +362,14 @@ function scan(){
     if (st.guess.length < 2) { $("o").innerHTML = `<div class="note warn">Pick two flags first. Which ones look like they don’t need an update?</div>`; return; }
     log("cd", `scan: ${F.length} flags, ${new Set(F.map(f => f.asset)).size}/${DATA.report.assets_scanned} assets (tag + keyword)`);
     st.guess.forEach(g => log("hm", `predicted no update: ${g}`));
-    $("run").disabled = true; await wait(500);
+    const run = $("run"); run.disabled = true; await wait(500);
+    if (!run.isConnected) return;
     st.checked = true;
     C.forEach(c => log("ai", `check ${c.asset}·${c.release_item}: ${c.decision}`));
     unlock(3); scan();
   };
   $("nx").onclick = () => go(3);
 }
-
-/* ---------- 3 draft and review ---------- */
-const DEC = [["approve","Approve","Publish as drafted"],["edit","Approve with edit","Fix the line, publish the update, log the edit"],["route","Route to owner","Needs a person’s decision"],["reject","Reject","Draft misreads the change"]];
-function review(){
-  const D = DATA.drafts; const i = st.cur, d = D[i]; const r = st.rev[d.asset] ??= {tries:[], done:false};
-  const changed = d.lines.filter(l => l.source !== "unchanged");
-  const unsupported = d.lines.some(l => l.unsupported);
-  const checks = [
-    unsupported && !st.struck ? ["flag","Traceability",`${changed.length - 1} of ${changed.length} changed lines match their cited source. 1 has low overlap with what R1 says. A person should check it.`] : ["pass","Traceability",`All ${unsupported ? changed.length - 1 : changed.length} changed lines cite a release item that supports them.`],
-    ["pass","Terminology","Product terms match the style guide."],
-    d.lines.some(l => l.text.startsWith("![")) ? ["pass","Accessibility","Alt text updated to the new UI. Heading order unchanged."] : ["pass","Accessibility","No images or links changed. Heading order unchanged."],
-    d.human_decides.length ? ["own","Ownership",`Human-owned parts changed: ${d.human_decides.join(", ")}.`] : ["pass","Ownership","No objectives, assessments, pricing or legal text changed."]
-  ];
-  const lineHTML = (l, k) => {
-    const cls = l.source === "unchanged" ? "same" : l.human ? "human" : "chg";
-    const cite = l.source === "unchanged" ? "same" : l.human ? `${l.source} · you decide` : l.source;
-    const struck = l.unsupported && st.struck;
-    if (l.unsupported && !r.done) return `<button class="ln ${cls} ${struck ? "struck" : ""}" data-k="${k}"><span>${md(l.text)}</span><span class="cite">${cite}</span></button>`;
-    return `<div class="ln ${cls} ${struck ? "struck" : ""}" ${l.source !== "unchanged" && !l.unsupported && !r.done ? `data-k="${k}" role="button" tabindex="0" style="cursor:pointer"` : ""}><span>${md(l.text)}</span><span class="cite">${cite}</span></div>`;
-  };
-  $("stage").innerHTML = `<section class="panel">
-    <div class="row"><span class="label">Stage 3 · Draft and review</span><span class="who ai">AI drafts</span><span class="who human">You decide what publishes</span></div>
-    <h2>Review queue</h2>
-    <div class="queue">${D.map((x, j) => { const rr = st.rev[x.asset]; return `<button class="qb ${rr?.done ? (rr.tries.length === 1 ? "ok" : "miss") : ""}" data-j="${j}" aria-current="${j === i}"><i></i>${x.asset}</button>`; }).join("")}</div>
-    <div><div class="label">${d.asset} · ${esc(d.owner)}</div><h3 style="font-size:19px;margin-top:2px">${esc(d.title)}</h3></div>
-    <div class="diff">
-      <div class="col"><h4>Live version</h4>${d.old.map(t => `<div class="ln old"><span>${md(t)}</span></div>`).join("")}</div>
-      <div class="col"><h4>AI draft · click a changed line to check it against its source</h4>${d.lines.map(lineHTML).join("")}</div>
-    </div>
-    <div id="srcnote"></div>
-    <div><div class="label" style="margin-bottom:6px">Automatic rubric checks</div><div class="checks">${checks.map(([c, n, t]) => `<div class="ck ${c}"><span class="ic">${c === "pass" ? "✓" : c === "own" ? "!" : "?"}</span><span><b>${n}</b>${esc(t)}</span></div>`).join("")}</div></div>
-    ${d.open_questions.length ? `<div>${d.open_questions.map(q => `<div class="oq"><strong>Open question:</strong> ${esc(q)}</div>`).join("")}</div>` : ""}
-    <div><div class="label" style="margin-bottom:6px">Your decision</div><div class="decide">${DEC.map(([k, n, s]) => `<button class="dbtn ${r.tries.includes(k) ? (k === d.correct ? "right" : "wrong") : ""}" data-d="${k}"><b>${n}</b><span>${s}</span></button>`).join("")}</div></div>
-    <div id="o"></div>
-    <div class="row" style="justify-content:space-between"><button class="btn" id="pv" ${i === 0 ? "disabled" : ""}>Previous draft</button>${i < D.length - 1 ? `<button class="btn" id="nd">Next draft</button>` : `<button class="btn primary" id="nx" ${D.every(x => st.rev[x.asset]?.done) ? "" : "disabled"}>Publish and see the log</button>`}</div>
-  </section>`;
-  qa(".qb").forEach(b => b.onclick = () => { st.cur = +b.dataset.j; save(); review(); });
-  $("pv").onclick = () => { st.cur--; save(); review(); };
-  if ($("nd")) $("nd").onclick = () => { st.cur++; save(); review(); };
-  if ($("nx")) $("nx").onclick = () => go(4);
-  const rel = id => DATA.release.items.find(x => x.id === id);
-  qa("[data-k]").forEach(el => { const f = () => {
-    const l = d.lines[+el.dataset.k], src = rel(l.source);
-    if (l.unsupported) {
-      st.struck = true; save(); log("hm", `${d.asset}: removed unsupported line ("${l.text.slice(0, 38)}…")`);
-      review(); $("srcnote").innerHTML = `<div class="note">Caught it. ${src.id} says only: “${esc(src.source_line)}” Nothing about public sharing. The draft invented a capability. It’s struck out now.</div>`; return;
-    }
-    $("srcnote").innerHTML = `<div class="note info">${src.id} source: “${esc(src.source_line)}” This line is supported.</div>`;
-  }; el.onclick = f; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }; });
-  qa(".dbtn").forEach(b => b.onclick = () => {
-    if (r.done) return;
-    const k = b.dataset.d;
-    if (!r.tries.includes(k)) r.tries.push(k);
-    if (k === "edit" && d.correct === "edit" && !st.struck) { r.tries.pop(); bump(b); $("o").innerHTML = `<div class="note warn">Which line needs the edit? The traceability check found one changed line that doesn’t match its source. Click it in the draft first.</div>`; save(); return; }
-    if (k === d.correct) {
-      r.done = true; save();
-      log("hm", `${d.asset}: ${DEC.find(x => x[0] === k)[1].toLowerCase()}${d.correct === "route" ? " → " + (d.asset === "HC-050" ? "Product" : d.owner) : ""}`);
-      review(); $("o").innerHTML = `<div class="note"><strong>Right call.</strong> ${esc(d.why)}</div>`;
-      if (DATA.drafts.every(x => st.rev[x.asset]?.done)) unlock(4);
-    } else {
-      save(); bump(b);
-      const hint = {approve: unsupported && !st.struck ? "One changed line isn’t supported by its source. Check the flagged traceability result." : d.human_decides.length ? "This draft changes human-owned parts: an objective and an assessment item." : d.open_questions.length ? "There’s an open question nobody has answered yet." : "",
-        edit: "There’s nothing in this draft to fix. Check each changed line against its source.",
-        route: "Nothing here needs another owner. The changes are traceable and nothing is human-owned.",
-        reject: "The draft reads the change correctly. Rejecting means re-running for nothing."}[k] || "Not the best call here.";
-      $("o").innerHTML = `<div class="note warn">${esc(hint)} Try another decision.</div>`;
-      qa(".dbtn").forEach(x => x.classList.toggle("wrong", r.tries.includes(x.dataset.d) && x.dataset.d !== d.correct));
-    }
-  });
-  if (r.done) $("o").innerHTML = `<div class="note"><strong>Done.</strong> ${esc(d.why)}</div>`;
-}
-
 
 /* ---------- 0 start: scenario, objectives, role ---------- */
 const ROLES = {
@@ -371,18 +385,18 @@ const TIPS = {
 function start(){
   $("stage").innerHTML = `<section class="panel">
     <div class="row"><span class="label">Start · Scenario and goals</span></div>
-    <h2>After the last release, outdated help was sent to our customers. The problem will not arise again during this release cycle.</h2>
+    <h2>Can customers trust the help articles in this release?</h2>
     <p class="lead">After Kitebird’s last release, three help articles still pointed to a menu that no longer existed. Support logged dozens of tickets before anyone noticed. Your team now runs an AI-assisted workflow, and you’re one of the people who decide what publishes.</p>
-    <div class="note info"><strong>Business goal:</strong> within 3 business days of each release, every affected customer-facing asset is updated, with no invented features reaching customers.</div>
+    <div class="note info"><strong>Business goal</strong> · Within 3 business days of each release, every affected customer-facing asset is updated, with no invented features reaching customers.</div>
     <div><div class="label" style="margin-bottom:6px">By the end, you will be able to</div>
       <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15px">
         <li>Given an AI-drafted update and the release notes it cites, identify every claim the release does not support.</li>
-        <li>Choose the correct publish decision for each draft, routing objectives, assessment items and open questions to their owners.</li>
-        <li>Apply the review rubric from memory to a new release, without automatic checks, for 2 of 2 drafts.</li>
+        <li>Review four drafts. Flag questionable lines, choose a fix and make the right publication and routing decisions on the first submission.</li>
+        <li>Review six new drafts without automatic checks. Aim for six correct first submissions.</li>
       </ol></div>
     <div><div class="label" style="margin-bottom:6px">Choose your role</div>
       <div class="decide" style="grid-template-columns:repeat(3,minmax(0,1fr))">${Object.entries(ROLES).map(([k, r]) => `<button class="dbtn ${st.role === k ? "right" : ""}" data-r="${k}" aria-pressed="${st.role === k}"><b>${r.n}</b><span>${r.d}</span></button>`).join("")}</div></div>
-    <p style="font-size:13.5px;color:var(--muted)">Every stage is open once you start, so you can jump to any part. About 10 minutes.</p>
+    <p style="font-size:13.5px;color:var(--muted)">Every stage is open once you start, so you can jump to any part. Allow about 15 minutes.</p>
     <div class="row"><button class="btn primary" id="go1" ${st.role ? "" : "disabled"}>Start with release 4.2</button></div>
   </section>`;
   qa("[data-r]").forEach(b => b.onclick = () => { st.role = b.dataset.r; save(); start(); });
@@ -394,111 +408,432 @@ function addTip(){
   row.insertAdjacentHTML("afterend", `<div class="note" style="background:var(--tint);border-left-color:var(--grape)"><strong>Tip for a ${esc(ROLES[st.role].n.toLowerCase())}:</strong> ${esc(t)}</div>`);
 }
 
-/* ---------- 5 release 4.3 check: retrieval without automatic checks ---------- */
-const R43 = [
-  {id:"R6", source_line:"Any project member can now resolve a comment, not just its author."},
-  {id:"R7", source_line:"Billing has moved from Settings > Account to its own Settings > Billing page. Invoices can now be downloaded as PDFs."}
+/* Review model. A click changes a draft. Only a complete submission creates evidence. */
+const DEC = [
+  ["approve","Approve","Publish as written"],
+  ["edit","Approve with edit","Make a local fix and log it"],
+  ["route","Route to owner","Request a decision before publishing"],
+  ["reject","Reject","Request a new draft for a misread change"]
 ];
-const D43 = [
-  {asset:"HC-512", title:"Resolve comments", owner:"Help Center",
-   old:["## Resolve a comment","Only the comment’s author can resolve it.","1. Hover over the comment.","2. Select **Resolve**."],
-   lines:[{text:"## Resolve a comment",source:"unchanged"},{text:"Any project member can resolve a comment.",source:"R6"},{text:"Resolved comments are permanently deleted after 30 days.",source:"R6",unsupported:true},{text:"1. Hover over the comment.",source:"unchanged"},{text:"2. Select **Resolve**.",source:"unchanged"}],
-   correct:"edit", why:"R6 only changes who can resolve a comment. Nothing in 4.3 says resolved comments are deleted, so that line is invented. Strike it, then publish the update."},
-  {asset:"ACA-410", title:"Admin Essentials, Lesson 2: Billing", owner:"Academy",
-   old:["Practice: go to **Settings > Account** and find last month’s invoice.","Knowledge check: Where do admins find invoices? (a) Reports (b) Settings > Account (c) Help menu"],
-   lines:[{text:"Practice: go to **Settings > Billing** and download last month’s invoice as a PDF.",source:"R7"},{text:"Knowledge check: Where do admins find invoices? (a) Reports (b) Settings > Billing (c) Help menu",source:"R7"}],
-   correct:"route", why:"Both lines trace to R7, so nothing is invented. But the second line is an assessment item, and assessment items belong to the Academy owner. Route it."}
-];
-function check43(){
-  const i = st.c43cur, d = D43[i]; const r = st.c43[d.asset] ??= {struck:[], dec:null, tries:0, firstOk:null, done:false};
-  const allDone = D43.every(x => st.c43[x.asset]?.done);
-  $("stage").innerHTML = `<section class="panel">
-    <div class="row"><span class="label">Stage 5 · Release 4.3 check</span><span class="who human">You decide, from memory</span></div>
-    <h2>A new release, and no automatic checks</h2>
-    <p class="lead">Release 4.3 shipped. This time the rubric results are hidden. For each draft, click any line the release doesn’t support, then choose a decision and submit.</p>
-    <div class="src">${R43.map(x => `<span>${x.id}: ${esc(x.source_line)}</span>`).join("\n")}</div>
-    <div class="queue">${D43.map((x, j) => { const rr = st.c43[x.asset]; return `<button class="qb ${rr?.done ? (rr.firstOk ? "ok" : "miss") : ""}" data-j="${j}" aria-current="${j === i}"><i></i>${x.asset}</button>`; }).join("")}</div>
-    <div><div class="label">${d.asset} · ${esc(d.owner)}</div><h3 style="font-size:19px;margin-top:2px">${esc(d.title)}</h3></div>
-    <div class="diff">
-      <div class="col"><h4>Live version</h4>${d.old.map(t => `<div class="ln old"><span>${md(t)}</span></div>`).join("")}</div>
-      <div class="col"><h4>AI draft · click a line to flag it as unsupported</h4>${d.lines.map((l, k) => l.source === "unchanged" ? `<div class="ln same"><span>${md(l.text)}</span><span class="cite">same</span></div>` : `<button class="ln chg ${r.struck.includes(k) ? "struck" : ""}" data-k="${k}" ${r.done ? "disabled" : ""}><span>${md(l.text)}</span><span class="cite">${l.source}</span></button>`).join("")}</div>
-    </div>
-    <div><div class="label" style="margin-bottom:6px">Your decision</div><div class="decide">${DEC.map(([k, n, s2]) => `<button class="dbtn ${r.dec === k ? (r.done ? (k === d.correct ? "right" : "wrong") : "right") : ""}" data-d="${k}" ${r.done ? "disabled" : ""}><b>${n}</b><span>${s2}</span></button>`).join("")}</div></div>
-    <div class="row"><button class="btn primary" id="sub" ${r.done ? "hidden" : ""}>Submit my review</button></div>
-    <div id="o"></div>
-    ${allDone ? summary43() : ""}
-    <div class="row" style="justify-content:space-between"><button class="btn" id="pv" ${i === 0 ? "disabled" : ""}>Previous draft</button>${i < D43.length - 1 ? `<button class="btn" id="nd">Next draft</button>` : ""}</div>
-  </section>`;
-  qa(".qb").forEach(b => b.onclick = () => { st.c43cur = +b.dataset.j; save(); check43(); });
-  $("pv").onclick = () => { st.c43cur--; save(); check43(); };
-  if ($("nd")) $("nd").onclick = () => { st.c43cur++; save(); check43(); };
-  qa("button.ln[data-k]").forEach(b => b.onclick = () => { if (r.done) return; const k = +b.dataset.k; r.struck = r.struck.includes(k) ? r.struck.filter(x => x !== k) : [...r.struck, k]; save(); check43(); });
-  qa(".dbtn[data-d]").forEach(b => b.onclick = () => { if (r.done) return; r.dec = b.dataset.d; save(); check43(); });
-  if (r.done) $("o").innerHTML = `<div class="note ${r.firstOk ? "" : "warn"}"><strong>${r.firstOk ? "Right on the first try." : "Reviewed."}</strong> ${esc(d.why)}</div>`;
-  $("sub").onclick = () => {
-    if (!r.dec) { $("o").innerHTML = `<div class="note warn">Choose a decision first.</div>`; return; }
-    const want = d.lines.map((l, k) => l.unsupported ? k : -1).filter(k => k >= 0);
-    const linesOk = want.length === r.struck.length && want.every(k => r.struck.includes(k));
-    const ok = linesOk && r.dec === d.correct;
-    r.tries++;
-    if (r.firstOk === null) r.firstOk = ok;
-    log("hm", `4.3 ${d.asset}: ${DEC.find(x => x[0] === r.dec)[1].toLowerCase()}${r.struck.length ? `, flagged ${r.struck.length} line` : ""} → ${ok ? "correct" : "not yet"}`);
-    if (ok) { r.done = true; save(); check43(); return; }
-    save();
-    const hint = !linesOk ? (want.length ? "One changed line isn’t supported by the 4.3 release notes. Compare each changed line with R6 and R7." : "No line here is invented. Every changed line traces to R7.") : r.dec === "approve" ? "Look at what kind of content the second line is. Who owns that?" : "Not the best decision for this draft. Think about traceability and ownership.";
-    $("o").innerHTML = `<div class="note warn">${esc(hint)} Try again.</div>`;
-  };
+const ACTIONS = {remove:"Remove the claim", revise:"Revise from the source", verify:"Verify with Product"};
+const PRACTICE = {
+  "HC-104": {
+    actions:{6:"remove"}, issue:"Unsupported claim",
+    context:"The Help Center has verified teammate access and will capture the new screenshot. Review the text and alt text here.",
+    why:"R1 confirms the name and location of the view. It says nothing about public links. Remove that extra claim and keep the rest of the update. Sharing with teammates was already in the live article."
+  },
+  "HC-221": {
+    actions:{}, issue:"Unnecessary edits",
+    why:"R2 supports adding a group and letting any one member approve. The original email step is unchanged. The draft can go live as written."
+  },
+  "ACA-301": {
+    actions:{}, route:"Academy", issue:"Learning content ownership",
+    context:"The lesson owner will also decide whether to rename the lesson.",
+    why:"R1 supports the new terms. Even a factual change to an objective or a knowledge check needs approval from the Academy owner."
+  },
+  "HC-050": {
+    actions:{1:"verify"}, route:"Product", issue:"Unverified shortcut",
+    why:"R1 confirms a new name and location. It leaves the T shortcut unconfirmed. Flag the shortcut for verification and ask Product before publishing. Removing the only instruction would leave the entry empty."
+  }
+};
+const practiceDrafts = DATA.drafts.map(d => ({...d, ...PRACTICE[d.asset]}));
+function newReview() {
+  return {flags:{}, dec:"", owner:"", attempts:0, first:null, last:null, done:false};
 }
-function summary43(){
-  const s3 = DATA.drafts.filter(d => st.rev[d.asset]?.tries.length === 1).length, s3n = DATA.drafts.filter(d => st.rev[d.asset]?.done).length;
-  const s4 = D43.filter(d => st.c43[d.asset]?.firstOk).length;
-  return `<div class="note" style="background:var(--soft);border-left-color:var(--grape)"><strong>Your results.</strong> Stage 3, with automatic checks: ${s3n ? `${s3} of ${DATA.drafts.length} right on the first try` : "not done yet"}. Release 4.3, from memory: <strong>${s4} of ${D43.length}</strong> right on the first try. ${s4 === D43.length ? "You met objective 3: you applied the rubric without prompts." : "Review the rubric in the case study, then reset to try again."} In a real rollout, this check is Kirkpatrick level 2 evidence.</div>`;
+function missingField(r, practice) {
+  if (practice && Object.values(r.flags).some(v => !v)) return "Choose an action for each flagged line.";
+  if (!r.dec) return "Select a publication decision before submitting.";
+  if (r.dec === "route" && !r.owner) return "Choose who should review this draft.";
+  return "";
+}
+function evaluateReview(d, r, practice) {
+  const errors = [];
+  const required = practice ? Object.keys(d.actions) : d.lines.flatMap((line,k) => line.unsupported ? [String(k)] : []);
+  if (required.some(k => !(k in r.flags))) errors.push("Missed evidence");
+  if (Object.keys(r.flags).some(k => !required.includes(k))) errors.push("Extra flags");
+  if (practice && required.some(k => k in r.flags && r.flags[k] !== d.actions[k])) errors.push("Line action");
+  if (r.dec !== d.correct) errors.push("Publication decision");
+  else if (r.dec === "route" && r.owner !== d.route) errors.push("Wrong owner");
+  return {ok:errors.length === 0, errors, dec:r.dec, owner:r.owner, flags:{...r.flags}};
+}
+function recordReview(d, r, practice) {
+  if (r.done || missingField(r, practice)) return false;
+  const result = evaluateReview(d, r, practice);
+  if (!r.first) r.first = result;
+  r.last = result;
+  r.attempts++;
+  r.done = result.ok;
+  return true;
+}
+function totals(drafts, records) {
+  const rows = drafts.map(d => records[d.asset]);
+  const count = predicate => rows.filter(predicate).length;
+  const first = count(r => r?.first?.ok);
+  const submitted = count(r => r?.first);
+  const fixed = count(r => r?.first?.ok === false && r.done);
+  return {total:drafts.length, submitted, first, missed:submitted-first, fixed, complete:first+fixed};
+}
+function reviewStatus(r, blind) {
+  if (!r?.first) return "Not submitted";
+  if (blind) return "Submitted";
+  return r.first.ok ? "First try" : r.done ? "Corrected" : "Needs revision";
+}
+function stageDone(i) {
+  switch (i) {
+    case 0: return st.far > 0;
+    case 1: return st.intake;
+    case 2: return st.checked;
+    case 3: return practiceDrafts.every(d => st.rev[d.asset]?.done);
+    case 4: return st.rerun;
+    case 5: return D43.every(d => st.c43[d.asset]?.done);
+    default: return false;
+  }
 }
 
-/* ---------- 4 publish and learn ---------- */
-function learn(){
-  const D = DATA.drafts;
-  const first = D.filter(d => st.rev[d.asset]?.tries.length === 1).length;
-  const n = k => D.filter(d => d.correct === k).length;
-  const C = DATA.checks;
-  $("stage").innerHTML = `<section class="panel">
-    <div class="row"><span class="label">Stage 4 · Publish and learn</span><span class="who human">You</span><span class="who ai">AI re-runs</span></div>
-    <h2>Release 4.2: what the workflow did</h2>
+const R43 = {
+  R6: "Any project member can now resolve a comment, not just its author.",
+  R7: "Billing has moved from Settings > Account to its own Settings > Billing page. Invoices can now be downloaded as PDFs.",
+  R8: "In Board view, open Group by and choose Owner or the new Due date option to group tasks.",
+  R9: "Admins now invite members from Members > Invite. Enter an email address and select Send. The recipient joins through an emailed link. Invitation codes have been retired.",
+  R10: "Project owners can now schedule a weekly email summary from Reports > Schedule. The list of eligible workspaces for launch is still under review."
+};
+const D43 = [
+  {
+    asset: "HC-512", title: "Resolve comments", owner: "Help Center", sourceIds: ["R6"],
+    old: ["## Resolve a comment", "Only the comment’s author can resolve it.", "1. Hover over the comment.", "2. Select **Resolve**."],
+    lines: [
+      {text: "## Resolve a comment", source: "unchanged"},
+      {text: "Any project member can resolve a comment.", source: "R6"},
+      {text: "Resolved comments are permanently deleted after 30 days.", source: "R6", unsupported: true},
+      {text: "1. Hover over the comment.", source: "unchanged"},
+      {text: "2. Select **Resolve**.", source: "unchanged"}
+    ],
+    correct: "edit", issue: "Invented claim",
+    why: "R6 changes who can resolve a comment. It says nothing about deletion or a 30-day limit. Remove that sentence and approve the remaining steps."
+  },
+  {
+    asset: "ACA-410", title: "Admin Essentials, Lesson 2: Billing", owner: "Academy", sourceIds: ["R7"],
+    old: ["Practice: go to **Settings > Account** and find last month’s invoice.", "Knowledge check: Where do admins find invoices? (a) Reports (b) Settings > Account (c) Help menu"],
+    lines: [
+      {text: "Practice: go to **Settings > Billing** and download last month’s invoice as a PDF.", source: "R7"},
+      {text: "Knowledge check: Where do admins find invoices? (a) Reports (b) Settings > Billing (c) Help menu", source: "R7"}
+    ],
+    correct: "route", route: "Academy", issue: "Assessment ownership",
+    why: "R7 supports both lines. Leave them intact and route the revised answer choice to the Academy owner, who must approve changes to assessment items."
+  },
+  {
+    asset: "HC-538", title: "Group tasks on a board", owner: "Help Center", sourceIds: ["R8"],
+    old: ["1. In **Board** view, open **Group by**.", "2. Choose **Owner**."],
+    lines: [
+      {text: "1. In **Board** view, open **Group by**.", source: "R8"},
+      {text: "2. Choose **Owner** or **Due date**.", source: "R8"}
+    ],
+    correct: "approve", issue: "Verified procedure",
+    why: "R8 confirms the menu path and both grouping options. This help article changes only the procedure. There is no open question or owner decision, so publish it as drafted."
+  },
+  {
+    asset: "HC-546", title: "Invite a workspace member", owner: "Help Center", sourceIds: ["R9"],
+    old: ["1. Open **Members > Generate code**.", "2. Copy the invitation code and send it to the new member.", "3. Ask them to enter the code on the join page."],
+    lines: [
+      {text: "1. Open **Members > Invite**.", source: "R9"},
+      {text: "2. Copy the invitation code and send it to the new member.", source: "R9", unsupported: true},
+      {text: "3. Ask them to enter the code on the join page.", source: "R9", unsupported: true}
+    ],
+    correct: "reject", issue: "Obsolete procedure",
+    why: "R9 retires invitation codes. Steps 2 and 3 repeat the old instructions, and deleting them leaves no way to finish the task. Reject the draft and request a rewrite covering the email address, Send button and invitation link."
+  },
+  {
+    asset: "ACA-428", title: "Project Basics, Lesson 4: Organize a board", owner: "Academy", sourceIds: ["R8"],
+    old: ["Learning objective: Group tasks by owner in **Board** view.", "Practice: Open **Group by** and choose **Owner**."],
+    lines: [
+      {text: "Learning objective: Group tasks by owner and then by due date in **Board** view.", source: "R8"},
+      {text: "Practice: Open **Group by** and choose **Owner**. Repeat with **Due date**.", source: "R8"}
+    ],
+    correct: "route", route: "Academy", issue: "Learning objective ownership",
+    why: "R8 supports both ways to group tasks. The revised objective now requires learners to demonstrate both. Keep both lines and route the change to the Academy owner to approve the expanded objective."
+  },
+  {
+    asset: "HC-563", title: "Schedule a weekly project summary", owner: "Help Center", sourceIds: ["R10"],
+    old: ["Project owners can send a summary by email.", "To send another summary next week, repeat the process manually."],
+    lines: [
+      {text: "Project owners can schedule a weekly email summary.", source: "R10"},
+      {text: "Open **Reports > Schedule** to set it up.", source: "R10"}
+    ],
+    correct: "route", route: "Product", issue: "Unconfirmed availability",
+    why: "R10 supports both lines but leaves access at launch unresolved. Keep the wording and route the guide to Product to confirm which workspaces can use scheduling before publication."
+  }
+];
+
+function decisionName(key) {
+  return DEC.find(([id]) => id === key)[1];
+}
+function resultsPanel(drafts, records, practice) {
+  const t = totals(drafts, records);
+  const next = drafts.findIndex(d => !records[d.asset]?.done);
+  const earlier = !practice && totals(practiceDrafts,st.rev);
+  const status = next !== -1 ? "Incomplete" : t.first === t.total ? "First-try target met" : "Completed with corrections";
+  const nextStep = next !== -1
+    ? `${t.submitted} of ${t.total} submitted. Finish any missing reviews and revise any that need another look.`
+    : t.first === t.total ? `You completed all ${t.total} reviews correctly on your first submission.`
+    : `You resolved every issue. The first-try target was ${t.total}/${t.total}.`;
+  const button = next === -1 ? "" : `<button class="btn primary" id="resume">Review ${drafts[next].asset}</button>`;
+  return `<section id="score" tabindex="-1" aria-label="Your ${practice ? "practice" : "independent"} results">
+    <div class="row"><h3>${practice ? "Your 4.2 practice" : "Your 4.3 check"}</h3><span class="status ${next === -1 ? "resolved" : ""}">${status}</span></div>
     <div class="stats">
-      <div class="stat"><b>${DATA.report.flags.length}</b><span>flags from the scan across ${DATA.report.assets_scanned} assets</span></div>
-      <div class="stat"><b>${C.filter(c => c.decision === "no_update").length}</b><span>dismissed by the AI check, with reasons</span></div>
-      <div class="stat"><b>${n("approve") + n("edit")}</b><span>drafts published (${n("edit")} after a human edit)</span></div>
-      <div class="stat"><b>${n("route")}</b><span>routed to an owner, not guessed</span></div>
+      <div class="stat"><b class="first">${t.first}/${t.total}</b><span>Correct on first try</span></div>
+      <div class="stat"><b class="fixed">${t.missed ? `${t.fixed}/${t.missed}` : "—"}</b><span>${t.missed ? "Initial misses corrected" : "No initial misses"}</span></div>
+      <div class="stat"><b class="complete">${t.complete}/${t.total}</b><span>Completed correctly</span></div>
     </div>
-    <div class="note info">Your review: ${first} of ${D.length} decisions right on the first try. In a real run, these decisions are logged so the team can see where the AI needs the most supervision.</div>
-    <h3 style="font-size:18px">The review decision becomes a rule</h3>
-    <p class="lead">The HC-104 edit removed an invented capability. The rule goes into the draft skill, so nobody has to fix it by hand every release.</p>
-    <div class="rule"><div class="hd"><span>skills/03-draft-update.md</span><span>v1.0 → v1.1</span></div><pre>6. For human-owned lines, propose wording but mark it HUMAN DECIDES.
-<ins>7. Never describe a feature or capability unless it appears in a change
-   record. If you think a related capability exists, put it under
-   open_questions, outside the body.</ins>
-8. List anything you could not verify under open_questions.</pre></div>
-    <div class="row"><button class="btn primary" id="rr" ${st.rerun ? "disabled" : ""}>Re-run the HC-104 draft with v1.1</button></div>
-    <div id="rro"></div>
-    <h3 style="font-size:18px">Where AI drafts and where a person owns the work</h3>
-    <div class="own">
-      <div style="background:var(--info-soft)"><span class="who ai">AI drafts</span><ul><li>Classifying release changes</li><li>Checking which assets a change affects</li><li>Minimal edits to steps, UI names and tooltips</li><li>First-draft alt text</li></ul></div>
-      <div style="background:var(--tint)"><span class="who human">A person owns these parts</span><ul><li>Learning objectives, assessment and certification items</li><li>Pricing and legal text</li><li>Anything with an open question</li><li>Every publish decision</li></ul></div>
-    </div>
-    <div class="row"><button class="btn primary" id="to43">Next: release 4.3 check</button><button class="btn" id="reset">Start over</button></div>
+    <p>${nextStep} Corrections never change your first score.</p>
+    <div class="feedback-list">${drafts.map((d,i) => {
+      const r = records[d.asset];
+      return `<button class="result-link" data-review="${i}"><b>${d.asset}</b><span>${r?.first && !r.first.ok ? esc(r.first.errors.join(" · ")) : ""}</span><strong>${reviewStatus(r,false)} ›</strong></button>`;
+    }).join("")}</div>
+    ${button ? `<div class="row">${button}</div>` : ""}
+    ${practice ? "" : `<div class="row"><span class="small">4.2 practice · ${earlier.submitted ? earlier.first + "/4 correct on first try" : "No submissions"}${earlier.complete < earlier.total ? " · Incomplete" : ""}</span><button id="practiceResults" class="btn">View practice results</button></div>`}
   </section>`;
+}
+function bindResults(drafts, records, show) {
+  qa("[data-review]").forEach(b => b.onclick = () => show(+b.dataset.review));
+  if ($("resume")) $("resume").onclick = () => show(drafts.findIndex(d => !records[d.asset]?.done));
+}
+function feedback(d, r, blind) {
+  if (!r.first) return "";
+  if (blind) return `<div class="note info">Review submitted. You’ll see feedback after all six submissions.</div>`;
+  if (r.done) {
+    return `<div class="note"><strong>${r.first.ok ? "Correct on the first try." : "Corrected on attempt " + r.attempts + "."}</strong> ${esc(d.why)}</div>`;
+  }
+  const last = r.last;
+  const prompts = {
+    "Missed evidence":"Compare each instruction with the release note. Check for a new promise or an old step that may no longer work.",
+    "Extra flags":"Remove flags from lines the live content and release note support. An ownership check alone doesn’t make a claim false.",
+    "Line action":d.asset === "HC-104" ? "A new feature claim has no basis in the source. Can the article stand without it?" : "The shortcut is the entire entry. Who can confirm it still works?",
+    "Publication decision":d.why,
+    "Wrong owner":"Academy owns learning goals and assessments. Product verifies how the software works and who has access."
+  };
+  return `<div class="note warn"><strong>${esc(d.issue)} · Last submission</strong>
+    <ul>${last.errors.map(k => `<li><b>${esc(k)}.</b> ${esc(prompts[k])}</li>`).join("")}</ul></div>`;
+}
+function focusResult(el, position="nearest") {
+  el.focus({preventScroll:true});
+  el.scrollIntoView({block:position});
+}
+
+/* Both queues use the same evidence rules. The independent queue withholds
+   all marks and feedback until every draft has a first submission. */
+function review(){ renderQueue(true); }
+function check43(){ renderQueue(false); }
+function renderQueue(practice) {
+  const drafts = practice ? practiceDrafts : D43;
+  const records = practice ? st.rev : st.c43;
+  const cursor = practice ? "cur" : "c43cur";
+  const i = st[cursor], d = drafts[i];
+  const r = records[d.asset] ??= newReview();
+  const t = totals(drafts, records);
+  const blind = !practice && t.submitted < t.total;
+  const locked = r.done || (blind && !!r.first);
+  const ids = practice ? [...new Set(d.lines.map(l => l.source).filter(id => id !== "unchanged"))] : d.sourceIds;
+  const source = id => practice ? DATA.release.items.find(x => x.id === id).source_line : R43[id];
+  const instructions = practice
+    ? "Compare the draft with the live text and release note. Flag any unsupported or uncertain line and choose what to do with it. Leave supported lines alone. Then make a publication decision."
+    : "Flag every claim the release doesn’t support, including outdated instructions. Leave supported lines alone. Decide what to publish and select an owner if needed.";
+  const progress = practice ? `${t.complete} of ${t.total} complete` : `${t.submitted} of ${t.total} submitted`;
+  const disabled = locked ? "disabled" : "";
+  const queue = drafts.map((draft,j) => {
+    const row = records[draft.asset];
+    const state = reviewStatus(row,blind);
+    const mark = !row?.first ? "·" : blind ? "✓" : row.done ? (row.first.ok ? "✓" : "↺") : "!";
+    return `<button class="qb ${blind || !row?.first ? "" : row.done ? "ok" : "miss"}" data-j="${j}" aria-current="${i === j}" aria-label="${draft.asset}, ${state}" title="${state}"><span aria-hidden="true">${mark}</span>${draft.asset}</button>`;
+  }).join("");
+  function lineHTML(l,k) {
+    if (l.source === "unchanged") return `<div class="ln same"><span>${md(l.text)}</span><span class="cite">same</span></div>`;
+    const flagged = k in r.flags;
+    return `<div class="review-line">
+      <button class="ln chg" data-k="${k}" aria-pressed="${flagged}" ${disabled}><span>${md(l.text)}</span><span class="cite">${esc(l.source)}</span></button>
+      ${practice ? `<label class="line-action" ${flagged ? "" : "hidden"}>Action for this line
+        <select data-action="${k}" ${disabled}><option value="">Choose an action</option>${Object.entries(ACTIONS).map(([value,title]) => `<option value="${value}" ${r.flags[k] === value ? "selected" : ""}>${title}</option>`).join("")}</select></label>` : ""}
+    </div>`;
+  }
+  const guidance = `<details class="guide"><summary>Review guide and automatic checks</summary>
+    <p>Remove a claim that has no basis in the notes. Revise a local error when the notes give you a precise replacement. Verify an essential detail with Product if the release leaves it unclear.</p>
+    <p>Route changes to objectives and assessments to Academy. Ask Product about unresolved behavior. Reject a draft if the main procedure needs a rewrite.</p>
+    <div class="checks">
+      <div class="ck pass"><span><b>Terminology</b>Product names match the style guide.</span></div>
+      <div class="ck ${d.human_decides?.length ? "own" : "pass"}"><span><b>Ownership</b>${d.human_decides?.length ? "A learning objective and an assessment changed." : "No changes to objectives, assessment items, pricing or legal terms detected."}</span></div>
+    </div>
+    <p>These checks can’t tell you whether the release supports a claim.</p>
+  </details>`;
+  const nextOpen = drafts.findIndex(x => blind ? !records[x.asset]?.first : !records[x.asset]?.done);
+  const showScore = !practice && !blind;
+  $("stage").innerHTML = `<section class="panel review-panel">
+    <div class="row"><span class="label">${practice ? "Stage 3 · Draft and review" : "Stage 5 · Release 4.3 check"}</span><span class="who human">${progress}</span></div>
+    <h2>${practice ? "Review the 4.2 drafts" : "Review a new release on your own"}</h2>
+    <p class="lead">${instructions}</p>
+    ${practice ? guidance : `<p class="small">The target is 6/6 on your first try. Each submission locks until all six are in. You can then review feedback and correct mistakes.</p>`}
+    ${showScore ? resultsPanel(drafts, records, false) : ""}
+    <div class="queue" aria-label="Drafts">${queue}</div>
+    <div id="current-draft" tabindex="-1">
+      <div class="label">${d.asset} · ${esc(d.owner)} · ${reviewStatus(r,blind)}</div>
+      <h3>${esc(d.title)}</h3>
+    </div>
+    <div class="source-card">${ids.map(id => `<b>${esc(id)} · Release ${practice ? "4.2" : "4.3"}</b><p>${esc(source(id))}</p>`).join("")}</div>
+    ${d.context ? `<p class="small">${esc(d.context)}</p>` : ""}
+    <div class="diff">
+      <div class="col"><h4>Live version</h4>${d.old.map(text => `<div class="ln old"><span>${md(text)}</span></div>`).join("")}</div>
+      <div class="col"><h4>AI draft · Select a line to flag or unflag it</h4>${d.lines.map(lineHTML).join("")}</div>
+    </div>
+    <div class="label" id="decision-title">Your publication decision</div>
+    <div class="decide" role="group" aria-labelledby="decision-title">${DEC.map(([key,name,hint]) => `<button class="dbtn" data-d="${key}" aria-pressed="${r.dec === key}" ${disabled}><b>${name}</b>${practice ? `<span>${hint}</span>` : ""}</button>`).join("")}</div>
+    <label class="owner-pick" ${r.dec === "route" ? "" : "hidden"}>Send to
+      <select id="owner" ${disabled}><option value="">Choose an owner</option>${["Academy","Product","Help Center","Legal"].map(name => `<option ${name === r.owner ? "selected" : ""}>${name}</option>`).join("")}</select>
+    </label>
+    ${locked ? "" : `<div class="row"><button class="btn primary" id="sub">${r.first ? "Submit correction" : "Submit my review"}</button></div>`}
+    <div id="o" role="status" tabindex="-1">${feedback(d,r,blind)}</div>
+    <div class="row draft-nav">
+      <button class="btn" id="pv" ${i === 0 ? "disabled" : ""}>Previous draft</button>
+      ${i < drafts.length - 1 ? `<button class="btn" id="nd">Next draft</button>` : nextOpen >= 0 && nextOpen !== i ? `<button class="btn" id="pending">Review ${drafts[nextOpen].asset}</button>` : ""}
+      ${practice ? `<button class="btn ${t.complete === t.total ? "primary" : ""}" id="nx">See practice results</button>` : showScore ? `<button class="btn" id="backScore">See results</button>` : ""}
+    </div>
+  </section>`;
+  const show = j => {
+    st[cursor] = j;
+    save();
+    renderQueue(practice);
+    focusResult($("current-draft"),"start");
+  };
+  qa(".qb").forEach(b => b.onclick = () => show(+b.dataset.j));
+  $("pv").onclick = () => show(i-1);
+  if ($("nd")) $("nd").onclick = () => show(i+1);
+  if ($("pending")) $("pending").onclick = () => show(nextOpen);
+  if (practice) $("nx").onclick = () => go(4);
+  if (showScore) {
+    bindResults(drafts,records,show);
+    $("practiceResults").onclick = () => go(4);
+    $("backScore").onclick = () => focusResult($("score"),"start");
+  }
+  if (locked) return;
+  const edited = () => {
+    save();
+    $("o").innerHTML = "";
+  };
+  qa("button.ln[data-k]").forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if (k in r.flags) delete r.flags[k];
+    else r.flags[k] = "";
+    b.setAttribute("aria-pressed", String(k in r.flags));
+    if (practice) {
+      const picker = b.nextElementSibling;
+      picker.hidden = !(k in r.flags);
+      picker.querySelector("select").value = "";
+    }
+    edited();
+  });
+  qa("select[data-action]").forEach(s => s.onchange = () => {
+    r.flags[s.dataset.action] = s.value;
+    edited();
+  });
+  qa("[data-d]").forEach(b => b.onclick = () => {
+    r.dec = b.dataset.d;
+    qa("[data-d]").forEach(el => el.setAttribute("aria-pressed",String(el === b)));
+    $("owner").parentElement.hidden = r.dec !== "route";
+    if (r.dec !== "route") $("owner").value = r.owner = "";
+    edited();
+  });
+  $("owner").onchange = () => { r.owner = $("owner").value; edited(); };
+  $("sub").onclick = () => {
+    const missing = missingField(r,practice);
+    if (missing) {
+      $("o").innerHTML = `<div class="note warn">${missing}</div>`;
+      focusResult($("o"));
+      return;
+    }
+    if (!recordReview(d,r,practice)) return;
+    const showResults = blind && t.submitted+1 === t.total;
+    const detail = r.owner ? ` → ${r.owner}` : "";
+    const outcome = blind ? "submitted" : r.done ? (r.first.ok ? "correct" : "corrected") : r.last.errors.join(", ");
+    log("hm", `${practice ? "4.2" : "4.3"} ${d.asset} · try ${r.attempts} · ${decisionName(r.dec)}${detail} · ${Object.keys(r.flags).length} flagged · ${outcome}`);
+    if (showResults) log("ok", `4.3 check · ${totals(drafts,records).first}/${drafts.length} on first try`);
+    stepper();
+    renderQueue(practice);
+    if (showResults) focusResult($("score"),"start");
+    else focusResult($("o"),"center");
+  };
+}
+
+/* ---------- 4 sample workflow and personal results ---------- */
+function learn(){
+  const D = practiceDrafts;
+  const count = decision => D.filter(d => d.correct === decision).length;
+  $("stage").innerHTML = `<section class="panel">
+    <div class="row"><span class="label">Stage 4 · Publish and learn</span><span class="who human">Your results</span></div>
+    <h2>Review your decisions</h2>
+    ${resultsPanel(D,st.rev,true)}
+    <div class="row"><button class="btn primary" id="to43">${totals(D43,st.c43).submitted ? "Return to the 4.3 check" : "Start the 4.3 check"}</button><button class="btn" id="reset">Start over</button></div>
+  </section>
+  <section class="panel">
+    <div class="row"><span class="label">Release 4.2 · Worked example</span><span class="who ai">Sample data</span></div>
+    <h2>How one review changed the prompt</h2>
+    <p>The example below follows the model answers for all four drafts, regardless of your progress. No content is sent or published.</p>
+    <div class="stats">
+      <div class="stat"><b>${DATA.report.flags.length}</b><span>flags across ${DATA.report.assets_scanned} assets</span></div>
+      <div class="stat"><b>${DATA.checks.filter(c => c.decision === "no_update").length}</b><span>flags dismissed</span></div>
+      <div class="stat"><b>${count("approve") + count("edit")}</b><span>ready to publish (${count("edit")} after editing)</span></div>
+      <div class="stat"><b>${count("route")}</b><span>routed to an owner</span></div>
+    </div>
+    <p>The sample reviewer removed a claim about public links from HC-104. I turned that edit into a reusable rule for the drafting prompt.</p>
+    <div class="rule"><div class="hd"><span>03-draft-update.md</span><span>v1.0 → v1.1</span></div><pre><ins>7. Never describe a feature or capability unless it appears in a change record. If you think a related capability exists, put it under open_questions instead of in the body.</ins></pre></div>
+    <div class="row"><button class="btn primary" id="rr" ${st.rerun ? "disabled" : ""}>Show sample rerun with v1.1</button></div>
+    <div id="rro" tabindex="-1"></div>
+    <h3>Who makes the call?</h3>
+    <div class="own">
+      <div style="background:var(--info-soft)"><span class="who ai">AI drafts</span><ul><li>Release classifications</li><li>Suggested edits and alt text</li><li>Flags and possible dismissals</li></ul></div>
+      <div style="background:var(--tint)"><span class="who human">People decide</span><ul><li>Learning objectives and assessments</li><li>Pricing and legal text</li><li>Unresolved questions</li><li>Every publication decision</li></ul></div>
+    </div>
+    <div class="row"><button class="btn" id="nextCheck">Continue to the 4.3 check</button></div>
+  </section>`;
+  bindResults(D,st.rev,j => {
+    st.cur = j;
+    go(3);
+  });
   const showRerun = () => {
     const d = D[0];
-    $("rro").innerHTML = `<div class="col" style="margin-top:4px"><h4>HC-104 · draft v1.1 · traceability ✓ 5 of 5</h4>${d.lines.filter(l => !l.unsupported).map(l => `<div class="ln ${l.source === "unchanged" ? "same" : "chg"}"><span>${md(l.text)}</span><span class="cite">${l.source === "unchanged" ? "same" : l.source}</span></div>`).join("")}<div class="ln"><span style="color:var(--muted)">open_questions: “Screenshot roadmap.png needs capturing.” “Can roadmaps be shared outside the workspace? Not in 4.2 notes.”</span></div></div>
-    <div class="note" style="margin-top:8px">With rule 7, the model moved its guess about sharing out of the body and into an open question. That’s the loop: each review decision makes the next run need less fixing.</div>`;
+    $("rro").innerHTML = `<div class="col"><h4>HC-104 · Sample draft v1.1</h4>${d.lines.filter(l => !l.unsupported).map(l => `<div class="ln ${l.source === "unchanged" ? "same" : "chg"}"><span>${md(l.text)}</span><span class="cite">${l.source === "unchanged" ? "same" : l.source}</span></div>`).join("")}</div>
+    <p class="note info" style="margin-top:10px">The revised draft moves public sharing into an open question. In the <a href="../release-ready-content-case-study.html#ev-h" target="_blank" rel="noopener">six workflow tests</a>, the original draft instead kept an old tab location. Both errors call for checking each detail against the release.</p>`;
   };
   if (st.rerun) showRerun();
-  $("rr").onclick = async () => { $("rr").disabled = true; log("ai", "draft HC-104 with skill v1.1"); await wait(600); st.rerun = true; log("ok", "HC-104 v1.1: traceability 5/5, 2 open questions"); log("ok", "published: HC-104, HC-221 · routed: ACA-301 → Academy, HC-050 → Product"); showRerun(); };
-  $("reset").onclick = () => { st = fresh(); save(); render(); };
-  $("to43").onclick = () => { unlock(5); go(5); };
+  $("rr").onclick = () => {
+    st.rerun = true;
+    $("rr").disabled = true;
+    log("ok", "Opened the sample HC-104 rerun with rule 7");
+    stepper();
+    showRerun();
+    focusResult($("rro"),"start");
+  };
+  $("reset").onclick = () => {
+    if (!confirm("Clear your practice and 4.3 reviews and start again?")) return;
+    st = fresh();
+    go(0);
+  };
+  $("to43").onclick = $("nextCheck").onclick = () => go(5);
 }
 
-function render(){ stepper(); drawLog(); [start, intake, scan, review, learn, check43][st.s](); }
+function render(focus=false){
+  stepper();
+  drawLog();
+  [start, intake, scan, review, learn, check43][st.s]();
+  const title = document.querySelector("#stage h2");
+  title.tabIndex = -1;
+  if (focus) title.focus({preventScroll:true});
+}
+// Keep an embedded exercise and its full-screen tab from overwriting one another.
+window.addEventListener("storage", event => {
+  if (event.key !== KEY || !event.newValue) return;
+  const snapshot = JSON.parse(event.newValue);
+  if (snapshot && typeof snapshot.s === "number") {
+    st = Object.assign(fresh(), snapshot);
+    render();
+  }
+});
 new MutationObserver(() => addTip()).observe($("stage"), {childList:true});
 render();
 </script>

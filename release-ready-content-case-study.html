@@ -4,18 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Release-Ready Learning Content Case Study · Yi Liu</title>
-<meta name="description" content="Case study: an AI-assisted workflow that keeps customer learning content current with every product release. Designed and built by Yi Liu.">
+<meta name="description" content="Yi Liu’s case study follows six tests of an AI drafting workflow and a reviewer exercise using two fictional software releases.">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta property="og:title" content="Release-Ready Learning Content Case Study · Yi Liu">
-<meta property="og:description" content="Case study: an AI-assisted workflow that keeps customer learning content current with every product release. Designed and built by Yi Liu.">
+<meta property="og:description" content="Yi Liu’s case study follows six tests of an AI drafting workflow and a reviewer exercise using two fictional software releases.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Bowlby+One&family=Montserrat:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/site.css?v=16">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  main [id]{scroll-margin-top:80px}
+  .ptitle.wrap{padding-inline:max(16px,4vw)}
+  .test-findings{padding-top:0;padding-bottom:0;gap:16px}
+  .test-findings h2{font-size:clamp(23px,3vw,28px);font-weight:600}
+  .test-findings .dev{gap:24px}
+  .test-findings h3{margin-bottom:6px}
+  .test-findings .dev p{font-size:15px;line-height:1.6}
+  .test-result{border-left:4px solid var(--band);background:var(--tint);padding:12px 16px;line-height:1.55;font-size:15px}
+  .test-result a{color:var(--navy)}
+  .test-result strong{color:var(--navy)}
+  main .prose, main .tablewrap, main .two > *, main .files > *{min-width:0}
+  main .amap > div{overflow-wrap:anywhere}
+  @media (max-width:820px){
+    .test-findings .dev{gap:14px}
+    .test-findings .dev div{border-top:0;border-left:3px solid var(--band);padding:0 0 0 14px}
+    .test-result{border-left:none}
+    .test-findings h3{margin-bottom:3px}
+    .ptitle.wrap{padding-top:28px}
+    main .nextcase a{overflow-wrap:anywhere}
+  }
+</style>
 </head>
 <body>
 <header class="bar">
@@ -74,22 +96,40 @@
 <div class="ptitle wrap">
   <p style="margin:0 0 6px"><a href="content-systems.html" style="color:var(--blue);text-decoration:none">← Content Systems</a></p>
   <h1>Release-Ready Learning Content</h1>
-  <p class="measure">Case study: an AI-assisted workflow that keeps help articles, Academy lessons and workshop materials current with every product release, with a human deciding what publishes.</p>
-  <div class="btns" style="justify-content:center;margin-top:16px"><a class="btn primary" href="demos/release-ready-content.html#full">Try the demo</a><a class="btn" href="#ev-h">Jump to real results</a></div>
+  <p class="measure">At Kitebird Projects, a fictional software company, a menu change left three help articles out of date. I built a workflow to find affected content and teach reviewers to check AI edits against the release notes.</p>
+  <div class="btns" style="justify-content:center;margin-top:16px"><a class="btn primary" href="demos/release-ready-content.html#full">Try the demo</a><a class="btn" href="#ev-h">See the six test runs</a></div>
 </div>
 <div class="wrap"><hr class="rule"></div>
+<section class="wrap prose test-findings" aria-labelledby="testing-h">
+  <h2 id="testing-h">What testing changed</h2>
+  <div class="dev">
+    <div>
+      <h3>What I expected</h3>
+      <p>I expected AI to invent features. Two of my six workflow tests compared drafts of the same help article against the same release notes.</p>
+    </div>
+    <div>
+      <h3>What I found</h3>
+      <p>Neither draft invented a feature. The first kept “at the top of the project” from the old instructions. The release named the new tab but never said where it sat.</p>
+    </div>
+    <div>
+      <h3>What I changed</h3>
+      <p>I added a rule to verify details carried over from old content. When a review exposed a missing style guide, I made it a required input for checking product terms.</p>
+    </div>
+  </div>
+  <p class="test-result">The second draft dropped the unsupported location and reduced open questions from <strong>7 to 5</strong>. All five still lacked owners, so the <a href="kit/skills/03-draft-update.md">v1.2 prompt</a> requires an owner for each question and a label showing whether it blocks publication.</p>
+</section>
 <section class="wrap prose" aria-labelledby="ld-h">
   <h2 id="ld-h" class="sec" style="margin-bottom:4px">Learning design behind the system</h2>
-  <p class="measure">The workflow is a tool, but the people who review its output need to learn a new skill: checking AI drafts. I designed the system and its reviewer training with the same frameworks I use for any learning project.</p>
+  <p class="measure">A citation tells reviewers where to look. They still need to decide what the source supports, who can approve a change and when to hold a draft.</p>
 
   <div class="two">
     <h2>Business goal and action map</h2>
     <div class="prose">
-      <p class="measure"><b>Goal (Action Mapping):</b> within 3 business days of each release, every affected customer-facing asset is updated, and no invented features reach customers.</p>
+      <p class="measure">For a rollout, I’d aim to update all affected content within three business days and catch unsupported claims before they reach customers.</p>
       <div class="amap">
         <div><span class="lbl">Business goal</span><p>Current content within 3 business days of every release</p></div>
-        <div><span class="lbl">What reviewers must do</span><ul><li>Trace each changed line to a release item</li><li>Strike claims the release doesn’t support</li><li>Route objectives, assessments and open questions to owners</li><li>Turn repeated edits into prompt rules</li></ul></div>
-        <div><span class="lbl">Practice in the demo</span><ul><li>Stage 1: trace records to source</li><li>Stage 3: check each line, then make a decision</li><li>Stage 4: edit becomes a rule</li><li>Stage 5: recall the rubric without hints</li></ul></div>
+        <div><span class="lbl">What reviewers must do</span><ul><li>Trace each changed line to a release item</li><li>Flag unsupported claims and choose a fix</li><li>Route objectives, assessments and open questions to owners</li><li>Turn repeated edits into prompt rules</li></ul></div>
+        <div><span class="lbl">Practice in the demo</span><ul><li>Trace records to release notes</li><li>Review four drafts</li><li>Turn an edit into a rule</li><li>Review six new drafts without hints</li></ul></div>
         <div><span class="lbl">Minimum information</span><ul><li>7-point review rubric</li><li>Ownership list</li><li>Release notes with quoted source lines</li></ul></div>
       </div>
     </div>
@@ -98,16 +138,16 @@
   <div class="two">
     <h2>Gilbert’s Behavior Engineering Model</h2>
     <div class="prose">
-      <p class="measure">Out-of-date content is mostly an environment problem. Training fixes one cell; the system and team processes cover the rest.</p>
-      <div class="tablewrap"><table>
+      <p class="measure">Training helps reviewers judge a draft. They also need to hear about a release, find the affected content and know who can resolve a question.</p>
+      <div class="tablewrap" role="region" tabindex="0" aria-label="Barriers and responses"><table>
         <thead><tr><th>#</th><th>Cell</th><th>What gets in the way</th><th>How it’s addressed</th><th>Fixed by</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Information</td><td>Release changes never reach content teams</td><td>Intake turns release notes into change records; every flag comes with a reason</td><td>System</td></tr>
+          <tr><td>1</td><td>Information</td><td>Release changes never reach content teams</td><td>Intake creates change records. The impact check explains each flag.</td><td>System</td></tr>
           <tr><td>2</td><td>Resources</td><td>No way to find every affected asset</td><td>Tag and keyword scan over a shared content schema</td><td>System</td></tr>
           <tr><td>3</td><td>Incentives</td><td>No one is measured on updating content</td><td>Named asset owners and a 3-day update target in team goals</td><td>Process</td></tr>
           <tr><td>4</td><td>Knowledge and skills</td><td>Reviewers haven’t learned to check AI output</td><td>Reviewer practice (this demo) and the review rubric</td><td>Training</td></tr>
-          <tr><td>5</td><td>Capacity</td><td>Big releases overload reviewers</td><td>Severity sorting, AI dismissals with reasons, a cap on drafts per reviewer</td><td>System and process</td></tr>
-          <tr><td>6</td><td>Motives</td><td>Teams distrust AI drafts or fear blame for errors</td><td>Line-level citations, a human decision on every publish, a shared review log</td><td>System and culture</td></tr>
+          <tr><td>5</td><td>Capacity</td><td>Big releases overload reviewers</td><td>Sort by severity and explain why some flags need no update</td><td>System and process</td></tr>
+          <tr><td>6</td><td>Motives</td><td>Teams distrust AI drafts or fear blame for errors</td><td>Citations for each change and a log of human publication decisions</td><td>System and culture</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -116,13 +156,13 @@
   <div class="two">
     <h2>Objectives and evidence</h2>
     <div class="prose">
-      <p class="measure">Planned backward: each objective has matching evidence in the demo before any content was written.</p>
-      <div class="tablewrap"><table>
+      <p class="measure">To earn first-try credit, reviewers must get every part of a draft review right on the first submission. The demo counts corrections and completed drafts separately. Feedback points reviewers to the step they missed.</p>
+      <div class="tablewrap" role="region" tabindex="0" aria-label="Objectives and evidence"><table>
         <thead><tr><th>#</th><th>Objective (audience, behavior, condition, degree)</th><th>Evidence in the demo</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Given an AI-drafted update and the release notes it cites, a content reviewer will identify every claim the release does not support.</td><td>Stage 3: find the invented sharing claim in HC-104</td></tr>
-          <tr><td>2</td><td>A content reviewer will choose the correct publish decision for each draft, routing objectives, assessment items and open questions to their owners, for 4 of 4 drafts.</td><td>Stage 3: four drafts, first-try accuracy logged</td></tr>
-          <tr><td>3</td><td>Without automatic checks, a content reviewer will apply the review rubric from memory to a new release for 2 of 2 drafts.</td><td>Stage 5: release 4.3 check</td></tr>
+          <tr><td>1</td><td>Compare each draft with its source. Flag every unsupported line and decide whether to remove it, revise it or verify the claim.</td><td>Stage 3 · Evidence and actions across four release 4.2 drafts</td></tr>
+          <tr><td>2</td><td>Choose the right publication decision for all four drafts. When routing a draft, identify its owner.</td><td>Stage 3 · Aim for 4 of 4 complete reviews correct on the first try</td></tr>
+          <tr><td>3</td><td>Apply the rubric to a new release without automatic hints. Identify unsupported lines, choose a publication decision and name the owner if routing.</td><td>Stage 5 · Aim for 6 of 6 release 4.3 reviews correct on the first try</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -131,52 +171,42 @@
   <div class="two">
     <h2>Adult learning and retrieval</h2>
     <div class="decisions">
-      <div class="decision"><h3>Why it matters, first</h3><p>The start screen opens with a real problem, outdated help that reached customers, and states the business goal before any task (Knowles: need to know).</p></div>
-      <div class="decision"><h3>Built on their role</h3><p>Learners choose content reviewer, content owner or product manager, and every stage shows a tip for that role (Knowles: experience and self-concept).</p></div>
-      <div class="decision"><h3>Learner-directed</h3><p>All stages open once you start, so experienced reviewers can jump straight to the review queue (Knowles: self-direction).</p></div>
-      <div class="decision"><h3>Recall without hints</h3><p>The release 4.3 check hides the automatic rubric results. Reviewers retrieve the rules from memory on a new case, which is what makes them stick (retrieval practice).</p></div>
+      <div class="decision"><h3>Start with a customer problem</h3><p>A customer follows an outdated help article. Reviewers see what a missed edit costs before they open the queue.</p></div>
+      <div class="decision"><h3>Use the reviewer’s perspective</h3><p>Reviewers, content owners and product managers get tips that connect each stage to their responsibilities.</p></div>
+      <div class="decision"><h3>Let experienced reviewers jump in</h3><p>Reviewers can choose a stage once they start. Someone who knows the intake process can go straight to the drafts.</p></div>
+      <div class="decision"><h3>Try a different release</h3><p>Reviewers can consult the new release notes in Stage 5. They have to recall the rubric and make each decision before they receive feedback.</p></div>
     </div>
   </div>
 
   <div class="two">
     <h2>Evaluation plan (Kirkpatrick)</h2>
     <div class="prose">
-      <div class="tablewrap"><table>
+      <div class="tablewrap" role="region" tabindex="0" aria-label="Proposed evaluation targets"><table>
         <thead><tr><th>#</th><th>Level</th><th>Measure</th><th>How and when</th><th>Planned target</th></tr></thead>
         <tbody>
           <tr><td>1</td><td>Reaction</td><td>Reviewer trust in AI drafts and ease of review</td><td>Three-question pulse in the review log after each release</td><td>4 of 5 or higher</td></tr>
-          <tr><td>2</td><td>Learning</td><td>First-try accuracy in stage 3 and the release 4.3 check</td><td>Demo data, per reviewer, before they review live drafts</td><td>2 of 2 on the recall check</td></tr>
-          <tr><td>3</td><td>Behavior</td><td>Days from release to updated content; drafts published without edits; invented claims caught before publish</td><td>Review log, every release</td><td>3 business days or fewer; every invented claim caught</td></tr>
-          <tr><td>4</td><td>Results</td><td>Support tickets tagged “outdated docs”; satisfaction ratings on help articles</td><td>Support system, quarterly</td><td>30% fewer tickets within two quarters</td></tr>
+          <tr><td>2</td><td>Learning</td><td>Complete reviews correct on first submission</td><td>Compare practice on release 4.2 with independent reviews of release 4.3</td><td>4 of 4 in practice and 6 of 6 on the new release</td></tr>
+          <tr><td>3</td><td>Behavior</td><td>Time to update content and unsupported claims caught before publication</td><td>Review log, every release</td><td>Update within 3 business days and catch every unsupported claim</td></tr>
+          <tr><td>4</td><td>Results</td><td>Support tickets tagged “outdated docs”</td><td>Support system, quarterly</td><td>30% fewer tickets within two quarters</td></tr>
         </tbody>
       </table></div>
-      <p class="muted" style="font-size:14px">These targets describe a plan for a real rollout; the project has no outcome data yet. Real runs so far are recorded in the <a href="kit/run-log-2026-11-12.md">run log</a>.</p>
+      <p class="muted" style="font-size:14px">These are proposed targets. The six tests covered the workflow and its outputs. Learner performance, turnaround time and customer outcomes still need testing in a pilot.</p>
     </div>
   </div>
 </section>
 
-<section class="wrap prose" style="padding-top:28px">
-    <div class="two">
-      <h2>The problem</h2>
-      <div class="prose">
-        <p class="measure">Every SaaS release quietly breaks learning content. A renamed tab makes a help article wrong, a quiz question points to a menu that no longer exists, and a workshop demo walks enterprise customers to the wrong screen. Teams usually find out when a customer does.</p>
-        <p class="measure">Asking AI to “rewrite the docs” makes it worse: drafts sound right and can invent features. I wanted a system that finds every affected asset, drafts only what the release supports, and makes it easy for a person to check.</p>
-      </div>
-    </div>
-  </section>
-
   <section class="wrap prose" style="padding-top:0" aria-labelledby="wf-h">
     <div class="two" style="grid-template-columns:minmax(0,1fr)">
       <h2 id="wf-h">The workflow</h2>
-      <div class="tablewrap">
+      <div class="tablewrap" role="region" tabindex="0" aria-label="Workflow steps and checks">
         <table>
           <thead><tr><th>#</th><th>Step</th><th>What happens</th><th>Who</th><th>Check built in</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>Intake</td><td>Release notes become structured change records</td><td><span class="lvl apply">AI drafts</span></td><td>Every record quotes its exact source line</td></tr>
-            <tr><td>2</td><td>Impact scan</td><td>Every asset is matched to every change by feature tag and UI keyword</td><td><span class="lvl recall">Script</span></td><td>Deterministic and repeatable; over-flags on purpose</td></tr>
-            <tr><td>3</td><td>Impact check</td><td>Each flag is confirmed, dismissed or turned into a question</td><td><span class="lvl apply">AI drafts</span></td><td>“Update” requires a conflicting line; dismissals show a reason</td></tr>
-            <tr><td>4</td><td>Draft</td><td>Smallest correct edit, each changed line tagged with its release item</td><td><span class="lvl apply">AI drafts</span></td><td>Human-owned parts marked; unknowns become open questions</td></tr>
-            <tr><td>5</td><td>Review</td><td>Rubric checks run; a person approves, edits, routes or rejects</td><td><span class="lvl perform">Person</span></td><td>Traceability, scope, terms, accessibility, ownership</td></tr>
+            <tr><td>1</td><td>Intake</td><td>Release notes become structured change records</td><td><span class="lvl apply">AI drafts</span></td><td>Each record quotes its source line</td></tr>
+            <tr><td>2</td><td>Impact scan</td><td>Every asset is matched to every change by feature tag and UI keyword</td><td><span class="lvl recall">Script</span></td><td>The scan intentionally flags extra candidates</td></tr>
+            <tr><td>3</td><td>Impact check</td><td>Each flag is confirmed, dismissed or turned into a question</td><td><span class="lvl apply">AI drafts</span></td><td>An update needs a conflicting line, and dismissals need a reason</td></tr>
+            <tr><td>4</td><td>Draft</td><td>Smallest correct edit, each changed line tagged with its release item</td><td><span class="lvl apply">AI drafts</span></td><td>Mark what needs human approval and assign open questions</td></tr>
+            <tr><td>5</td><td>Review</td><td>A person applies the rubric to approve, edit, route or reject a draft</td><td><span class="lvl perform">Person</span></td><td>Traceability, scope, terms, accessibility, ownership</td></tr>
             <tr><td>6</td><td>Learn</td><td>Review decisions become new rules in the skills</td><td><span class="lvl plan">Person</span></td><td>Versioned change log in each skill</td></tr>
           </tbody>
         </table>
@@ -186,11 +216,11 @@
 
   <section class="wrap" id="demo" aria-labelledby="demo-h" style="padding-top:8px">
     <div class="sechead">
-      <h2 id="demo-h">Review release 4.2 yourself</h2>
-      <p class="muted measure">You play the learning designer: predict which flags need no update, check AI drafts line by line, and decide what publishes. The scan is the real script’s output; the AI steps are a sample run.</p>
+      <h2 id="demo-h">Review two releases yourself</h2>
+      <p class="muted measure">Allow about 15 minutes. Inspect release 4.2, review four drafts and try six more for release 4.3 without hints. The demo uses the scan script’s output and sample drafts written for practice. The six workflow tests are documented separately below.</p>
     </div>
     <div class="demo">
-      <div class="bar2"><span>Release-Ready Learning Content · release 4.2</span><a href="demos/release-ready-content.html#full">Open full screen ↗</a></div>
+      <div class="bar2"><span>Release-Ready Learning Content · 4.2 and 4.3</span><a href="demos/release-ready-content.html#full">Open full screen ↗</a></div>
       <iframe src="demos/release-ready-content.html" title="Release-ready learning content workflow demo"></iframe>
     </div>
   </section>
@@ -198,12 +228,10 @@
   <section class="wrap prose" aria-labelledby="chk-h">
     <h2 id="chk-h">How I check the AI’s output</h2>
     <div class="decisions">
-      <div class="decision"><h3>Two passes, two kinds of error</h3><p>The script catches everything with a tag or keyword match, so nothing is missed. The AI then filters false positives. In a real run, the AI correctly dismissed the load-speed flag on HC-415 with a reason the owner can check. On HC-104 it found the outdated article title, which sits outside the body, while the scan caught a lowercase heading (“Share a timeline”) the AI missed. Each pass covered the other’s gap.</p></div>
-      <div class="decision"><h3>Every changed line must trace to a source</h3><p>Drafts tag each changed line with a release item, and the intake step quotes the exact release line. That makes unsupported content easy to spot. In a real run, a v1.0 draft kept “at the top of the project” from the old article, a location the release never stated. The AI reviewer failed that line on traceability and scope.</p></div>
-      <div class="decision"><h3>“Unsure” is an allowed answer</h3><p>When the release leaves a detail unclear, the AI writes a question for Product. Publishing a broken keyboard shortcut is worse than waiting a day.</p></div>
-      <div class="decision"><h3>Some parts always belong to a person</h3><p>Learning objectives, assessment and certification items, pricing and legal text are marked HUMAN DECIDES. The AI can propose wording; the Academy or legal owner decides.</p></div>
-      <div class="decision"><h3>Review decisions become rules</h3><p>That finding became rule 7 in the draft skill: never state what a change record doesn’t support. Re-running the same input with v1.1 removed the unsupported location from the step and turned it into a question, and open questions fell from 7 to 5.</p></div>
-      <div class="decision"><h3>Check accessibility on every draft</h3><p>When a UI name changes, the alt text must change too, and the draft adds a question if the screenshot needs re-capturing. Heading order, link text and color-only meaning are on the rubric.</p></div>
+      <div class="decision"><h3>Check the full asset</h3><p>In one test Claude spotted an outdated title but missed a lowercase heading. The keyword scan caught the heading. I now check titles, metadata and body text together.</p></div>
+      <div class="decision"><h3>Separate evidence from assumptions</h3><p>A new name in a release note tells me what to call a view. I still need evidence before I tell a customer that its old keyboard shortcut works.</p></div>
+      <div class="decision"><h3>Respect ownership</h3><p>A draft can be accurate and still need approval. Learning objectives, assessments, certification items, pricing and legal text belong to named owners.</p></div>
+      <div class="decision"><h3>Check accessibility</h3><p>I compare image descriptions with the new interface and check heading order, link text and instructions that rely on color alone.</p></div>
     </div>
   </section>
 
@@ -211,7 +239,7 @@
     <div class="two">
       <h2 id="sys-h">The system underneath</h2>
       <div class="prose">
-        <p class="measure">The workflow only works because content is structured. Every asset is an AI-ready content type with the same metadata, so agents can find it, check it and update it without guessing.</p>
+        <p class="measure">The scan uses shared metadata to find affected content. Each record identifies the audience, feature tags and person or team responsible for the next edit.</p>
 <pre class="code"><span class="c">// content/library.json · one asset</span>
 {
   <span class="k">"id"</span>: "HC-104",
@@ -222,7 +250,7 @@
   <span class="k">"customer_facing"</span>: true,
   <span class="k">"body"</span>: ["## Open the Timeline view", "1. Open your project.", ...]
 }</pre>
-        <p class="measure">The design decisions I’d otherwise repeat by hand live in four reusable skills.</p>
+        <p class="measure">Four reusable prompts guide intake, impact checks, drafting and review.</p>
         <div class="files">
           <a class="file" href="kit/skills/01-intake-classify.md"><b>01-intake-classify.md</b><span>Release notes to change records</span></a>
           <a class="file" href="kit/skills/02-impact-check.md"><b>02-impact-check.md</b><span>Confirm, dismiss or question each flag</span></a>
@@ -237,28 +265,22 @@
 
   <section class="wrap prose" aria-labelledby="ev-h">
     <div class="two">
-      <h2 id="ev-h">Results from real runs</h2>
+      <h2 id="ev-h">Six workflow test runs</h2>
       <div class="prose">
-        <p class="measure">On November 12, 2026, I ran each skill in a fresh Claude chat on the release 4.2 inputs and checked every output against the rubric. The interactive demo above uses sample drafts written to train reviewers; the results below are from the real runs.</p>
-        <div class="tablewrap"><table>
+        <p class="measure">On November 12, 2026, I tested four prompts on release 4.2 in six fresh Claude chats. I checked each output against the review rubric. Runs 4 and 5 compare two versions of the drafting prompt on the same article.</p>
+        <div class="tablewrap" role="region" tabindex="0" aria-label="Details of the six workflow tests"><table>
           <thead><tr><th>#</th><th>Run</th><th>What happened</th><th>What I changed</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>Intake (01 v1.0)</td><td>Quoted all 5 release lines exactly and split one line into two changes (CSV moved, PDF added), with a question for the product manager. Chose a common word (“Plan”) and a multi-word phrase as scan keywords, added an unsupported “sharing” tag, and typed the approvals change inconsistently.</td><td>01 v1.1: change-type definitions, keyword and tag rules, split rule</td></tr>
-            <tr><td>2</td><td>Impact check, HC-104 (02 v1.0)</td><td>Correct “update”. Found the outdated title; missed the lowercase heading the scan had caught.</td><td>02 v1.1: check title and metadata; match old names in any case and plural</td></tr>
-            <tr><td>3</td><td>Impact check, HC-415 (02 v1.0)</td><td>Correct “no update”, with a clear reason. The planted false positive was filtered.</td><td>None</td></tr>
-            <tr><td>4</td><td>Draft, HC-104 (03 v1.0)</td><td>No invented features, but kept an unsupported location in step 2 and listed 7 open questions without owners.</td><td>Added rule 7 (v1.1)</td></tr>
-            <tr><td>5</td><td>Draft, HC-104 (03 v1.1)</td><td>Removed the unsupported location and flagged it; open questions fell from 7 to 5.</td><td>03 v1.2: owner and blocking label on every question; no style-only questions</td></tr>
-            <tr><td>6</td><td>Review of the v1.0 draft (04)</td><td>Failed 5 of 7 checks, caught the unsupported line, recommended “route to owner” and assigned owners to every question. Pointed out that my prompt had left out the style guide.</td><td>04 v1.1: style guide is a required input</td></tr>
+            <tr><td>1</td><td>Intake v1.0</td><td>Five release lines became six records. The scan used “Plan” as a keyword even though it was too common, and the intake prompt added an unsupported tag.</td><td>Defined change types, how to split records and how to choose tags and keywords.</td></tr>
+            <tr><td>2</td><td>Impact check v1.0<br>HC-104</td><td>Correctly identified the need for an update. Found the old title and missed a lowercase heading.</td><td>Included titles and metadata and checked old names regardless of capitalization.</td></tr>
+            <tr><td>3</td><td>Impact check v1.0<br>HC-415</td><td>Correctly dismissed a false positive. Faster loading left the instructions accurate.</td><td>Kept the requirement to explain dismissals.</td></tr>
+            <tr><td>4</td><td>Draft v1.0<br>HC-104</td><td>Carried over one unconfirmed tab location and raised seven questions without owners.</td><td>Tested v1.1, which requires evidence for product claims.</td></tr>
+            <tr><td>5</td><td>Draft v1.1<br>HC-104</td><td>Removed the unconfirmed location. Five questions remained, with no owners or priorities.</td><td>Updated v1.2 to check inherited details, assign owners and mark which questions block publication.</td></tr>
+            <tr><td>6</td><td>Review v1.0<br>Draft from run 4</td><td>The draft failed five of seven checks. The AI reviewer recommended routing it to the owner and flagged the missing style guide.</td><td>Made the style guide a required input for terminology checks.</td></tr>
           </tbody>
         </table></div>
-        <ul class="measure" style="margin:0;padding-left:20px">
-          <li>Impact decisions correct: 2 of 2</li>
-          <li>Unsupported claims in drafts: 1 with v1.0, 0 with v1.1</li>
-          <li>Drafts published without a human decision: 0</li>
-          <li>Prompt gaps found and fixed: 4 skills updated</li>
-        </ul>
-        <p class="measure">The biggest lesson surprised me. I planned for the model to invent features; in practice it was cautious, and the real risks were subtler: an old assumption carried into new text, and more open questions than a reviewer can handle. Both became rules. The full record is in the <a href="kit/run-log-2026-11-12.md">run log</a>.</p>
-        <p class="measure">Next, I’d run the updated skills on a larger library, connect intake to a real release feed, and track time from release to updated content and the share of drafts published without edits.</p>
+        <p class="measure">The <a href="kit/run-log-2026-11-12.md">run log</a> records inputs, findings and changes across all four prompts.</p>
+        <p class="measure">Next, I’d test the new ownership and style guide rules on a larger library and measure how long reviewers take to resolve each question.</p>
       </div>
     </div>
   </section>
