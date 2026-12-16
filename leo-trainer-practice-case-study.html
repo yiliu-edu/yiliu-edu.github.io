@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LEO Trainer Practice · Yi Liu</title>
-<meta name="description" content="Case study: LEO Trainer Practice, a scenario-based self-check for educators after the Meet LEO train-the-trainer webinar. Designed and developed by Yi Liu.">
+<meta name="description" content="Yi Liu’s LEO Trainer Practice pairs guided choices with an independent parent discussion and a rubric for human feedback.">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta property="og:title" content="LEO Trainer Practice · Yi Liu">
-<meta property="og:description" content="Case study: LEO Trainer Practice, a scenario-based self-check for educators after the Meet LEO train-the-trainer webinar. Designed and developed by Yi Liu.">
+<meta property="og:description" content="Yi Liu’s LEO Trainer Practice pairs guided choices with an independent parent discussion and a rubric for human feedback.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,16 +73,21 @@
 <div class="ptitle wrap">
   <p style="margin:0 0 6px"><a href="educator-development.html" style="color:var(--blue);text-decoration:none">← Educator Development</a></p>
   <h1>LEO Trainer Practice</h1>
-  <p class="measure">Case study: a practice tool that helps Meet LEO trainers keep product details accurate and lead parent sessions with confidence, weeks after their training webinar.</p>
-  <div class="btns" style="justify-content:center;margin-top:16px"><a class="btn primary" href="demos/leo-trainer-practice.html#full">Try the demo</a><a class="btn" href="#demo">Play it on this page</a></div>
+  <p class="measure">A parent asks how to handle a group chat that keeps interrupting dinner. What would you say next, and how would you bring another parent into the conversation?</p>
+  <div class="btns" style="justify-content:center;margin-top:16px">
+    <a class="btn primary" href="demos/leo-trainer-practice.html?practice=discussion#full">Respond in your own words</a>
+    <a class="btn" href="demos/leo-trainer-practice.html?practice=facilitation#full">Try guided practice</a>
+    <a class="btn" href="demos/leo-trainer-practice.html#full">Open all 8 rounds</a>
+  </div>
 </div>
 <div class="wrap"><hr class="rule"></div>
 <section class="wrap prose" style="padding-top:28px">
     <div class="two">
       <h2>The challenge</h2>
       <div class="prose">
-        <p class="measure">Meet LEO uses a train-the-trainer model. Educators attend one webinar, then bring the content to parents and caregivers in their own schools and communities. The program’s reach depends on what happens after the webinar ends, and we had no way to see it.</p>
-        <p class="measure">Two gaps stood out. Trainers often present weeks later, so product details fade: which SafeSearch setting is the default for kids, which YouTube option fits a 15-year-old. And the hardest part of the parent session is running the Family Conversations activity when a parent says something defensive or the group goes quiet.</p>
+        <p class="measure">Meet LEO trainers may go weeks between their webinar and their first parent workshop. I built a practice room where they can recall product details and rehearse the Family Conversations activity.</p>
+        <p class="measure">In my original simulation, the first answer was correct on all seven facilitation questions. A trainer could earn 7/7 by spotting the pattern. How could I tell what they would say without a script?</p>
+        <p class="measure">For this portfolio version, I varied the answer positions and added a new discussion without answer choices. <a href="#review">See the review rubric</a> or <a href="#demo">play the full sequence on this page</a>.</p>
       </div>
     </div>
   </section>
@@ -91,13 +96,13 @@
     <div class="two">
       <h2>Learning objectives</h2>
       <div class="prose">
-        <p class="measure">After practicing, trainers will be able to:</p>
+        <p class="measure">Trainers practice six skills.</p>
         <ol class="measure" style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px">
           <li>Explain SafeSearch defaults and Family Link features to parents accurately.</li>
           <li>Recommend the YouTube experience that fits a child and family.</li>
           <li>Suggest an explore-together activity that matches a family’s interests.</li>
           <li>Answer common parent questions with what the training covered.</li>
-          <li>Lead the three-question Family Conversations activity.</li>
+          <li>Lead a five-minute Family Conversations discussion. Ask at least two open-ended questions about the family’s concern and invite two different parents to share their experiences.</li>
           <li>Plan a 15-minute parent session from core and optional slides.</li>
         </ol>
       </div>
@@ -106,8 +111,8 @@
 
   <section class="wrap prose" style="padding-top:0" aria-labelledby="seq-h">
     <div class="two" style="grid-template-columns:minmax(0,1fr)">
-      <h2 id="seq-h">From recall to performance in 8 rounds</h2>
-      <p class="measure muted">Rounds move from remembering product facts, to applying them to a family’s situation, to performing as the facilitator. Each round unlocks the next.</p>
+      <h2 id="seq-h">From recall to rehearsal in 8 rounds</h2>
+      <p class="measure muted">Round 6 has two parts. Trainers can try each one directly using the links above.</p>
       <div class="tablewrap">
         <table>
           <thead><tr><th>#</th><th>Round</th><th>What trainers practice</th><th>Level</th><th>Design move</th></tr></thead>
@@ -117,19 +122,37 @@
             <tr><td>3</td><td>YouTube for each family</td><td>Recommend YouTube Kids, supervised or teen supervised for four families</td><td><span class="lvl apply">Apply</span></td><td>Story cards where age and the parent’s goal both matter</td></tr>
             <tr><td>4</td><td>Recommend activities</td><td>Match explore-together activities to five parents’ requests</td><td><span class="lvl apply">Apply</span></td><td>A miss gets a reply from the parent, in character</td></tr>
             <tr><td>5</td><td>Parent questions</td><td>Pick the best answer to five questions from the session chat</td><td><span class="lvl apply">Apply</span></td><td>Each wrong option is a real misconception with its own feedback</td></tr>
-            <tr><td>6</td><td>Facilitate the activity</td><td>Lead Family Conversations with four simulated parents</td><td><span class="lvl perform">Perform</span></td><td>Live reactions, a raised hand, a defensive answer to redirect, an engagement meter</td></tr>
+            <tr><td>6A</td><td>Guided discussion</td><td>Choose a response at seven moments with four simulated parents</td><td><span class="lvl apply">Apply</span></td><td>See how parents react to a question, an invitation or a public correction</td></tr>
+            <tr><td>6B</td><td>Independent discussion</td><td>Write three replies in a new scenario or lead a five-minute role-play</td><td><span class="lvl perform">Rehearse</span></td><td>A reviewer scores four behaviors and suggests a next step</td></tr>
             <tr><td>7</td><td>Plan your session</td><td>Sort 16 slides into core and optional, then build a session</td><td><span class="lvl plan">Plan</span></td><td>Check first, then customize with core slides locked in</td></tr>
-            <tr><td>8</td><td>Ready check</td><td>Re-rate confidence, review weak rounds, finish a prep checklist</td><td><span class="lvl plan">Reflect</span></td><td>Before/after comparison and a copyable prep plan</td></tr>
+            <tr><td>8</td><td>Session prep</td><td>Review practice results, rate confidence again and check off preparation tasks</td><td><span class="lvl plan">Reflect</span></td><td>Keep the reviewer’s feedback separate from self-check points</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <section class="wrap" id="demo" aria-labelledby="demo-h" style="padding-top:8px">
+  <section class="wrap prose" id="review" aria-labelledby="review-h" style="padding-top:0;scroll-margin-top:76px">
+    <div class="two">
+      <h2 id="review-h">How I assess the discussion</h2>
+      <div class="prose">
+        <p class="measure"><b>Written rehearsal.</b> Trainers write three replies, one at a time, without suggested answers. They hand the device to a reviewer for feedback on their wording.</p>
+        <p class="measure"><b>Observed rehearsal.</b> Two adult volunteers play parents for five minutes. A separate observer counts open-ended questions and invitations to share. An invitation counts even when a parent passes. <a href="demos/leo-trainer-practice.html?practice=live#full">Start a timed role-play</a>.</p>
+      </div>
+    </div>
+    <div class="decisions">
+      <div class="decision"><h3>Ask open questions</h3><p>Give one point per distinct open-ended question about the concern, up to two.</p></div>
+      <div class="decision"><h3>Invite both parents</h3><p>Give one point per parent invited to share an experience without pressure, up to two.</p></div>
+      <div class="decision"><h3>Listen and follow up</h3><p>Give one point for acknowledging the concern without judgment and one for building on the reply to explore the child’s perspective.</p></div>
+      <div class="decision"><h3>Partner and close</h3><p>Give one point for asking the family to agree on a next step and one for closing with a role for adults.</p></div>
+    </div>
+    <p class="measure">The review stays pending until a person scores each behavior from 0 to 2, records evidence and gives a concrete suggestion. The rubric has no validated pass mark. Only the observed rehearsal checks the five-minute objective. A real workshop needs its own observation.</p>
+  </section>
+
+  <section class="wrap" id="demo" aria-labelledby="demo-h" style="padding-top:8px;scroll-margin-top:76px">
     <div class="sechead">
       <h2 id="demo-h">Try it yourself</h2>
-      <p class="muted measure">This portfolio copy saves progress only in your browser and sends no data. Start with the confidence check, then play any round.</p>
+      <p class="muted measure">Start with the confidence check. This portfolio version saves progress in your browser. It records no audio and sends no responses to a server.</p>
     </div>
     <div class="demo">
       <div class="bar2"><span>LEO Trainer Practice · portfolio copy</span><a href="demos/leo-trainer-practice.html#full">Open full screen ↗</a></div>
@@ -140,10 +163,10 @@
   <section class="wrap prose" aria-labelledby="dd-h">
     <h2 id="dd-h">Key design decisions</h2>
     <div class="decisions">
-      <div class="decision"><h3>Recall before review</h3><p>The intro asks trainers to answer from memory before checking slides. Retrieval is what makes content stick weeks later, when they actually present.</p></div>
-      <div class="decision"><h3>Wrong answers that teach</h3><p>Every distractor has its own feedback. When a trainer recommends the wrong activity, the parent replies in character: “That’s for homework, though. She just loves animals.”</p></div>
-      <div class="decision"><h3>Points as a diagnostic</h3><p>A point means right on the first try, and there’s no pass mark. The final round lists rounds worth another try, so the score points to what to review.</p></div>
-      <div class="decision"><h3>Facilitation as a simulation</h3><p>Round 6 puts trainers in a virtual room with four parents. Choices change reactions, the chat and an engagement meter, so trainers feel the effect of a closed question or a public correction.</p></div>
+      <div class="decision"><h3>Recall before review</h3><p>I ask trainers to answer from memory before checking the slides. That gives them a chance to find gaps while they still have time to prepare.</p></div>
+      <div class="decision"><h3>Feedback in character</h3><p>When a trainer recommends the wrong activity, the parent replies, “That’s for homework, though. She just loves animals.”</p></div>
+      <div class="decision"><h3>Balanced answer positions</h3><p>In rounds 5 and 6A, I shuffle the choices and spread correct answers across all three positions. Each reply keeps its own feedback.</p></div>
+      <div class="decision"><h3>Separate scores</h3><p>The 43 self-check points show which items trainers got right on their first try. The independent discussion has its own human review. Neither score automatically qualifies a trainer to lead a workshop.</p></div>
       <div class="decision"><h3>Built for any device</h3><p>Every drag also works as tap-then-tap and by keyboard. It respects reduced motion, supports dark mode, works on phones and saves progress on the device.</p></div>
       <div class="decision"><h3>True to the partner’s program</h3><p>Content follows the Meet LEO training deck and keeps Google’s program name. Answers link trainers to Google’s help pages for current settings.</p></div>
     </div>
@@ -153,9 +176,8 @@
     <div class="two">
       <h2 id="ev-h">Evaluation</h2>
       <div class="prose">
-        <p class="measure">The live tool records anonymous events with a random browser ID and collects no names or emails: rounds completed, first-try points per round, and confidence ratings in four areas at the start and the end. A Google Apps Script sends them to a Google Sheet.</p>
-        <p class="measure">Together with the pre-webinar reach survey, this shows the team two things: how many families trainers expect to reach, and how ready they feel to do it. Rounds with low first-try scores point to the parts of the webinar to revise.</p>
-        <div class="placeholder">Results from the live tool will go here: completion rate, average first-try score by round, and change in confidence from start to finish.</div>
+        <p class="measure">The original live tool uses Google Apps Script to track anonymous completion, first-try scores and changes in confidence. The program targets an average first-try score of at least 80% and increased confidence in all four areas. These are group goals.</p>
+        <p class="measure">For the new portfolio exercise, I would ask two observers to score the same rehearsal independently and compare the evidence behind any disagreements. I would then check whether trainers use the same facilitation skills in a parent workshop.</p>
       </div>
     </div>
   </section>
@@ -177,6 +199,6 @@
 (function(){var b=document.getElementById("menu-btn"),n=document.getElementById("nav");
 b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});})();
 </script>
-<script src="js/search.js?v=29" defer></script>
+<script src="js/search.js?v=37" defer></script>
 </body>
 </html>
