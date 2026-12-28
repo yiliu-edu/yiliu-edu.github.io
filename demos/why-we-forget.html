@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why We Forget · PSYC 101 Week 6</title>
+<meta name="author" content="Yi Liu">
+<meta name="description" content="Week 6 of an online Introduction to Psychology course: students run a memory experiment on themselves, learn why we forget, and build a study plan for another course. Designed and developed by Yi Liu, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700;800&family=Montserrat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="demo-base.css?v=1">
+<style>
+.welcome{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;background:var(--soft);border-radius:14px;padding:14px 16px}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 22px var(--sans)}
+.olist{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.olist li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;font-size:15px}
+.olist .id{font:700 12px var(--sans);color:var(--blue);padding-top:3px}
+.tf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.tf .btns2{display:flex;gap:6px}
+.chip2{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font:600 13px var(--sans);color:var(--ink)}
+.chip2[aria-pressed="true"]{background:var(--bar);border-color:var(--bar);color:#fff}
+.scale{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;color:var(--ink)}
+.scale[aria-pressed="true"]{background:var(--bar);color:#fff;border-color:var(--bar)}
+.screen{min-height:200px;border-radius:16px;background:#1B2A41;color:#fff;display:grid;place-items:center;text-align:center;padding:20px}
+.screen .w{font:800 clamp(34px,6vw,54px) var(--sans);letter-spacing:.02em}
+.screen .c{font:600 13px var(--sans);color:var(--sky);margin-top:8px}
+textarea,input[type=text],select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.chart{width:100%;max-width:640px;height:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font:600 12.5px var(--sans);color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.script{border:1px solid var(--line);border-radius:12px;background:#FCFDFF}
+.script summary{cursor:pointer;padding:10px 14px;font:600 14px var(--sans);color:var(--navy)}
+.script div{padding:0 14px 12px;font-size:15px}
+.vid{display:flex;gap:10px;align-items:center;font:600 12.5px var(--sans);color:var(--muted)}
+.vid b{background:var(--navy);color:#fff;border-radius:6px;padding:2px 8px;font-size:11.5px}
+.sortrow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.sortrow.ok{border-color:var(--good)}
+.cats{display:flex;gap:6px;flex-wrap:wrap}
+.strat{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;color:var(--ink);font-size:14.5px}
+.strat .ck{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;color:#fff;margin-top:2px}
+.strat[aria-pressed="true"]{border-color:var(--bar);background:var(--tint)}
+.strat[aria-pressed="true"] .ck{background:var(--bar);border-color:var(--bar)}
+.ev{font:700 11px var(--sans);border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.ev.high{background:var(--good-soft);color:var(--good)} .ev.mod{background:var(--amber-soft);color:var(--amber)} .ev.low{background:var(--warn-soft);color:var(--warn)}
+input[type=range]{width:100%;accent-color:var(--bar)}
+.speed{font:800 30px var(--sans);color:var(--navy);font-variant-numeric:tabular-nums}
+.duetable td:first-child{white-space:nowrap;font-weight:600}
+@media (max-width:880px){.path .pd{flex:none}}
+</style>
+</head>
+<body>
+<div id="pf-back" hidden style="position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;gap:6px;font-family:Bitter,Georgia,serif;font-size:14px;font-weight:700">
+<a href="../why-we-forget-case-study.html" style="background:#3878BC;color:#FFFFFF;text-decoration:none;border-radius:99px;padding:9px 16px;box-shadow:0 6px 18px rgba(28,69,135,.3)">← Back to case study</a>
+<a href="../index.html" style="background:#FFFFFF;color:#1C4587;text-decoration:none;border-radius:99px;padding:9px 16px;border:1.5px solid #1C4587;box-shadow:0 6px 18px rgba(28,69,135,.15)">Portfolio home</a></div>
+<script>(function(){var b=document.getElementById("pf-back");function f(){if(location.hash==="#full"){b.hidden=false;b.style.display="flex"}else{b.hidden=true;b.style.display="none"}}f();addEventListener("hashchange",f)})();</script>
+<header class="top"><div class="in">
+  <div class="k">PSYC 101 · Introduction to Psychology · Online</div><h1>Week 6: Why We Forget</h1>
+  <p>Run a memory experiment on yourself, find out why memories fail, and use what you learn to plan your studying for another course.</p>
+</div></header>
+<div class="wrap">
+  <aside>
+    <div class="card"><div class="label">Week 6 module</div><nav class="path" id="path" aria-label="Module pages"></nav></div>
+    <div class="card"><div class="label">Your progress</div><div class="meter" style="margin-top:6px"><i id="prog" style="width:0"></i></div><div id="kpis" style="margin-top:8px"></div></div>
+  </aside>
+  <main><section class="panel" id="stage" aria-live="polite"></section></main>
+</div>
+<p class="foot">Lakeview University, PSYC 101 and Dr. Lena Ortiz are fictional, created for this portfolio demo. The course reading is OpenStax <i>Psychology 2e</i>, Chapter 8 (free and openly licensed). Curves in the experiment are illustrative and show the typical shape of the serial position effect. Designed and developed by Yi Liu, 2026. Progress is saved only in this browser.</p>
+<script src="demo-base.js?v=1"></script>
+<script>
+/* ---------- content ---------- */
+const OBJ = [
+  ["6.1", "Describe how information moves through sensory, working and long-term memory."],
+  ["6.2", "Explain the serial position effect using data from your own recall."],
+  ["6.3", "Classify everyday forgetting as encoding failure, interference or retrieval failure."],
+  ["6.4", "Explain how the wording of a question can change what an eyewitness remembers."],
+  ["6.5", "Design a study plan for another course that uses retrieval practice and spacing, and justify it with research."]
+];
+const PRE = [
+  {t:"Memory works like a video recording: what you saw is stored and can be played back.", a:false, fb:"Memory is rebuilt each time you recall it, and details can change. You saw this in the leading-question study."},
+  {t:"Rereading your notes is one of the most effective ways to study.", a:false, fb:"Rereading feels productive but helps less than testing yourself. A large review rated it low utility (Dunlosky et al., 2013)."},
+  {t:"Testing yourself helps you remember, even when nobody grades the test.", a:true, fb:"Practicing retrieval strengthens memory: the testing effect (Roediger & Karpicke, 2006)."}
+];
+const LISTS = [
+  ["candle","river","button","tiger","pillow","garden","ladder","rocket","basket","mirror","pencil","island"],
+  ["window","carpet","saddle","violin","bucket","forest","hammer","jacket","planet","wallet","kitten","lemon"]
+];
+// Illustrative typical shapes (proportion recalled by position), not data
+const TYP_NOW = [.72,.6,.5,.43,.38,.35,.35,.37,.42,.55,.7,.85];
+const TYP_DELAY = [.7,.58,.48,.41,.37,.34,.33,.34,.35,.36,.37,.38];
+const STORES = [
+  {t:"For a split second after a camera flash, you still “see” the room.", a:"Sensory", fb:"Sensory memory holds a raw image for less than a second. Without attention, it’s gone."},
+  {t:"You hold a six-digit verification code in mind while you switch apps to type it.", a:"Working", fb:"Working memory holds a few items while you use them. Look away too long and the code is lost."},
+  {t:"You remember the name of your first-grade teacher.", a:"Long-term", fb:"Long-term memory stores information for years, with no known limit on how much."}
+];
+const CAUSES = ["Encoding failure", "Interference", "Retrieval failure"];
+const SORT = [
+  {t:"You’ve handled thousands of pennies but can’t say which way the face on one points.", a:0, fb:"You never paid attention to that detail, so it was never stored. That’s encoding failure."},
+  {t:"Your new Spanish vocabulary keeps getting mixed up with the French you took in high school.", a:1, fb:"Old learning gets in the way of new learning: proactive interference."},
+  {t:"An actor’s name is on the tip of your tongue, and it comes back when a friend gives you the first letter.", a:2, fb:"The memory was stored all along. You needed a cue to reach it: retrieval failure."},
+  {t:"After memorizing your new locker combination, you can’t remember your old one.", a:1, fb:"New learning pushes out old learning: retroactive interference."}
+];
+const STRATS = [
+  {id:"test", n:"Practice testing", d:"Close your notes and recall, or use flashcards and practice questions", ev:"high", act:"close your notes, write down everything you remember, then check what you missed"},
+  {id:"space", n:"Distributed practice", d:"Spread study over several short sessions instead of one long one", ev:"high"},
+  {id:"inter", n:"Interleaved practice", d:"Mix different types of problems in one session", ev:"mod", act:"mix problems from different topics"},
+  {id:"why", n:"Elaborative interrogation", d:"Ask yourself why each fact is true", ev:"mod", act:"ask why each key fact is true"},
+  {id:"self", n:"Self-explanation", d:"Explain each step to yourself as you study", ev:"mod", act:"explain each step out loud"},
+  {id:"reread", n:"Rereading", d:"Read your notes or the chapter again", ev:"low"},
+  {id:"high", n:"Highlighting", d:"Mark key passages as you read", ev:"low"},
+  {id:"sum", n:"Summarizing", d:"Write summaries of what you read", ev:"low"}
+];
+const EVL = {high:"High utility", mod:"Moderate utility", low:"Low utility"};
+const QUIZ = [
+  {q:"Jae reads a six-digit code from a text message and repeats it to himself while he switches apps to type it. Which memory system is holding the code?", o:["Sensory memory","Working memory","Long-term memory","Procedural memory"], a:1, fb:["Sensory memory lasts under a second; Jae is actively using the code.","Correct. Working memory holds a few items while you use them.","He hasn’t stored it for later; he’ll forget it once it’s typed.","Procedural memory is for skills, like riding a bike."]},
+  {q:"After moving to a new apartment, Maria keeps writing her old ZIP code on forms. What explains this?", o:["Proactive interference","Retroactive interference","Encoding failure","Sensory memory decay"], a:0, fb:["Correct. Old learning (the old ZIP code) gets in the way of new learning.","Retroactive interference is the reverse: new learning blocks old.","She encoded the new ZIP code; the old one is competing with it.","Sensory memory isn’t involved in recalling a ZIP code."]},
+  {q:"A teaching assistant reads a list of 15 names once and asks you to write down as many as you can right away. Which names are you most likely to forget?", o:["The first few","The middle ones","The last few","All equally"], a:1, fb:["The first names get the most rehearsal, so they’re usually remembered well (primacy).","Correct. Middle items get less rehearsal than the first and aren’t still in working memory like the last (the serial position effect).","The last names are often still in working memory when you start writing (recency).","Recall usually follows a U-shape, not a flat line."]},
+  {q:"A campus safety officer asks a witness, “Did you see the broken headlight?” There was no broken headlight. What is the most likely effect of this question?", o:["None, if the witness has a good memory","The witness becomes more likely to remember a broken headlight","The witness forgets the whole event","The witness remembers the event more accurately"], a:1, fb:["Good memory doesn’t protect against leading questions; memory is rebuilt at recall.","Correct. The question suggests a detail that can become part of the memory, as in Loftus and Palmer’s broken-glass study.","Leading questions add or change details; they don’t erase the event.","Suggestive wording makes memory less accurate, not more."]},
+  {q:"Two students prepare for a test one week away. Ana reads the chapter four times. Ben reads it once, then three times closes the book and writes down everything he remembers. Who is likely to remember more on test day?", o:["Ana, because she spent more time with the text","Ben, because he practiced retrieving the material","No difference, because they studied the same amount","Ana, because rereading builds familiarity"], a:1, fb:["Time with the text isn’t the same as practicing recall.","Correct. Retrieval practice beats rereading for retention after a delay (Roediger & Karpicke, 2006).","The kind of studying matters, not only the amount.","Familiarity can feel like knowing, which is why rereading misleads students."]}
+];
+const norm = s => s.toLowerCase().replace(/[^a-z]/g, "");
+function lev(a, b){ const d = Array.from({length:a.length + 1}, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[a.length][b.length]; }
+function scoreRecall(list, text){
+  const typed = text.split(/[\s,;.\n]+/).map(norm).filter(Boolean);
+  return list.map(w => typed.some(t => t === w || t === w + "s" || (w.length >= 5 && lev(t, w) <= 1)));
+}
+
+/* ---------- chart ---------- */
+function chart(runs){
+  const W = 620, H = 230, L = 44, R = 12, T = 14, B = 40, n = 12;
+  const x = i => L + i * (W - L - R) / (n - 1), y = v => T + (1 - v) * (H - T - B);
+  const line = (arr, col, dash) => `<polyline points="${arr.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="${col}" stroke-width="3" ${dash ? 'stroke-dasharray="6 5"' : ""} stroke-linecap="round"/>`;
+  let g = "";
+  [0, .5, 1].forEach(v => g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#E3E7EC"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#5A5F66">${v * 100}%</text>`);
+  for (let i = 0; i < n; i++) g += `<text x="${x(i)}" y="${H - B + 16}" text-anchor="middle" font-size="11" fill="#5A5F66">${i + 1}</text>`;
+  g += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" fill="#5A5F66">Position in the list</text>`;
+  g += line(TYP_NOW, "#9EC5EE");
+  if (runs.some(r => r.delay)) g += line(TYP_DELAY, "#E8A87C", true);
+  runs.forEach(r => r.hits.forEach((h, i) => g += `<circle cx="${x(i) + (r.delay ? 5 : -5)}" cy="${y(h ? 1 : 0)}" r="6" fill="${h ? (r.delay ? "#B4461A" : "#1C4587") : "#fff"}" stroke="${r.delay ? "#B4461A" : "#1C4587"}" stroke-width="2"/>`));
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Chart of recall by list position: your recalled words compared with the typical U-shaped curve">${g}</svg>
+  <div class="legend"><span><i style="background:#9EC5EE"></i>Typical pattern, recall right away</span>${runs.some(r => r.delay) ? '<span><i style="background:#E8A87C"></i>Typical pattern, after a 15-second delay</span>' : ""}<span><i style="background:#1C4587;height:10px;width:10px;border-radius:50%"></i>Your run 1 (filled = recalled)</span>${runs.some(r => r.delay) ? '<span><i style="background:#B4461A;height:10px;width:10px;border-radius:50%"></i>Your run 2, with delay</span>' : ""}</div>
+  <details class="script"><summary>Show results as a table</summary><div><div class="tablewrap"><table><thead><tr><th>Position</th>${runs.map((r, k) => `<th>${runs.length > 1 ? `Run ${k + 1}${r.delay ? " (delay)" : ""}` : "Recalled?"}</th>`).join("")}<th>Typical, right away</th>${runs.some(r => r.delay) ? "<th>Typical, after delay</th>" : ""}</tr></thead><tbody>${TYP_NOW.map((t, i) => `<tr><td>${i + 1}</td>${runs.map(r => `<td>${r.hits[i] ? "Yes" : "No"}</td>`).join("")}<td>${Math.round(t * 100)}%</td>${runs.some(r => r.delay) ? `<td>${Math.round(TYP_DELAY[i] * 100)}%</td>` : ""}</tr>`).join("")}</tbody></table></div></div></details>`;
+}
+const parts = hits => ({first: hits.slice(0, 3).filter(Boolean).length, mid: hits.slice(3, 9).filter(Boolean).length, last: hits.slice(9).filter(Boolean).length});
+
+/* ---------- demo ---------- */
+const STEPS = [
+  {sub:"Start here · 5 min", nm:"Welcome to Week 6"},
+  {sub:"Warm-up · 3 min", nm:"What do you think?"},
+  {sub:"Try it · 10 min", nm:"A memory experiment"},
+  {sub:"Learn · 15 min", nm:"How memory works"},
+  {sub:"Learn · 15 min", nm:"Why we forget"},
+  {sub:"Learn · 15 min", nm:"Memory rebuilds"},
+  {sub:"Apply · 30 min", nm:"Study like a psychologist"},
+  {sub:"Check · 15 min", nm:"Practice quiz"},
+  {sub:"Wrap up · 10 min", nm:"Look back and look ahead"}
+];
+let timer = 0;
+const D = makeDemo({
+  key: "pf-why-we-forget-v1",
+  steps: STEPS,
+  fresh: () => ({i:0, started:false, pre:{}, preConf:null, pred:null, runs:[], skipped:false, store:{}, sort:{}, lof:{verb:null, mph:30, done:false}, lofQ:null, plan:{course:"Biology 110", days:14, picks:[], made:false}, quiz:{}, post:{}, postConf:null, muddy:""}),
+  done: (i, s) => [
+    s.started,
+    PRE.every((_, k) => k in s.pre) && s.preConf != null,
+    s.runs.length > 0 || s.skipped,
+    STORES.every((q, k) => s.store[k] === q.a),
+    SORT.every((q, k) => s.sort[k] === q.a),
+    s.lof.done && s.lofQ === 2,
+    s.plan.made,
+    QUIZ.every((_, k) => k in s.quiz),
+    PRE.every((_, k) => k in s.post) && s.postConf != null
+  ][i],
+  kpis: s => {
+    const qa_ = QUIZ.filter((q, k) => s.quiz[k] === q.a).length, r = s.runs[0];
+    return [["Words recalled (run 1)", r ? `${r.hits.filter(Boolean).length} / 12` : "–"], ["Practice quiz", Object.keys(s.quiz).length === QUIZ.length ? `${qa_} / ${QUIZ.length}` : "–"], ["Study plan", s.plan.made ? "Ready" : "–"]];
+  },
+  render: [s0, s1, s2, s3, s4, s5, s6, s7, s8]
+});
+
+function s0(D){ const s = D.st;
+  if (!s.started) { s.started = true; D.save(); D.side(); }
+  $("stage").innerHTML = `<h2>Welcome to Week 6</h2>
+  <div class="welcome"><div class="avatar" aria-hidden="true">LO</div><div><b>A note from Dr. Ortiz</b><p style="font-size:15px;margin-top:4px">This week is about memory, and it’s the one week that pays off in every other course you take. You’ll start by testing your own memory, then learn why it fails, and finish by planning how you’ll study for a real exam in another class. Expect to be surprised by your own results.</p></div></div>
+  <div class="part"><h3>By the end of this week, you’ll be able to</h3><ul class="olist">${OBJ.map(([id, t]) => `<li><span class="id">${id}</span><span>${esc(t)}</span></li>`).join("")}</ul>
+  <p class="hint" style="font-size:13.5px;color:var(--muted)">These support course outcomes 2 (describe key concepts in psychology) and 3 (apply psychology to everyday life).</p></div>
+  <div class="part"><h3>Your week at a glance (about 5½ hours)</h3>
+  <div class="tablewrap"><table class="duetable"><thead><tr><th>Do</th><th>What</th><th>Time</th><th>Due</th></tr></thead><tbody>
+  <tr><td>Read</td><td>OpenStax <i>Psychology 2e</i>, Chapter 8: Memory (free online)</td><td>90 min</td><td>Before Wednesday</td></tr>
+  <tr><td>Work through</td><td>This module: experiment, three short lessons, practice quiz</td><td>about 2 h</td><td>Before Wednesday</td></tr>
+  <tr><td>Discuss</td><td>Post your experiment results; reply to two classmates</td><td>30 min</td><td>Post Wed · Replies Sun</td></tr>
+  <tr><td>Quiz</td><td>Week 6 quiz, 10 questions, two attempts, best score counts</td><td>20 min</td><td>Friday 11:59 pm</td></tr>
+  <tr><td>Assignment</td><td>Study plan for another course, part 1</td><td>40 min</td><td>Sunday 11:59 pm</td></tr></tbody></table></div></div>
+  <div class="note info">Need help? Dr. Ortiz holds online office hours Tuesday 6–7 pm and Thursday noon–1 pm. The Learning Center offers free tutoring for PSYC 101. If you use accommodations, every activity here has a non-timed option.</div>
+  ${D.nav("Next: Warm-up")}`;
+}
+
+function s1(D){ const s = D.st;
+  $("stage").innerHTML = `<h2>What do you think?</h2>
+  <p class="lead">Three quick statements. This isn’t graded and there are no answers yet: you’ll come back to these at the end of the week and see if you’ve changed your mind.</p>
+  <div class="opts">${PRE.map((p, k) => `<div class="tf"><span>${esc(p.t)}</span><span class="btns2"><button class="chip2" data-k="${k}" data-v="1" aria-pressed="${s.pre[k] === true}">True</button><button class="chip2" data-k="${k}" data-v="0" aria-pressed="${s.pre[k] === false}">False</button></span></div>`).join("")}</div>
+  <div class="part"><h3>How confident are you right now?</h3><p style="font-size:15px">“I can explain why I forget things I studied.”</p>
+  <div class="row" role="group" aria-label="Confidence from 1, not at all, to 5, very">${[1,2,3,4,5].map(n => `<button class="scale" data-c="${n}" aria-pressed="${s.preConf === n}">${n}</button>`).join("")}<span class="hint" style="font-size:13px;color:var(--muted)">1 = not at all · 5 = very</span></div></div>
+  ${D.nav("Next: The experiment")}`;
+  qa("[data-k]").forEach(b => b.onclick = () => { s.pre[+b.dataset.k] = b.dataset.v === "1"; D.refresh(); });
+  qa("[data-c]").forEach(b => b.onclick = () => { s.preConf = +b.dataset.c; D.refresh(); });
+}
+
+function s2(D){ const s = D.st; clearInterval(timer);
+  const run = s.runs.length, canSecond = run === 1 && !s.skipped;
+  let body = "";
+  if (run === 0 && !s.skipped) {
+    body = `<p class="lead">You’ll see 12 words, one at a time, for about a second and a half each. When the list ends, type every word you remember, in any order. Psychologists call this a free-recall task.</p>
+    <div class="part"><h3>First, a prediction</h3><p style="font-size:15px">Which part of the list do you think you’ll remember best?</p>
+    <div class="row">${["The beginning","The middle","The end","No difference"].map((t, k) => `<button class="chip2" data-p="${k}" aria-pressed="${s.pred === k}">${t}</button>`).join("")}</div></div>
+    <div class="row"><button class="btn primary" id="go" ${s.pred == null ? "disabled" : ""}>Start the list</button><button class="btn" id="skip">I can’t do a timed task: show sample results</button></div>`;
+  } else {
+    const r = s.runs[run - 1], p1 = s.runs[0] ? parts(s.runs[0].hits) : {first:2, mid:2, last:3};
+    const what = p1.first + p1.last > p1.mid ? "Like most people, you remembered the ends of the list better than the middle." : "Your middle words held up well this time. One run of 12 words is noisy, so compare it with the class pattern in the discussion.";
+    body = `${s.skipped ? `<div class="note info">Showing sample results from a typical participant. You can still try the timed version any time.</div>` : ""}
+    <div class="part"><h3>${s.skipped ? "Sample results" : "Your results"}</h3>
+    ${chart(s.skipped ? [{hits:[true,true,false,false,true,false,false,false,false,true,true,true], delay:false}] : s.runs)}
+    ${s.skipped ? "" : `<p style="font-size:15px">Run 1: you recalled <b>${s.runs[0].hits.filter(Boolean).length} of 12</b> words: ${p1.first} of the first 3, ${p1.mid} of the middle 6 and ${p1.last} of the last 3. ${what}</p>`}
+    ${s.runs[1] ? (() => { const p2 = parts(s.runs[1].hits); return `<p style="font-size:15px">Run 2, after counting backward: ${p2.first} of the first 3, ${p2.mid} of the middle 6 and <b>${p2.last} of the last 3</b>. ${p2.last < p1.last ? "Your recall of the last words dropped, which is what researchers find." : "Researchers usually find that recall of the last words drops after a delay. Check the class results to see the pattern across many people."}</p>`; })() : ""}</div>
+    <div class="part"><h3>What’s going on</h3>
+    <p style="font-size:15px">This U-shape is the <b>serial position effect</b> (Murdock, 1962). The first words get the most rehearsal, so they reach long-term memory: the <b>primacy effect</b>. The last words are still in working memory when you start typing: the <b>recency effect</b>. The middle words get neither advantage.</p>
+    <p style="font-size:15px">When people count backward for even 15 seconds before recalling, the recency effect disappears but primacy stays (Glanzer & Cunitz, 1966). That’s evidence for two different stores: working memory and long-term memory.</p>
+    ${s.pred != null ? `<div class="note ${s.pred === 3 || s.pred === 1 ? "amber" : ""}">You predicted <b>${["the beginning","the middle","the end","no difference"][s.pred]}</b>. ${s.pred === 0 || s.pred === 2 ? "You were half right: both ends usually win." : "Most people remember the beginning and the end better than the middle."}</div>` : ""}</div>
+    ${canSecond ? `<div class="part"><h3>Optional: run it again with a delay</h3><p style="font-size:15px">A new list, but this time you’ll count backward by threes for 15 seconds before you type. Predict what happens to the last words.</p><div class="row"><button class="btn" id="go2">Run the delayed version</button></div></div>` : ""}
+    <p class="hint" style="font-size:13.5px;color:var(--muted)">For the discussion this week, you’ll post your numbers and compare them with classmates’.</p>`;
+  }
+  $("stage").innerHTML = `<h2>A memory experiment</h2>${body}${D.nav("Next: How memory works")}`;
+  qa("[data-p]").forEach(b => b.onclick = () => { s.pred = +b.dataset.p; D.refresh(); });
+  if ($("skip")) $("skip").onclick = () => { s.skipped = true; D.refresh(); };
+  if ($("go")) $("go").onclick = () => present(0, false);
+  if ($("go2")) $("go2").onclick = () => present(1, true);
+}
+function present(li, delay){
+  const list = LISTS[li], st = $("stage");
+  st.innerHTML = `<h2>A memory experiment</h2><div class="screen"><div><div class="w" id="w" aria-live="assertive">Get ready…</div><div class="c" id="c"></div></div></div><p class="hint" style="font-size:13.5px;color:var(--muted)">Just watch. Don’t write anything down.</p>`;
+  let k = -1;
+  timer = setInterval(() => {
+    k++;
+    if (k < list.length) { $("w").textContent = list[k]; $("c").textContent = `${k + 1} of ${list.length}`; return; }
+    clearInterval(timer);
+    if (!delay) return recall(li, delay);
+    let left = 15, n = 97;
+    $("w").textContent = `Count backward by 3 from ${n}`; $("c").textContent = `Say the numbers out loud · ${left} s`;
+    timer = setInterval(() => { left--; $("c").textContent = `Say the numbers out loud · ${left} s`; if (left <= 0) { clearInterval(timer); recall(li, delay); } }, 1000);
+  }, 1500);
+}
+function recall(li, delay){
+  $("stage").innerHTML = `<h2>A memory experiment</h2><p class="lead">Type every word you remember, in any order. Separate them with spaces or commas. Take as long as you need.</p>
+  <label for="rec" class="sr">Words you remember</label><textarea id="rec" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+  <div class="row"><button class="btn primary" id="done">I’m done</button></div>`;
+  $("rec").focus();
+  $("done").onclick = () => { D.st.runs[li] = {hits: scoreRecall(LISTS[li], $("rec").value), delay}; D.refresh(); };
+}
+
+function s3(D){ const s = D.st;
+  $("stage").innerHTML = `<h2>How memory works</h2>
+  <div class="vid"><b>VIDEO · 6 MIN</b><span>Dr. Ortiz explains the three stores, with captions and a transcript</span></div>
+  <svg viewBox="0 0 640 150" class="chart" role="img" aria-label="Diagram: information flows from sensory memory, through attention, into working memory, then through encoding into long-term memory; retrieval brings it back to working memory.">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1C4587"/></marker></defs>
+    ${[["Sensory","under 1 second",10],["Working","about 4 chunks",235],["Long-term","no known limit",460]].map(([n, d, x]) => `<rect x="${x}" y="30" width="170" height="70" rx="14" fill="#EAF1FB" stroke="#3878BC" stroke-width="2"/><text x="${x + 85}" y="60" text-anchor="middle" font-family="Montserrat,Arial" font-weight="700" font-size="16" fill="#1C4587">${n}</text><text x="${x + 85}" y="82" text-anchor="middle" font-family="Montserrat,Arial" font-size="12.5" fill="#3A3F45">${d}</text>`).join("")}
+    <path d="M182 65H228" stroke="#1C4587" stroke-width="2.5" marker-end="url(#ar)"/><text x="205" y="55" text-anchor="middle" font-size="11.5" fill="#1C4587" font-family="Montserrat,Arial">attention</text>
+    <path d="M407 58H453" stroke="#1C4587" stroke-width="2.5" marker-end="url(#ar)"/><text x="430" y="48" text-anchor="middle" font-size="11.5" fill="#1C4587" font-family="Montserrat,Arial">encoding</text>
+    <path d="M545 102C545 140 320 140 320 106" fill="none" stroke="#1C4587" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#ar)"/><text x="432" y="146" text-anchor="middle" font-size="11.5" fill="#1C4587" font-family="Montserrat,Arial">retrieval</text>
+  </svg>
+  <details class="script"><summary>Read the video script</summary><div><p>Every memory starts in <b>sensory memory</b>, which holds a raw copy of what you see and hear for less than a second. Only what you pay attention to moves on to <b>working memory</b>, where you hold and use information right now. Working memory is small. Older textbooks say about seven items; newer research puts it closer to four chunks (Cowan, 2001). That’s why grouping helps: 1-4-9-2-1-7-7-6 is eight digits, but 1492 and 1776 are two chunks.</p><p style="margin-top:8px">To keep something, you have to <b>encode</b> it into <b>long-term memory</b>, and encoding works best when you connect new information to what you already know. Later, <b>retrieval</b> brings it back into working memory. Remember that word: retrieval is where most forgetting happens, and it’s also the key to studying well.</p></div></details>
+  <div class="part"><h3>Check yourself: which store is doing the work?</h3>
+  ${STORES.map((q, k) => { const a = s.store[k]; return `<div class="sortrow ${a === q.a ? "ok" : ""}"><span>${esc(q.t)}</span><div class="cats">${["Sensory","Working","Long-term"].map(c => `<button class="chip2" data-k="${k}" data-v="${c}" aria-pressed="${a === c}" ${a === q.a ? "disabled" : ""}>${c}</button>`).join("")}</div>${a ? `<div class="note ${a === q.a ? "" : "warn"}">${a === q.a ? esc(q.fb) : "Not quite. Think about how long the information lasts and whether you’re using it right now."}</div>` : ""}</div>`; }).join("")}</div>
+  ${D.nav("Next: Why we forget")}`;
+  qa("[data-k]").forEach(b => b.onclick = () => { s.store[+b.dataset.k] = b.dataset.v; D.refresh(); });
+}
+
+function s4(D){ const s = D.st;
+  $("stage").innerHTML = `<h2>Why we forget</h2>
+  <div class="vid"><b>VIDEO · 7 MIN</b><span>Three reasons memories fail, with captions and a transcript</span></div>
+  <div class="grid3">
+    <div class="box"><h4>Encoding failure</h4><p style="font-size:14.5px">It never got in. You didn’t pay attention, so nothing was stored.</p></div>
+    <div class="box"><h4>Interference</h4><p style="font-size:14.5px">Other memories get in the way. <b>Proactive:</b> old blocks new. <b>Retroactive:</b> new blocks old.</p></div>
+    <div class="box"><h4>Retrieval failure</h4><p style="font-size:14.5px">It’s stored, but you can’t reach it without the right cue.</p></div>
+  </div>
+  <details class="script"><summary>Read the video script</summary><div><p>When you forget something, it feels like the memory faded away. Sometimes it never got in: that’s <b>encoding failure</b>. Often, other memories compete with it: that’s <b>interference</b>. And often the memory is still there, but you can’t reach it. That’s <b>retrieval failure</b>, and it’s why a hint can bring back a name you were sure you’d forgotten.</p><p style="margin-top:8px">Retrieval depends on cues. Memories are easier to reach when the cues at recall match the cues present when you learned, an idea called <b>encoding specificity</b> (Tulving & Thomson, 1973). For studying, that means practicing recall in different places and formats, so the memory doesn’t depend on one set of cues.</p></div></details>
+  <div class="part"><h3>Sort these everyday moments</h3>
+  ${SORT.map((q, k) => { const a = s.sort[k]; return `<div class="sortrow ${a === q.a ? "ok" : ""}"><span>${esc(q.t)}</span><div class="cats">${CAUSES.map((c, j) => `<button class="chip2" data-k="${k}" data-v="${j}" aria-pressed="${a === j}" ${a === q.a ? "disabled" : ""}>${c}</button>`).join("")}</div>${a != null ? `<div class="note ${a === q.a ? "" : "warn"}">${a === q.a ? esc(q.fb) : "Not quite. Ask yourself: was it ever stored? Is something competing with it? Or does a cue bring it back?"}</div>` : ""}</div>`; }).join("")}</div>
+  ${D.nav("Next: Memory rebuilds")}`;
+  qa("[data-k]").forEach(b => b.onclick = () => { s.sort[+b.dataset.k] = +b.dataset.v; D.refresh(); });
+}
+
+function s5(D){ const s = D.st, L = s.lof;
+  if (!L.verb) { L.verb = Math.random() < .5 ? "smashed into" : "hit"; D.save(); }
+  const opts = ["“Did you see the broken bike light?”","“Was the cyclist speeding when he crashed into the car?”","“Tell me what you saw, starting from when you first noticed the bike.”","“The car ran the red light, didn’t it?”"];
+  const fbs = ["This presupposes a broken light. The witness may start to “remember” one.","“Speeding” and “crashed” are loaded words, like “smashed” in the study.","Correct. An open question lets the witness describe the event in their own words, without suggested details.","A question that supplies the answer pushes the witness toward agreeing."];
+  $("stage").innerHTML = `<h2>Memory rebuilds</h2>
+  <p class="lead">Imagine you just watched a short video of a traffic accident: two cars at an intersection, a collision, no one hurt.</p>
+  <svg viewBox="0 0 640 140" class="chart" role="img" aria-label="Simple drawing of two cars meeting at an intersection"><rect width="640" height="140" rx="14" fill="#F3F6FA"/><rect x="0" y="52" width="640" height="40" fill="#C9D3DE"/><rect x="290" y="0" width="60" height="140" fill="#C9D3DE"/><g transform="translate(200 58)"><rect width="86" height="28" rx="8" fill="#3878BC"/><circle cx="18" cy="30" r="7" fill="#1F1F1F"/><circle cx="68" cy="30" r="7" fill="#1F1F1F"/></g><g transform="translate(306 92) rotate(-90)"><rect width="70" height="28" rx="8" fill="#F28A26"/><circle cx="16" cy="30" r="7" fill="#1F1F1F"/><circle cx="54" cy="30" r="7" fill="#1F1F1F"/></g><path d="M288 60l8-10 2 12 10-6-4 12" fill="none" stroke="#B4461A" stroke-width="3" stroke-linejoin="round"/></svg>
+  ${!L.done ? `<div class="part"><h3>About how fast were the cars going when they <i>${L.verb}</i> each other?</h3>
+  <div class="speed" id="mph">${L.mph} mph</div><label for="sl" class="sr">Speed in miles per hour</label><input type="range" id="sl" min="10" max="60" step="1" value="${L.mph}">
+  <div class="row"><button class="btn primary" id="lock">Lock in my answer</button></div></div>` :
+  `<div class="part"><h3>You answered ${L.mph} mph. Here’s the catch.</h3>
+  <p style="font-size:15px">You saw the question with the verb <b>“${L.verb}”</b>. Other students saw a different verb. In a classic study, people watched films of car crashes and were asked this same question (Loftus & Palmer, 1974). Only the verb changed:</p>
+  <div class="tablewrap"><table><thead><tr><th>Verb in the question</th><th>Average speed estimate</th></tr></thead><tbody><tr><td>smashed</td><td>40.5 mph</td></tr><tr><td>collided</td><td>39.3 mph</td></tr><tr><td>bumped</td><td>38.1 mph</td></tr><tr><td>hit</td><td>34.0 mph</td></tr><tr><td>contacted</td><td>31.8 mph</td></tr></tbody></table></div>
+  <p style="font-size:15px">A week later, a second group was asked whether they had seen broken glass. There was none in the film. <b>32%</b> of people who got “smashed” said yes, compared with <b>14%</b> who got “hit”. The question didn’t just change their answer; it changed what they remembered.</p>
+  <div class="note info">Memory isn’t a recording. Each time you recall an event, you rebuild it, and information you get afterward can become part of the memory. This is the <b>misinformation effect</b>.</div></div>
+  <div class="part"><h3>Apply it</h3><p style="font-size:15px">You work for campus safety and need to interview a witness to a bike accident. Which question is least likely to change what they remember?</p>
+  <div class="opts">${opts.map((o, k) => `<button class="opt ${s.lofQ === k ? (k === 2 ? "ok" : "bad") : ""}" data-o="${k}" ${s.lofQ === 2 ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>
+  ${s.lofQ != null ? `<div class="note ${s.lofQ === 2 ? "" : "warn"}">${esc(fbs[s.lofQ])}</div>` : ""}</div>`}
+  ${D.nav("Next: Study like a psychologist")}`;
+  if ($("sl")) $("sl").oninput = e => { L.mph = +e.target.value; $("mph").textContent = L.mph + " mph"; };
+  if ($("lock")) $("lock").onclick = () => { L.done = true; D.refresh(); };
+  qa("[data-o]").forEach(b => b.onclick = () => { s.lofQ = +b.dataset.o; D.refresh(); });
+}
+
+function planText(p){
+  const picks = STRATS.filter(x => p.picks.includes(x.id)), d = p.days;
+  const sched = d <= 7 ? [1, 3, 5, 6] : d <= 10 ? [1, 3, 6, 8, 9] : [1, 3, 6, 9, 12, 13];
+  const act = picks.filter(x => x.act);
+  const lines = sched.map((day, k) => {
+    const last = k === sched.length - 1;
+    const what = last ? "Light review: one practice test, then sleep" : k === 0 ? "Learn: read once, then close the book and write what you remember" : "Practice: " + act.map(x => x.act).join("; ");
+    return `Day ${day} (${d - day} day${d - day === 1 ? "" : "s"} before): ${what} · 30–45 min`;
+  });
+  return `STUDY PLAN: ${p.course || "My course"} exam in ${d} days\n\n${lines.join("\n")}\n\nStrategies I chose: ${picks.map(x => `${x.n} (${EVL[x.ev].toLowerCase()})`).join(", ")}\nWhy: ${p.picks.includes("test") ? "Recalling information strengthens memory more than rereading it (Roediger & Karpicke, 2006). " : ""}${p.picks.includes("space") ? "Short sessions spread over days beat one long session (Cepeda et al., 2006)." : ""}\n\nAfter the exam (part 2): Which sessions did you actually do? What would you change?`;
+}
+function s6(D){ const s = D.st, p = s.plan;
+  const picks = STRATS.filter(x => p.picks.includes(x.id)), hasCore = p.picks.includes("test") && p.picks.includes("space"), onlyLow = picks.length && picks.every(x => x.ev === "low");
+  $("stage").innerHTML = `<h2>Study like a psychologist</h2>
+  <p class="lead">Use this week’s research on yourself. Pick a real exam coming up in another course and build a plan. This becomes part 1 of this week’s assignment.</p>
+  <div class="grid2"><div><label for="course" class="label">Course and exam</label><input type="text" id="course" value="${esc(p.course)}" style="margin-top:6px"></div>
+  <div><label for="days" class="label">The exam is in</label><select id="days" style="margin-top:6px">${[7,10,14].map(d => `<option value="${d}" ${p.days === d ? "selected" : ""}>${d} days</option>`).join("")}</select></div></div>
+  <div class="part"><h3>Which strategies will you use? Choose two or more.</h3>
+  <p class="hint" style="font-size:13.5px;color:var(--muted)">Ratings come from a review of hundreds of studies on ten common study techniques (Dunlosky et al., 2013).</p>
+  <div class="opts">${STRATS.map(x => `<button class="strat" data-s="${x.id}" aria-pressed="${p.picks.includes(x.id)}"><span class="ck" aria-hidden="true">${p.picks.includes(x.id) ? "✓" : ""}</span><span><b>${x.n}</b><span class="ev ${x.ev}">${EVL[x.ev]}</span><br><span style="font-size:13.5px;color:var(--muted)">${x.d}</span></span></button>`).join("")}</div>
+  ${picks.length >= 2 && !hasCore ? `<div class="note ${onlyLow ? "warn" : "amber"}">${onlyLow ? "These feel productive, but research rates them low. They make material look familiar without practicing recall." : "Good choices. Add"} ${!p.picks.includes("test") ? "<b>practice testing</b>" : ""}${!p.picks.includes("test") && !p.picks.includes("space") ? " and " : ""}${!p.picks.includes("space") ? "<b>distributed practice</b>" : ""}: they’re the two strategies rated high utility, and they’re what this week is about.</div>` : ""}
+  <div class="row"><button class="btn primary" id="make" ${picks.length >= 2 && hasCore ? "" : "disabled"}>Build my plan</button></div></div>
+  ${p.made ? `<div class="part"><h3>Your plan</h3><div class="out" id="plan">${esc(planText(p))}</div><div class="row"><button class="btn" id="copy">Copy the plan</button><span id="cs" role="status" style="font-size:13.5px;color:var(--muted)"></span></div>
+  <div class="note info"><b>Assignment, part 1 (due Sunday):</b> submit your plan and a short paragraph explaining why each strategy should work, using this week’s research. <b>Part 2</b> (after your exam): reflect on what you actually did. Both parts are graded on a rubric you can see in Canvas; there’s no penalty if your plan didn’t go perfectly.</div></div>` : ""}
+  ${D.nav("Next: Practice quiz")}`;
+  $("course").oninput = e => { p.course = e.target.value; D.save(); };
+  $("days").onchange = e => { p.days = +e.target.value; if (p.made) D.refresh(); else D.save(); };
+  qa("[data-s]").forEach(b => b.onclick = () => { const id = b.dataset.s; p.picks = p.picks.includes(id) ? p.picks.filter(x => x !== id) : [...p.picks, id]; D.refresh(); });
+  $("make").onclick = () => { p.made = true; D.refresh(); };
+  if ($("copy")) $("copy").onclick = () => copyText(planText(p), $("cs"));
+}
+
+function s7(D){ const s = D.st, n = Object.keys(s.quiz).length, right = QUIZ.filter((q, k) => s.quiz[k] === q.a).length;
+  $("stage").innerHTML = `<h2>Practice quiz</h2>
+  <p class="lead">Five questions like the ones on Friday’s quiz. Every question asks you to apply an idea to a new situation. Answer from memory first: that’s retrieval practice.</p>
+  ${QUIZ.map((q, k) => { const a = s.quiz[k]; return `<div class="part"><span class="qnum">Question ${k + 1} of ${QUIZ.length}</span><p style="font-size:15.5px">${esc(q.q)}</p>
+  <div class="opts">${q.o.map((o, j) => `<button class="opt ${a === j ? (j === q.a ? "ok" : "bad") : a != null && j === q.a ? "ok" : ""}" data-q="${k}" data-j="${j}" ${a != null ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>
+  ${a != null ? `<div class="note ${a === q.a ? "" : "warn"}">${esc(q.fb[a])}${a === q.a ? "" : " " + esc(q.fb[q.a])}</div>` : ""}</div>`; }).join("")}
+  ${n === QUIZ.length ? `<div class="note info">You got <b>${right} of ${QUIZ.length}</b> on the first try. ${right >= 4 ? "You’re ready for Friday." : "Before Friday, revisit the lessons for the questions you missed, then close the module and explain each idea out loud."}</div>` : ""}
+  ${D.nav("Next: Wrap up")}`;
+  qa("[data-q]").forEach(b => b.onclick = () => { s.quiz[+b.dataset.q] = +b.dataset.j; D.refresh(); });
+}
+
+function s8(D){ const s = D.st, done = D.done(8);
+  $("stage").innerHTML = `<h2>Look back and look ahead</h2>
+  <p class="lead">Remember the three statements from the start of the week? Answer them again, then see the answers.</p>
+  <div class="opts">${PRE.map((p, k) => { const a = s.post[k]; return `<div class="tf" style="grid-template-columns:minmax(0,1fr)"><span>${esc(p.t)}</span><span class="btns2"><button class="chip2" data-k="${k}" data-v="1" aria-pressed="${a === true}">True</button><button class="chip2" data-k="${k}" data-v="0" aria-pressed="${a === false}">False</button></span>
+  ${done ? `<div class="note ${a === p.a ? "" : "warn"}"><b>${p.a ? "True" : "False"}.</b> ${esc(p.fb)} <span style="color:var(--muted)">Start of week: ${s.pre[k] ? "True" : "False"} · Now: ${a ? "True" : "False"}</span></div>` : ""}</div>`; }).join("")}</div>
+  <div class="part"><h3>How confident are you now?</h3><p style="font-size:15px">“I can explain why I forget things I studied.”</p>
+  <div class="row" role="group" aria-label="Confidence from 1 to 5">${[1,2,3,4,5].map(n => `<button class="scale" data-c="${n}" aria-pressed="${s.postConf === n}">${n}</button>`).join("")}${done ? `<span style="font-size:14px">Start of week: <b>${s.preConf}</b> · Now: <b>${s.postConf}</b></span>` : ""}</div></div>
+  <div class="part"><h3>Discussion: what did your memory do?</h3>
+  <div class="doc"><h4>Initial post (by Wednesday)</h4><p>Share your experiment numbers: how many of the first 3, middle 6 and last 3 words you recalled, and whether you ran the delayed version. Did your results show primacy and recency? Use the terms from this week to explain why or why not.</p><h4>Replies (by Sunday)</h4><p>Reply to two classmates whose results looked different from yours. Suggest one reason for the difference, such as how they rehearsed, a distraction, or how one short list varies by chance.</p></div></div>
+  <div class="part"><h3>What’s still muddy? (optional, anonymous to classmates)</h3><label for="mud" class="sr">What is still unclear</label><textarea id="mud" placeholder="One thing from this week I’m still unsure about…">${esc(s.muddy)}</textarea><p class="hint" style="font-size:13.5px;color:var(--muted)">Dr. Ortiz reads these and answers the most common ones in Monday’s announcement video.</p></div>
+  <div class="note info"><b>Coming back later:</b> two memory questions will appear again in the Week 8 quiz. Spacing them out helps you keep what you learned this week.</div>
+  ${done ? `<div class="row"><button class="btn" id="reset">Start the week over</button></div>` : ""}
+  ${D.nav("")}`;
+  qa("[data-k]").forEach(b => b.onclick = () => { s.post[+b.dataset.k] = b.dataset.v === "1"; D.refresh(); });
+  qa("[data-c]").forEach(b => b.onclick = () => { s.postConf = +b.dataset.c; D.refresh(); });
+  $("mud").oninput = e => { s.muddy = e.target.value; D.save(); };
+  if ($("reset")) $("reset").onclick = () => D.reset();
+}
+const baseRender = D.render; D.render = () => { clearInterval(timer); baseRender(); };
+D.render();
+</script>
+</body>
+</html>

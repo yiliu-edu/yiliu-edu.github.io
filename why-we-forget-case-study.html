@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why We Forget · Yi Liu</title>
+<meta name="description" content="Case study: Why We Forget, one week of an online Introduction to Psychology course redesigned with the instructor, with a memory experiment, a study plan assignment, a Canvas module and a Quality Matters self-review. Designed and built by Yi Liu.">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<meta property="og:title" content="Why We Forget · Yi Liu">
+<meta property="og:description" content="Case study: Why We Forget, one week of an online Introduction to Psychology course redesigned with the instructor, with a memory experiment, a study plan assignment, a Canvas module and a Quality Matters self-review. Designed and built by Yi Liu.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Bowlby+One&family=Montserrat:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css?v=17">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="site" href="index.html"><svg aria-hidden="true" viewBox="4 6 58 52"><g>
+  <!-- fox, emoji-style -->
+  <path d="M13.5 29 L15.6 12.6 C15.8 11.4 16.8 11 17.7 11.8 L26.5 20.5 Z" fill="#F07F1F"/>
+  <path d="M36.5 29 L34.4 12.6 C34.2 11.4 33.2 11 32.3 11.8 L23.5 20.5 Z" fill="#F07F1F"/>
+  <path d="M16.6 24.5 L17.6 15.2 L22.8 20.3 Z" fill="#C8601A"/>
+  <path d="M33.4 24.5 L32.4 15.2 L27.2 20.3 Z" fill="#C8601A"/>
+  <path d="M25 18.2 C32.2 18.2 37 22.4 37.6 28.2 L41 33.6 C37 34.6 33.6 39.4 25 41 C16.4 39.4 13 34.6 9 33.6 L12.4 28.2 C13 22.4 17.8 18.2 25 18.2 Z" fill="#F28A26"/>
+  <path d="M9 33.6 C13.2 31.4 18.6 31.2 21.8 33 C23 35.2 23.9 36.2 25 36.2 C26.1 36.2 27 35.2 28.2 33 C31.4 31.2 36.8 31.4 41 33.6 C37 34.8 33.6 39.4 25 41 C16.4 39.4 13 34.8 9 33.6 Z" fill="#FFFFFF"/>
+  <ellipse cx="20.4" cy="28.3" rx="1.9" ry="2.3" fill="#1C2B44"/><ellipse cx="29.6" cy="28.3" rx="1.9" ry="2.3" fill="#1C2B44"/>
+  <circle cx="21" cy="27.5" r="0.65" fill="#FFFFFF"/><circle cx="30.2" cy="27.5" r="0.65" fill="#FFFFFF"/>
+  <path d="M23.1 35 C23.1 34.1 26.9 34.1 26.9 35 C26.9 36 25.8 37 25 37 C24.2 37 23.1 36 23.1 35 Z" fill="#1C2B44"/>
+  <!-- learning path: nodes rising to a star -->
+  <path d="M41.5 29 L46.5 22.5 L51.5 24.5 L56 16" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 2.6" fill="none"/>
+  <circle cx="41.5" cy="29" r="1.9" fill="#FFFFFF"/>
+  <circle cx="46.5" cy="22.5" r="1.9" fill="#FFFFFF"/>
+  <circle cx="51.5" cy="24.5" r="1.9" fill="#FFFFFF"/>
+  <path d="M56.5 9.6 L58 12.9 L61.5 13.3 L58.9 15.7 L59.6 19.2 L56.5 17.4 L53.4 19.2 L54.1 15.7 L51.5 13.3 L55 12.9 Z" fill="#FF9F2E"/>
+  <!-- book -->
+  <path d="M6 42 C14 39.5 23 39.5 32 43.5 C41 39.5 50 39.5 58 42 V55 C50 52.5 41 52.5 32 56.5 C23 52.5 14 52.5 6 55 Z" fill="#FFFFFF"/>
+  <path d="M32 43.5 V56.5" stroke="#3878BC" stroke-width="1.6"/>
+  <path d="M10.2 45.6 L11.7 47.1 L14.4 44" stroke="#1C4587" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M16.5 45.9 C20 45.3 23.5 45.5 27.5 46.6" stroke="#9FC1E6" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+  <path d="M10.2 49.6 L11.7 51.1 L14.4 48" stroke="#1C4587" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M16.5 49.9 C20 49.3 23.5 49.5 27.5 50.6" stroke="#9FC1E6" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+  <!-- tangerine sitting on the right page -->
+  <ellipse cx="46" cy="47.3" rx="6" ry="1.3" fill="#9FC1E6" opacity=".7"/>
+  <circle cx="46" cy="41.5" r="6.4" fill="#FF9F2E"/>
+  <circle cx="43.9" cy="39.4" r="1.6" fill="#FFC77A"/>
+  <path d="M46 35.3 C47.4 32.3 50.6 31.4 52.9 32.4 C51.5 35 48.7 35.9 46 35.3 Z" fill="#FFFFFF"/>
+  <path d="M46 35.5 L45.5 33.2" stroke="#1C4587" stroke-width="1.1" stroke-linecap="round"/>
+</g>
+</svg><span>Yi Liu</span></a>
+    <button class="search-btn" id="search-btn" aria-expanded="false" aria-controls="searchpanel" aria-label="Search this site"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <nav class="links" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <div class="dd cur"><a href="work.html">Portfolio <span aria-hidden="true">▾</span></a><div class="panel"><a href="workplace-learning.html">Workplace Learning</a><a href="higher-education.html">Higher Education</a><a href="educator-development.html">Educator Development</a><a href="content-systems.html">Content Systems</a></div></div>
+      <a href="approach.html">Approach</a>
+      <a href="about.html">About Me</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="searchpanel" id="searchpanel" hidden>
+    <div class="wrap">
+      <label for="q" class="sr">Search this site</label>
+      <input id="q" type="search" placeholder="Search projects, skills, frameworks…" autocomplete="off">
+      <ul id="results" aria-live="polite"></ul>
+    </div>
+  </div>
+</header>
+<main>
+<div class="ptitle wrap">
+  <p style="margin:0 0 6px"><a href="higher-education.html" style="color:var(--blue);text-decoration:none">← Higher Education</a></p>
+  <h1>Why We Forget</h1>
+  <p class="measure">Case study: one week of an online Introduction to Psychology course, redesigned with the instructor. Students run a memory experiment on themselves, learn why memory fails, and use the research to plan their studying for another course.</p>
+  <div class="btns" style="justify-content:center;margin-top:16px"><a class="btn primary" href="demos/why-we-forget.html#full">Try the module</a><a class="btn" href="#demo">Play it on this page</a><a class="btn" href="#map">See the course map</a></div>
+</div>
+<div class="wrap"><hr class="rule"></div>
+<section class="wrap prose" style="padding-top:0">
+  <div class="two">
+    <h2>The problem</h2>
+    <div class="prose">
+      <p class="measure">Dr. Lena Ortiz teaches the online section of PSYC 101 at Lakeview University, a fictional public university. Week 6, on memory, was a 75-minute recording of her classroom lecture, a publisher PDF and a one-attempt quiz of 20 recall questions. Students did fine on definitions and missed nearly every question that described a new situation, and the week brought more “I studied but still failed” emails than any other.</p>
+      <p class="measure">Most students take PSYC 101 to meet a general education requirement. Many work, study on their phones between shifts, and are the first in their family at college. Most have never been taught how to study, so they reread and highlight: the two strategies this very week shows don’t work well.</p>
+      <p class="measure">That made Week 6 a good place to start a course redesign. If students learned memory science by using it, they’d leave with something they could use in every other course.</p>
+    </div>
+  </div>
+  <div class="two">
+    <h2>Goal and action map</h2>
+    <div class="prose">
+      <p class="measure"><b>Goal:</b> Students can explain why memory fails and use retrieval practice and spacing when they study, in this course and others. Week 6 quiz averages rise by 10 points over the previous term, and 80% of students submit a study plan.</p>
+      <div class="amap">
+        <div><span class="lbl">Goal</span><p>Understand memory and study in ways that work</p></div>
+        <div><span class="lbl">What students must do</span><ul><li>Explain a memory effect from data</li><li>Recognize why something was forgotten</li><li>Question how a memory was shaped</li><li>Plan studying with retrieval and spacing</li></ul></div>
+        <div><span class="lbl">Practice in the module</span><ul><li>Free-recall experiment on themselves</li><li>Sort everyday forgetting</li><li>Mini replication of a classic study</li><li>Study plan builder with evidence ratings</li></ul></div>
+        <div><span class="lbl">Minimum information</span><ul><li>Three memory stores</li><li>Three reasons we forget</li><li>Memory is rebuilt at recall</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="two" id="map">
+    <h2>Objectives and alignment</h2>
+    <div class="prose">
+      <p class="measure">Planned backward from the course learning outcomes. Each module objective has an activity that practices it and an assessment at the same level of thinking.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>#</th><th>Module objective</th><th>Bloom</th><th>Practice</th><th>Assessment</th></tr></thead>
+        <tbody>
+        <tr><td>6.1</td><td>Describe how information moves through sensory, working and long-term memory</td><td>Understand</td><td>Microlecture and “which store?” check</td><td>Quiz items from a bank of 6</td></tr>
+        <tr><td>6.2</td><td>Explain the serial position effect using data from your own recall</td><td>Analyze</td><td>Free-recall experiment with a prediction</td><td>Discussion post (rubric)</td></tr>
+        <tr><td>6.3</td><td>Classify everyday forgetting as encoding failure, interference or retrieval failure</td><td>Apply</td><td>Sort four everyday moments</td><td>Quiz items from a bank of 8</td></tr>
+        <tr><td>6.4</td><td>Explain how the wording of a question can change what an eyewitness remembers</td><td>Apply</td><td>Mini replication of Loftus and Palmer; campus safety interview question</td><td>Quiz items from a bank of 5</td></tr>
+        <tr><td>6.5</td><td>Design a study plan for another course that uses retrieval practice and spacing, and justify it with research</td><td>Create</td><td>Study plan builder</td><td>Assignment, two parts (rubric)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="files"><a class="file" href="kit/psych-online/course-map.md"><b>course-map.md</b><span>Learners, outcomes, alignment, module structure, what changed</span></a></div>
+    </div>
+  </div>
+  <div class="two">
+    <h2>Working with the faculty partner</h2>
+    <div class="prose">
+      <p class="measure">The instructor owns the content and the course; I own the process, the structure and the build. Over eight weeks we went from a kickoff meeting to an alignment map she signed off, a prototype tested with two students, recorded microlectures, a Canvas build and a quality review.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Question</th><th>Where we started</th><th>What we agreed</th></tr></thead>
+        <tbody>
+        <tr><td>Keep the 75-minute lecture?</td><td>Yes, it’s complete</td><td>Three new 6–7 minute videos; the full lecture stays as an optional resource</td></tr>
+        <tr><td>Add a discussion?</td><td>Worried about grading time</td><td>One discussion with a three-row rubric; replies graded for completion</td></tr>
+        <tr><td>Change the quiz?</td><td>Keep 20 recall questions</td><td>Application questions from banks, two attempts; she wrote half the items and revised the rest</td></tr>
+        <tr><td>Add an assignment?</td><td>Too much grading</td><td>A four-row rubric with a feedback bank</td></tr>
+        </tbody>
+      </table></div>
+      <p class="measure">The most useful conversations started from her data. Last term’s quiz showed students knew the definitions but couldn’t apply them, which made the case for application questions better than any framework could.</p>
+      <div class="files"><a class="file" href="kit/psych-online/faculty-partnership.md"><b>faculty-partnership.md</b><span>Roles, 8-week timeline, kickoff questions, decisions</span></a></div>
+    </div>
+  </div>
+  <div class="two">
+    <h2>Design decisions</h2>
+    <div class="decisions">
+      <div class="decision"><h3>Learn memory by using it</h3><p>The week opens with a free-recall experiment on the student’s own memory. Their results become the data they explain in the discussion.</p></div>
+      <div class="decision"><h3>Three short videos, not one long one</h3><p>Each microlecture covers one idea in 6–7 minutes, with a transcript and a check right after (Mayer’s segmenting principle).</p></div>
+      <div class="decision"><h3>Questions at the level of the objective</h3><p>Objectives ask students to apply and explain, so quiz items describe new situations instead of asking for definitions. A practice quiz comes first.</p></div>
+      <div class="decision"><h3>A real plan for a real exam</h3><p>The assignment asks students to plan studying for another course, which matters to students who aren’t psychology majors. Part 2 is a reflection after the exam.</p></div>
+      <div class="decision"><h3>Workload on the first page</h3><p>The overview lists every task, how long it takes and when it’s due, with office hours and tutoring. The textbook is a free OpenStax chapter.</p></div>
+      <div class="decision"><h3>Come back to it later</h3><p>Warm-up statements return at the end of the week, and two memory questions return in the Week 8 quiz: spacing, built into the course itself.</p></div>
+    </div>
+  </div>
+</section>
+<section class="wrap" id="demo" aria-labelledby="demo-h" style="padding-top:8px">
+  <div class="sechead">
+    <h2 id="demo-h">Try the module yourself</h2>
+    <p class="muted measure">You play a PSYC 101 student: make a prediction, run the memory experiment, work through three short lessons, build a study plan and take the practice quiz. Progress is saved in your browser.</p>
+  </div>
+  <div class="demo">
+    <div class="bar2"><span>Why We Forget · PSYC 101 Week 6</span><a href="demos/why-we-forget.html#full">Open full screen ↗</a></div>
+    <iframe src="demos/why-we-forget.html" title="Why We Forget · PSYC 101 Week 6 module"></iframe>
+  </div>
+</section>
+<section class="wrap prose" aria-labelledby="coi-h">
+  <div class="two">
+    <h2 id="coi-h">Community of Inquiry</h2>
+    <div class="prose">
+      <p class="measure">Online students need more than content. The Community of Inquiry framework (Garrison, Anderson &amp; Archer, 2000) names three kinds of presence a good online course builds.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Presence</th><th>What it means</th><th>Where it shows up this week</th></tr></thead>
+        <tbody>
+        <tr><td>Teaching presence</td><td>The instructor designs, guides and responds</td><td>Welcome note, microlectures in her voice, muddiest-point answers in Monday’s video, feedback on the study plan</td></tr>
+        <tr><td>Social presence</td><td>Students feel they’re learning with real people</td><td>Discussion where students compare their own experiment results</td></tr>
+        <tr><td>Cognitive presence</td><td>Students build understanding through inquiry</td><td>Predict, run the experiment, explain the result, apply it to their own studying</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="two">
+    <h2>Quality and accessibility</h2>
+    <div class="prose">
+      <p class="measure">I reviewed the module against the eight General Standards of the Quality Matters Higher Education Rubric and against WCAG 2.1 AA. This is an informal self-review, not an official QM review.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Area</th><th>What’s in place</th></tr></thead>
+        <tbody>
+        <tr><td>Overview and objectives</td><td>What to do first, workload, due dates, help; five measurable objectives linked to course outcomes</td></tr>
+        <tr><td>Assessment</td><td>Rubrics visible before submission; practice before the graded quiz; two attempts</td></tr>
+        <tr><td>Materials and technology</td><td>Free textbook; Canvas-native tools plus one interactive; works at phone width</td></tr>
+        <tr><td>Accessibility</td><td>Transcripts, alt text, heading structure, contrast of 4.5:1 or higher, keyboard access, a table version of the chart</td></tr>
+        <tr><td>Universal Design for Learning</td><td>Video, transcript and diagram for each idea; a non-timed option for the experiment; students choose the course for their study plan</td></tr>
+        </tbody>
+      </table></div>
+      <div class="files">
+        <a class="file" href="kit/psych-online/qm-self-review.md"><b>qm-self-review.md</b><span>Eight General Standards, status and follow-ups</span></a>
+        <a class="file" href="kit/psych-online/accessibility-checklist.md"><b>accessibility-checklist.md</b><span>WCAG 2.1 AA and UDL checks</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="two">
+    <h2>The assignment, in TILT format</h2>
+    <div class="prose">
+      <p class="measure">The study plan assignment follows the Transparency in Learning and Teaching format: it states the purpose, the task and the criteria up front, with an example. Making assignments transparent this way has been linked to better outcomes for first-generation and underserved students (Winkelmes et al., 2016).</p>
+      <div class="files"><a class="file" href="kit/psych-online/study-plan-assignment.md"><b>study-plan-assignment.md</b><span>Purpose, task, rubric, example, feedback bank</span></a></div>
+    </div>
+  </div>
+</section>
+<section class="wrap prose" aria-labelledby="lms-h">
+  <div class="two">
+    <h2 id="lms-h">LMS-ready: Canvas module</h2>
+    <div class="prose">
+      <div class="tablewrap"><table><thead><tr><th style="width:32%">What the LMS receives</th><th>Details</th></tr></thead><tbody>
+      <tr><td>Week 6 · Why We Forget</td><td>One module, 11 items in order: overview, OpenStax reading, link to the interactive, three lesson pages, discussion, practice quiz, Week 6 quiz, study plan, wrap-up</td></tr>
+      <tr><td>Quizzes</td><td>Practice quiz with unlimited attempts; graded quiz with 5 sample application items (the full course draws 10 from banks)</td></tr>
+      <tr><td>Set up after import</td><td>Study plan as a graded assignment with its rubric, quiz settings and banks, discussion rubric, module requirements, Week 8 spaced items</td></tr>
+      </tbody></table></div>
+      <div class="files">
+        <a class="file" href="kit/lms/psych101-week6-canvas.imscc"><b>psych101-week6-canvas.imscc</b><span>IMS Common Cartridge 1.1 for Canvas import</span></a>
+        <a class="file" href="kit/lms/canvas-import-guide.md"><b>canvas-import-guide.md</b><span>Import steps and set-up after import</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="two">
+    <h2>How I use AI to build it</h2>
+    <div class="prose">
+      <p class="measure">AI speeds up drafting; the instructor and I decide what’s accurate and right for her students.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>#</th><th>Step</th><th>AI does</th><th>A person checks the output</th></tr></thead>
+        <tbody>
+        <tr><td>1</td><td>Quiz items</td><td>Drafted application scenarios and plausible wrong answers</td><td>Checked each item against its objective and the textbook; the instructor rewrote items</td></tr>
+        <tr><td>2</td><td>Microlecture scripts</td><td>Turned the lecture outline into short scripts</td><td>Checked every research claim against the original study</td></tr>
+        <tr><td>3</td><td>Student-facing text</td><td>Suggested plain-language wording</td><td>Read it as a first-year student would; cut jargon</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="two">
+    <h2>Evaluation plan (Kirkpatrick)</h2>
+    <div class="prose">
+      <div class="tablewrap"><table>
+        <thead><tr><th>#</th><th>Level</th><th>Measure</th><th>How and when</th></tr></thead>
+        <tbody>
+        <tr><td>1</td><td>Reaction</td><td>Two questions in the wrap-up; confidence before and after</td><td>End of Week 6</td></tr>
+        <tr><td>2</td><td>Learning</td><td>Week 6 quiz scores by objective; discussion and study plan rubric scores</td><td>Week 6, compared with the previous term</td></tr>
+        <tr><td>3</td><td>Behavior</td><td>Study plan part 2: which strategies students actually used</td><td>Week 9</td></tr>
+        <tr><td>4</td><td>Results</td><td>Week 8 spaced items; course pass rate and withdrawals in the online section</td><td>End of term, compared with the previous term</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted" style="font-size:14px">Targets and measures describe a plan for a real course. This is a concept project built for a fictional university, so it has no outcome data yet.</p>
+    </div>
+  </div>
+  <div class="two">
+    <h2>Framework check</h2>
+    <div class="prose">
+      <div class="tablewrap"><table>
+        <thead><tr><th>Framework</th><th>How it shows up</th><th>What I’d test next</th></tr></thead>
+        <tbody>
+        <tr><td>Backward design and Bloom’s taxonomy</td><td>Each objective has practice and an assessment at the same level</td><td>Item analysis after the first term: which items don’t separate students who know the material</td></tr>
+        <tr><td>Quality Matters</td><td>Self-review against all eight General Standards</td><td>A full course review by certified QM reviewers</td></tr>
+        <tr><td>Community of Inquiry</td><td>Teaching, social and cognitive presence planned</td><td>Whether students reply to each other’s data or just post</td></tr>
+        <tr><td>Universal Design for Learning</td><td>Multiple formats, a non-timed option, student choice</td><td>Screen reader testing with accessibility services</td></tr>
+        <tr><td>Retrieval practice and spacing</td><td>Warm-up, checks after each lesson, practice quiz, Week 8 return</td><td>Week 8 scores on memory items compared with other spaced topics</td></tr>
+        <tr><td>Mayer’s multimedia principles</td><td>Segmenting, signaling in the diagram, transcripts</td><td>Video analytics: do students finish the 6–7 minute videos?</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="two">
+    <h2>Research behind the module</h2>
+    <div class="prose">
+      <ul class="measure" style="font-size:15px">
+        <li>Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., &amp; Rohrer, D. (2006). Distributed practice in verbal recall tasks. <i>Psychological Bulletin, 132</i>(3), 354–380.</li>
+        <li>Cowan, N. (2001). The magical number 4 in short-term memory. <i>Behavioral and Brain Sciences, 24</i>(1), 87–114.</li>
+        <li>Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., &amp; Willingham, D. T. (2013). Improving students’ learning with effective learning techniques. <i>Psychological Science in the Public Interest, 14</i>(1), 4–58.</li>
+        <li>Garrison, D. R., Anderson, T., &amp; Archer, W. (2000). Critical inquiry in a text-based environment. <i>The Internet and Higher Education, 2</i>(2–3), 87–105.</li>
+        <li>Glanzer, M., &amp; Cunitz, A. R. (1966). Two storage mechanisms in free recall. <i>Journal of Verbal Learning and Verbal Behavior, 5</i>(4), 351–360.</li>
+        <li>Loftus, E. F., &amp; Palmer, J. C. (1974). Reconstruction of automobile destruction. <i>Journal of Verbal Learning and Verbal Behavior, 13</i>(5), 585–589.</li>
+        <li>Murdock, B. B. (1962). The serial position effect of free recall. <i>Journal of Experimental Psychology, 64</i>(5), 482–488.</li>
+        <li>Roediger, H. L., &amp; Karpicke, J. D. (2006). Test-enhanced learning. <i>Psychological Science, 17</i>(3), 249–255.</li>
+        <li>Tulving, E., &amp; Thomson, D. M. (1973). Encoding specificity and retrieval processes in episodic memory. <i>Psychological Review, 80</i>(5), 352–373.</li>
+        <li>Winkelmes, M., Bernacki, M., Butler, J., Zochowski, M., Golanics, J., &amp; Weavil, K. H. (2016). A teaching intervention that increases underserved college students’ success. <i>Peer Review, 18</i>(1/2), 31–36.</li>
+        <li>OpenStax. <i>Psychology 2e</i>, Chapter 8: Memory. Openly licensed textbook.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="nextcase">
+    <a class="btn" href="higher-education.html">← Higher Education</a>
+    <a class="btn primary" href="ai-in-your-course-case-study.html">Next: AI in Your Course</a>
+  </div>
+</section>
+  <div class="collab">
+    <h2>Let’s Collaborate!</h2>
+    <div class="icons"><a class="icon" href="https://www.linkedin.com/in/louisely1003/" target="_blank" rel="noopener" aria-label="Yi Liu on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="9.5" width="3.2" height="10" fill="#fff"/><circle cx="6.1" cy="6.2" r="1.9" fill="#fff"/><path d="M10 9.5h3v1.5c.6-1 1.8-1.8 3.4-1.8 2.6 0 3.6 1.6 3.6 4.4v5.9h-3.2v-5.3c0-1.4-.4-2.3-1.6-2.3-1.3 0-2 .9-2 2.4v5.2H10z" fill="#fff"/></svg></a><a class="icon" href="mailto:eloisely1003@gmail.com" aria-label="Email Yi Liu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div>
+    <p class="muted" style="font-size:14px">eloisely1003@gmail.com</p>
+  </div>
+</main>
+<footer><div class="wrap"><span>© 2026 Yi Liu. Lakeview University, PSYC 101 and Dr. Lena Ortiz are fictional, created for this portfolio.</span><span><a href="contact.html">Contact</a></span></div></footer>
+<script>
+(function(){var b=document.getElementById("menu-btn"),n=document.getElementById("nav");
+b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});})();
+</script>
+<script src="js/search.js?v=38" defer></script>
+</body>
+</html>

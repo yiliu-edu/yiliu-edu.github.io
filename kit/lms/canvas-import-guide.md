@@ -14,3 +14,17 @@ Instructure no longer registers new Free-for-Teacher accounts, so use a sandbox 
 6. Use Student View to walk through the course once, then check New Analytics or the quiz statistics.
 
 What to say in an interview: “I built the course as a Common Cartridge, imported it into Canvas, and set up module requirements, quiz settings and a discussion rubric.”
+
+
+## PSYC 101 Week 6: Why We Forget (`psych101-week6-canvas.imscc`)
+
+Import it the same way (steps 1–2 above) into a separate sandbox course. One module, **Week 6 · Why We Forget**, should appear with 11 items. Then set up what the cartridge can’t carry:
+
+- **Study plan assignment:** the cartridge brings it in as a page. Create a Canvas assignment (15 points, online text entry or file upload, due Sunday), paste in the page content, attach a 4-row rubric (spacing 4, retrieval 4, evidence 5, clarity 2), and remove the page from the module.
+- **Quizzes:** set the practice quiz to ungraded with unlimited attempts. Set the Week 6 quiz to 20 points, 2 attempts, keep the highest score, and draw 10 items from question banks by objective (the cartridge has 5 sample items).
+- **Discussion:** make it graded (10 points), require an initial post before students see replies, and attach a 3-row rubric.
+- **Experiment link:** set the interactive to open in a new tab. In a real course, add it as a completion item or connect it through LTI.
+- **Module requirements:** students must view the overview page first; the graded quiz unlocks after the practice quiz is submitted.
+- **Spaced retrieval:** add two Week 6 items to the Week 8 quiz bank.
+
+Walk through the module in Student View on a phone and on a laptop, and screenshot the module page, the quiz settings and both rubrics.
