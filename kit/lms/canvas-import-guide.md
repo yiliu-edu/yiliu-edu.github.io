@@ -28,3 +28,17 @@ Import it the same way (steps 1–2 above) into a separate sandbox course. One m
 - **Spaced retrieval:** add two Week 6 items to the Week 8 quiz bank.
 
 Walk through the module in Student View on a phone and on a laptop, and screenshot the module page, the quiz settings and both rubrics.
+
+
+## BUS 210 Week 11: Price It Right (`bus210-week11-canvas.imscc`)
+
+Import it the same way (steps 1–2 above) into a separate sandbox course. One module, **Week 11 · Pricing with Market Power**, should appear with 11 items. Then set up what the cartridge can’t carry:
+
+- **Decision memo:** the cartridge brings it in as a page. Create a Canvas assignment (15 points, file upload, due Friday), paste in the page content, attach a 4-row rubric (recommendation 3, evidence 5, profit and fairness 4, test plan 3), and remove the page from the module.
+- **Quizzes:** set the practice quiz to ungraded with unlimited attempts. Set the Week 11 quiz to 10 points, 2 attempts, keep the highest score, and draw 10 items from question banks by objective (the cartridge has 5 sample items).
+- **Muddiest point:** the cartridge brings it in as a discussion. Leave it ungraded, or replace it with an anonymous ungraded survey due Monday 9 pm.
+- **Role briefs:** set the Thursday board meeting page to unlock Wednesday 9 am; send each team its role brief by Canvas group message.
+- **Interactive link:** set it to open in a new tab. In a real course, add it as a completion item or connect it through LTI.
+- **Spaced retrieval:** add elasticity and MR = MC items to the Week 13 review quiz bank.
+
+Walk through the module in Student View on a phone and on a laptop, and screenshot the module page, the quiz settings and the memo rubric.

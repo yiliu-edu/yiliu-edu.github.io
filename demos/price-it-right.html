@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price It Right · BUS 210 Week 11</title>
+<meta name="author" content="Yi Liu">
+<meta name="description" content="Week 11 pre-class module for an undergraduate Microeconomics for Managers course: students act as a pricing analyst for a cable car company, read elasticity from price tests, find the profit-maximizing price, design a two-tier price and write a decision memo. Designed and developed by Yi Liu, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700;800&family=Montserrat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="demo-base.css?v=1">
+<style>
+.brief{border:1px solid var(--line);border-radius:14px;background:#FCFDFF;padding:16px 18px;font-size:15px;display:flex;flex-direction:column;gap:8px}
+.brief .hd{font:600 12.5px/1.5 var(--sans);color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px}
+.brief .hd b{color:var(--ink)}
+.olist{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.olist li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;font-size:15px}
+.olist .id{font:700 12px var(--sans);color:var(--blue);padding-top:3px}
+.tf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.tf .btns2{display:flex;gap:6px}
+.chip2{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font:600 13px var(--sans);color:var(--ink)}
+.chip2[aria-pressed="true"]{background:var(--bar);border-color:var(--bar);color:#fff}
+.chip2:disabled{cursor:default}
+.scale{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;color:var(--ink)}
+.scale[aria-pressed="true"]{background:var(--bar);color:#fff;border-color:var(--bar)}
+textarea,input[type=text],select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+input.num{width:110px;font-variant-numeric:tabular-nums}
+.chart{width:100%;max-width:660px;height:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font:600 12.5px var(--sans);color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.script{border:1px solid var(--line);border-radius:12px;background:#FCFDFF}
+.script summary{cursor:pointer;padding:10px 14px;font:600 14px var(--sans);color:var(--navy)}
+.script div{padding:0 14px 12px;font-size:15px}
+.formula{font:600 15px/1.7 var(--sans);background:var(--soft);border-radius:12px;padding:12px 14px;color:var(--navy);overflow-x:auto}
+.formula small{display:block;font:400 13.5px/1.5 var(--serif);color:var(--muted)}
+.work{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px;font-variant-numeric:tabular-nums}
+.work span:nth-child(odd){font:600 13px var(--sans);color:var(--muted);padding-top:2px}
+.calc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.calc.ok{border-color:var(--good)}
+.calc label{font-size:15px;flex:1 1 240px}
+.big{font:800 30px var(--sans);color:var(--navy);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--bar)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--soft);border-radius:12px;padding:10px 12px}
+.stat span{display:block;font:600 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.stat b{font:800 20px var(--sans);color:var(--navy);font-variant-numeric:tabular-nums}
+.stat.hi{background:var(--tint);box-shadow:inset 0 0 0 2px var(--bar)}
+.margin{font-size:14.5px;border:1px dashed var(--bar);border-radius:12px;padding:10px 12px;background:#FCFDFF}
+.seg{border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.seg h4{font-size:16px;color:var(--navy)}
+.sortrow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.sortrow.ok{border-color:var(--good)}
+.cats{display:flex;gap:6px;flex-wrap:wrap}
+.ann{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.ann .k{font:700 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ann q{font:700 17px/1.35 var(--serif);color:var(--navy);quotes:none}
+.duetable td:first-child{white-space:nowrap;font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.best td{background:var(--tint);font-weight:700}
+.pick[aria-pressed="true"] b{color:var(--navy)}
+@media (max-width:880px){.path .pd{flex:none}}
+</style>
+</head>
+<body>
+<div id="pf-back" hidden style="position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;gap:6px;font-family:Bitter,Georgia,serif;font-size:14px;font-weight:700">
+<a href="../price-it-right-case-study.html" style="background:#3878BC;color:#FFFFFF;text-decoration:none;border-radius:99px;padding:9px 16px;box-shadow:0 6px 18px rgba(28,69,135,.3)">← Back to case study</a>
+<a href="../index.html" style="background:#FFFFFF;color:#1C4587;text-decoration:none;border-radius:99px;padding:9px 16px;border:1.5px solid #1C4587;box-shadow:0 6px 18px rgba(28,69,135,.15)">Portfolio home</a></div>
+<script>(function(){var b=document.getElementById("pf-back");function f(){if(location.hash==="#full"){b.hidden=false;b.style.display="flex"}else{b.hidden=true;b.style.display="none"}}f();addEventListener("hashchange",f)})();</script>
+<header class="top"><div class="in">
+  <div class="k">BUS 210 · Microeconomics for Managers · Week 11 pre-class module</div><h1>Price It Right: Pricing with Market Power</h1>
+  <p>You’re the new pricing analyst at Kestrel Peak Cable Car. Read the market from price tests, find the most profitable price, design a fair two-tier price and defend it in a memo.</p>
+</div></header>
+<div class="wrap">
+  <aside>
+    <div class="card"><div class="label">Week 11 module</div><nav class="path" id="path" aria-label="Module pages"></nav></div>
+    <div class="card"><div class="label">Your analysis</div><div class="meter" style="margin-top:6px"><i id="prog" style="width:0"></i></div><div id="kpis" style="margin-top:8px"></div></div>
+  </aside>
+  <main><section class="panel" id="stage" aria-live="polite"></section></main>
+</div>
+<p class="foot">Harborview School of Business, BUS 210, Prof. Grace Tan, Kestrel Peak Cable Car and Ana Reyes are fictional, created for this portfolio demo. Demand figures are invented and smoothed so the arithmetic is clean; real price tests are noisier. Course reading is OpenStax <i>Principles of Microeconomics 3e</i> (free and openly licensed). Designed and developed by Yi Liu, 2026. Progress is saved only in this browser.</p>
+<script src="demo-base.js?v=1"></script>
+<script>
+/* ---------- the market (daily, average weekday) ---------- */
+const MC = 6, FIXED = 9000, NOW = 30;
+const qT = p => Math.max(0, 3000 - 50 * p);   // visitors: choke price $60
+const qR = p => Math.max(0, 2400 - 100 * p);  // Harborview residents: choke price $24
+const qAll = p => qT(p) + qR(p);
+const contrib = (p, q) => (p - MC) * q(p);
+const csT = p => 0.5 * (60 - p) * qT(p), csR = p => 0.5 * (24 - p) * qR(p);
+const $$ = n => (n < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-US");
+const nf = n => Math.round(n).toLocaleString("en-US");
+const TESTS = [20, 24, 27, 30, 36];  // past price tests
+
+/* ---------- content ---------- */
+const OBJ = [
+  ["11.1", "Calculate price elasticity of demand from price-test data and predict how a price change will affect revenue."],
+  ["11.2", "Find the profit-maximizing price by comparing marginal revenue with marginal cost, and explain why it differs from the revenue-maximizing price."],
+  ["11.3", "Explain why a change in fixed cost does not change the profit-maximizing price."],
+  ["11.4", "Design a price-discrimination scheme that sorts customers by willingness to pay and blocks resale."],
+  ["11.5", "Recommend a pricing plan in a decision memo, weighing profit, total surplus and how customers will judge its fairness."]
+];
+const PRE = [
+  {t:"If demand is inelastic, raising the price increases revenue.", a:true, fb:"When the percentage drop in quantity is smaller than the percentage rise in price, revenue goes up. You saw this between $27 and $30."},
+  {t:"A business should raise its price when its fixed costs go up.", a:false, fb:"Fixed costs don’t change with the number of customers, so they don’t change which price earns the most. They change whether the business is worth running at all."},
+  {t:"Charging different customers different prices always makes buyers worse off.", a:false, fb:"In the Kestrel Peak plan, visitors pay the same $33 they would at one profit-maximizing price, and 900 residents a day get rides they wouldn’t buy at all. Total surplus rises."}
+];
+const HURDLES = [
+  {t:"Resident price: show a Harborview resident card at the gate. The ticket is printed with the rider’s name.", a:0, fb:"Living in Harborview is linked to a lower willingness to pay, the card proves it and the named ticket can’t be resold. This one works."},
+  {t:"A discount code posted on the city tourism board’s website.", a:2, fb:"Who reads the tourism website? Visitors. The code sorts the wrong way: your highest payers get the discount."},
+  {t:"Cheaper e-tickets sold online. No name or ID needed to ride.", a:1, fb:"Anyone can buy them cheap and sell them to visitors in the queue. When resale is easy, the low price becomes everyone’s price."},
+  {t:"An annual pass for $45 with the holder’s photo, unlimited rides.", a:0, fb:"Residents ride many times a year, visitors usually once, so the pass sorts by how often people ride. The photo stops sharing. This works too."},
+  {t:"Staff ask each rider at the gate: “Do you live in Harborview?”", a:2, fb:"Saying yes costs nothing, so visitors say yes. A hurdle has to be easy for the low-price group and costly for the high-price group to fake."},
+  {t:"Unnamed 10-ride ticket books sold at convenience stores, $15 a ride.", a:1, fb:"A resident buys a book and sells single rides to visitors at $25. Without a name or photo, nothing stops resale."}
+];
+const HCATS = ["Works", "Leaks: tickets get resold", "Leaks: high payers qualify too"];
+const RISKS = [
+  {id:"resale", n:"Resale or ID sharing", m:"compare resident-card scans with the number of registered cards"},
+  {id:"backlash", n:"Visitor complaints about the $3 increase", m:"track review scores and complaints each week"},
+  {id:"peak", n:"Weekend crowding as residents ride more", m:"watch weekend queue times and consider resident prices on weekdays only"},
+  {id:"estimate", n:"Demand estimates are wrong", m:"compare actual riders with the forecast and adjust after four weeks"}
+];
+const QUIZ = [
+  {q:"A gym raises its monthly fee from $40 to $44, and membership falls from 1,000 to 950. What happens to the gym’s revenue, and why?", o:["It falls, because the gym lost members","It rises, because demand is inelastic: elasticity is about −0.5","It stays the same, because the price and quantity changes cancel out","It rises, because demand is elastic: elasticity is about −2"], a:1, fb:["Losing members doesn’t mean losing revenue. Compare the percentage changes.","Correct. %ΔQ ≈ −5.1% and %ΔP ≈ 9.5%, so elasticity ≈ −0.54. Revenue rises from $40,000 to $41,800.","They cancel only when elasticity is exactly −1.","Elastic demand (|E| > 1) would make revenue fall. Here quantity barely moved."]},
+  {q:"A bakery’s rent doubles. Demand for its croissants and the cost of baking one more croissant haven’t changed. What should happen to its croissant price?", o:["Raise it to cover the higher rent","Lower it to sell more and spread the rent","Leave it where it is; rent doesn’t change the profit-maximizing price","Raise it by exactly the rent increase divided by daily sales"], a:2, fb:["Rent is a fixed cost. Raising the price moves the bakery away from the price that earns the most.","Selling more at a lower price only helps if marginal revenue still beats marginal cost, and rent doesn’t change that.","Correct. Rent lowers profit at every price by the same amount, so the best price stays put. Rent matters for the decision to stay open.","This spreads the fixed cost per croissant, but customers don’t respond to your cost structure, only to the price."]},
+  {q:"A software company sells licenses that cost almost nothing to deliver. Which price should it look for?", o:["The lowest price that covers its development costs","The price where demand is unit elastic, so revenue is as high as possible","The highest price any customer would pay","The price competitors charge"], a:1, fb:["Development costs are sunk and fixed; they don’t set the best price.","Correct. With marginal cost near zero, profit is maximized where marginal revenue is zero, which is where revenue peaks. Kestrel Peak’s $6 cost per rider is why its best price was above the revenue peak.","Charging the highest willingness to pay leaves almost every other customer unserved.","Competitors matter, but the question is how your own demand responds to price."]},
+  {q:"Airlines used to offer cheaper fares only on round trips that included a Saturday night stay. What did this rule do?", o:["Reduced weekend crowding at airports","Separated business travelers, who want to be home for the weekend, from leisure travelers who don’t mind staying","Made flights cheaper to operate","Rewarded loyal customers"], a:1, fb:["It shifted demand only a little; its real job was sorting customers.","Correct. It’s a hurdle: easy for leisure travelers, costly for business travelers. Named tickets stopped resale.","A Saturday stay doesn’t change the cost of flying the plane.","It had nothing to do with how often someone flew."]},
+  {q:"A museum that charges one price adds a lower student price, checked by student ID, and keeps the regular price the same. Compared with before, total surplus most likely:", o:["Falls, because the museum earns more profit","Rises, because students who value a visit above its cost now get in","Stays the same, because it’s only a transfer between groups","Falls, because regular visitors now pay more than students"], a:1, fb:["Profit rising doesn’t mean surplus falls; here both rise.","Correct. Regular visitors pay what they paid before, and new visits happen where value exceeds cost. That’s the same logic as the Kestrel Peak resident price.","It isn’t just a transfer: new visits create value that didn’t exist before.","Regular visitors pay the same as before; the students are new customers."]}
+];
+
+/* ---------- charts ---------- */
+function profitChart(cur, fixedOn){
+  const W = 640, H = 250, L = 56, R = 14, T = 14, B = 42, pMin = 10, pMax = 55, yMax = 40000, yMin = fixedOn ? -10000 : 0;
+  const x = p => L + (p - pMin) * (W - L - R) / (pMax - pMin), y = v => T + (yMax - v) * (H - T - B) / (yMax - yMin);
+  const pts = []; for (let p = pMin; p <= pMax; p += .5) pts.push([p, contrib(p, qAll) - (fixedOn ? FIXED : 0)]);
+  let g = "";
+  for (let v = yMin; v <= yMax; v += 10000) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? "#9AA3AD" : "#E3E7EC"}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#5A5F66">${v === 0 ? "$0" : $$(v / 1000) + "k"}</text>`;
+  for (let p = 10; p <= 55; p += 5) g += `<text x="${x(p)}" y="${H - B + 16}" text-anchor="middle" font-size="11" fill="#5A5F66">$${p}</text>`;
+  g += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" fill="#5A5F66">Ticket price (one price for everyone)</text>`;
+  if (fixedOn) g += `<polyline points="${pts.map(([p]) => `${x(p).toFixed(1)},${y(contrib(p, qAll)).toFixed(1)}`).join(" ")}" fill="none" stroke="#9EC5EE" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+  g += `<polyline points="${pts.map(([p, v]) => `${x(p).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="#1C4587" stroke-width="3" stroke-linejoin="round"/>`;
+  g += `<line x1="${x(24)}" x2="${x(24)}" y1="${T}" y2="${H - B}" stroke="#B4461A" stroke-dasharray="3 4"/><text x="${x(24) + 5}" y="${T + 12}" font-size="11" fill="#B4461A">Above $24, no residents ride</text>`;
+  const v = contrib(cur, qAll) - (fixedOn ? FIXED : 0);
+  g += `<circle cx="${x(cur)}" cy="${y(v)}" r="7" fill="#F28A26" stroke="#18263A" stroke-width="2"/>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of daily ${fixedOn ? "profit" : "contribution"} by ticket price from $10 to $55. It has a small peak near $21 and a higher peak near $33. Your price of $${cur} gives ${$$(v)}.">${g}</svg>
+  <div class="legend"><span><i style="background:#1C4587"></i>${fixedOn ? "Profit after the $9,000 fixed cost" : "Contribution (revenue − $6 per rider)"}</span>${fixedOn ? '<span><i style="background:#9EC5EE"></i>Contribution, before fixed cost</span>' : ""}<span><i style="background:#F28A26;height:10px;width:10px;border-radius:50%"></i>Your price</span></div>`;
+}
+function marginal(p, q, who){
+  const dq = q(p - 1) - q(p), dr = (p - 1) * q(p - 1) - p * q(p), dc = MC * dq;
+  if (dq <= 0) return `<div class="margin">At $${p}, cutting the price by $1 wins no new ${who}. Try a lower price.</div>`;
+  const mr = dr / dq;
+  return `<div class="margin"><b>Think at the margin:</b> cut the price from $${p} to $${p - 1} and you win <b>${nf(dq)}</b> more ${who}. Revenue changes by <b>${$$(dr)}</b>, cost by <b>${$$(dc)}</b>. That’s about <b>${$$(mr)}</b> of extra revenue per extra rider (marginal revenue) against <b>$6</b> of cost (marginal cost). ${mr > MC + .01 ? "Marginal revenue is above marginal cost: a lower price would earn more." : mr < MC - .01 ? "Marginal revenue is below marginal cost: cutting the price loses money. Is raising it better?" : "They’re about equal."}</div>`;
+}
+const elastic = (p1, p2, q) => { const q1 = q(p1), q2 = q(p2); return ((q2 - q1) / ((q1 + q2) / 2)) / ((p2 - p1) / ((p1 + p2) / 2)); };
+
+/* ---------- demo ---------- */
+const STEPS = [
+  {sub:"Start here · 5 min", nm:"Your first assignment"},
+  {sub:"Warm-up · 3 min", nm:"Gut check"},
+  {sub:"Analyze · 15 min", nm:"Read the market"},
+  {sub:"Analyze · 15 min", nm:"Price for profit"},
+  {sub:"Analyze · 10 min", nm:"Two kinds of riders"},
+  {sub:"Design · 10 min", nm:"Build the hurdle"},
+  {sub:"Evaluate · 10 min", nm:"Will it feel fair?"},
+  {sub:"Check · 10 min", nm:"Practice quiz"},
+  {sub:"Recommend · 15 min", nm:"Draft the memo"},
+  {sub:"Wrap up · 5 min", nm:"Before Thursday’s case"}
+];
+const ANS = [{p:[27, 30], v:elastic(27, 30, qAll)}, {p:[30, 36], v:elastic(30, 36, qAll)}];
+const D = makeDemo({
+  key: "pf-price-it-right-v1",
+  steps: STEPS,
+  fresh: () => ({i:0, started:false, pre:{}, preConf:null, el:{}, revQ:null, p1:NOW, lock1:null, fixedOn:false, fcQ:null, pt:NOW, pr:NOW, lock2:false, hs:{}, hurdle:null, fair:null, fairNote:"", quiz:{}, memo:{name:"", frame:"discount", risks:[], weeks:4, made:false}, post:{}, postConf:null, muddy:""}),
+  done: (i, s) => [
+    s.started,
+    PRE.every((_, k) => k in s.pre) && s.preConf != null,
+    ANS.every((_, k) => s.el[k] && s.el[k].ok) && s.revQ === 1,
+    s.lock1 != null && Math.abs(s.lock1 - 33) <= 1 && s.fcQ === 1,
+    s.lock2,
+    HURDLES.every((h, k) => s.hs[k] === h.a) && s.hurdle != null,
+    s.fair != null && s.fairNote.trim().length >= 40,
+    QUIZ.every((_, k) => k in s.quiz),
+    s.memo.made,
+    PRE.every((_, k) => k in s.post) && s.postConf != null
+  ][i],
+  kpis: s => [
+    ["Elasticities", ANS.filter((_, k) => s.el[k] && s.el[k].ok).length + " / 2"],
+    ["Best single price", s.lock1 != null && Math.abs(s.lock1 - 33) <= 1 ? "$" + s.lock1 : "–"],
+    ["Two-tier contribution", s.lock2 ? $$(contrib(s.pt, qT) + contrib(s.pr, qR)) : "–"],
+    ["Practice quiz", Object.keys(s.quiz).length === QUIZ.length ? QUIZ.filter((q, k) => s.quiz[k] === q.a).length + " / " + QUIZ.length : "–"],
+    ["Memo", s.memo.made ? "Drafted" : "–"]
+  ],
+  render: [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9]
+});
+
+function s0(D){ const s = D.st;
+  if (!s.started) { s.started = true; D.save(); D.side(); }
+  $("stage").innerHTML = `<h2>Your first assignment</h2>
+  <div class="brief"><div class="hd"><b>From:</b> Ana Reyes, Chief Operating Officer · <b>To:</b> You, Pricing Analyst · <b>Re:</b> Ticket pricing</div>
+  <p>Welcome to Kestrel Peak. You start on the question the board keeps asking me: are we charging the right price?</p>
+  <p>Our cable car runs 2.4 km from the harbor to the lookout. A ride has cost <b>$30</b> for three years, and we carry about <b>1,500 riders</b> on a typical weekday. Almost all of them are visitors. The residents’ association tells us locals love the cable car but haven’t ridden it since we raised the price. Finance says each extra rider costs us about <b>$6</b> (power, card fees, cleaning), and we carry <b>$9,000 a day</b> in fixed costs whatever happens.</p>
+  <p>I need a one-page recommendation before Thursday’s board meeting: what should we charge, and to whom? You have our price-test data. Show your reasoning.</p></div>
+  <div class="part"><h3>By the end of this module, you’ll be able to</h3><ul class="olist">${OBJ.map(([id, t]) => `<li><span class="id">${id}</span><span>${esc(t)}</span></li>`).join("")}</ul>
+  <p style="font-size:13.5px;color:var(--muted)">These support course outcome 3: use economic reasoning to make and defend business decisions.</p></div>
+  <div class="part"><h3>Your week at a glance</h3>
+  <div class="tablewrap"><table class="duetable"><thead><tr><th>Do</th><th>What</th><th>Time</th><th>When</th></tr></thead><tbody>
+  <tr><td>Read</td><td>OpenStax <i>Principles of Microeconomics 3e</i>, sections 5.1 (elasticity) and 9.2 (monopoly pricing), free online</td><td>45 min</td><td>Before Tuesday</td></tr>
+  <tr><td>Work through</td><td>This module: price analysis, practice quiz, memo draft</td><td>about 90 min</td><td>Before Tuesday</td></tr>
+  <tr><td>Class, Tue</td><td>Short lecture on what tripped people up in this module, then a pricing workshop in teams</td><td>80 min</td><td>Tuesday</td></tr>
+  <tr><td>Class, Thu</td><td>Kestrel Peak board meeting: case discussion in assigned roles</td><td>80 min</td><td>Thursday</td></tr>
+  <tr><td>Memo</td><td>One-page decision memo to Ana Reyes, graded on a rubric</td><td>45 min</td><td>Friday 11:59 pm</td></tr>
+  <tr><td>Quiz</td><td>Week 11 quiz, 10 questions, two attempts, best score counts</td><td>20 min</td><td>Sunday 11:59 pm</td></tr></tbody></table></div></div>
+  <div class="note info">Not a math person? Every calculation here is shown worked out once before you try it, and a calculator is fine. Prof. Tan’s office hours are Monday 3–4:30 pm, and the Business Learning Lab has peer tutors for BUS 210 every weekday.</div>
+  ${D.nav("Next: Gut check")}`;
+}
+
+function s1(D){ const s = D.st;
+  $("stage").innerHTML = `<h2>Gut check</h2>
+  <p class="lead">Before you look at any data: three statements a manager might say. Not graded. You’ll see them again at the end.</p>
+  <div class="opts">${PRE.map((p, k) => `<div class="tf"><span>${esc(p.t)}</span><span class="btns2"><button class="chip2" data-k="${k}" data-v="1" aria-pressed="${s.pre[k] === true}">True</button><button class="chip2" data-k="${k}" data-v="0" aria-pressed="${s.pre[k] === false}">False</button></span></div>`).join("")}</div>
+  <div class="part"><h3>How confident are you right now?</h3><p style="font-size:15px">“I could recommend a price to a manager and explain why it’s the most profitable one.”</p>
+  <div class="row" role="group" aria-label="Confidence from 1, not at all, to 5, very">${[1,2,3,4,5].map(n => `<button class="scale" data-c="${n}" aria-pressed="${s.preConf === n}">${n}</button>`).join("")}<span style="font-size:13px;color:var(--muted)">1 = not at all · 5 = very</span></div></div>
+  ${D.nav("Next: Read the market")}`;
+  qa("[data-k]").forEach(b => b.onclick = () => { s.pre[+b.dataset.k] = b.dataset.v === "1"; D.refresh(); });
+  qa("[data-c]").forEach(b => b.onclick = () => { s.preConf = +b.dataset.c; D.refresh(); });
+}
+
+function s2(D){ const s = D.st;
+  const rows = TESTS.map(p => `<tr><td class="n">$${p}</td><td class="n">${nf(qAll(p))}</td><td class="n">${qR(p) ? Math.round(100 * qR(p) / qAll(p)) + "%" : "0%"}</td><td class="n">${$$(p * qAll(p))}</td></tr>`).join("");
+  const w = {q1:qAll(24), q2:qAll(27)}, wE = elastic(24, 27, qAll);
+  $("stage").innerHTML = `<h2>Read the market</h2>
+  <p class="lead">Last spring, Kestrel Peak tested five prices, one week each. Here’s what an average weekday looked like at each price.</p>
+  <div class="tablewrap"><table><thead><tr><th class="n">Price</th><th class="n">Riders a day</th><th class="n">Paid with a Harborview resident card</th><th class="n">Ticket revenue</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="part"><h3>How sensitive are riders to price?</h3>
+  <p style="font-size:15px"><b>Price elasticity of demand</b> compares the percentage change in quantity with the percentage change in price. Use the <b>midpoint method</b>, which divides each change by the average of the two values, so you get the same answer whether the price goes up or down.</p>
+  <div class="formula">Elasticity = (% change in quantity) ÷ (% change in price)<small>% change = (new − old) ÷ average of new and old. If |elasticity| &lt; 1, demand is <b>inelastic</b>; if it’s &gt; 1, demand is <b>elastic</b>.</small></div>
+  <details class="script" open><summary>Worked example: from $24 to $27</summary><div><div class="work">
+  <span>Quantity</span><span>${nf(w.q1)} → ${nf(w.q2)}: change ${nf(w.q2 - w.q1)}, average ${nf((w.q1 + w.q2) / 2)}, so ${(100 * (w.q2 - w.q1) / ((w.q1 + w.q2) / 2)).toFixed(1)}%</span>
+  <span>Price</span><span>$24 → $27: change +$3, average $25.50, so +${(300 / 25.5).toFixed(1)}%</span>
+  <span>Elasticity</span><span>${(100 * (w.q2 - w.q1) / ((w.q1 + w.q2) / 2)).toFixed(1)}% ÷ ${(300 / 25.5).toFixed(1)}% = <b>${wE.toFixed(2)}</b>. Inelastic: riders changed by less than the price did.</span></div></div></details></div>
+  <div class="part"><h3>Your turn</h3>
+  ${ANS.map((a, k) => { const e = s.el[k] || {}; return `<div class="calc ${e.ok ? "ok" : ""}"><label for="el${k}">Elasticity from <b>$${a.p[0]} to $${a.p[1]}</b> (${nf(qAll(a.p[0]))} → ${nf(qAll(a.p[1]))} riders)</label><input class="num" type="text" inputmode="decimal" id="el${k}" value="${esc(e.v || "")}" ${e.ok ? "disabled" : ""} aria-describedby="elf${k}"><button class="btn" data-chk="${k}" ${e.ok ? "disabled" : ""}>Check</button>
+  <div id="elf${k}" style="flex-basis:100%">${e.v != null && e.v !== "" ? `<div class="note ${e.ok ? "" : "warn"}">${e.ok ? `Right: <b>${a.v.toFixed(2)}</b>. ${Math.abs(a.v) < 1 ? "Inelastic: a higher price here brings in more revenue." : "Elastic: a higher price here brings in less revenue."}` : (e.tries || 0) >= 2 ? `Not yet. Quantity changes by ${nf(qAll(a.p[1]) - qAll(a.p[0]))} on an average of ${nf((qAll(a.p[0]) + qAll(a.p[1])) / 2)}; price changes by $${a.p[1] - a.p[0]} on an average of $${(a.p[0] + a.p[1]) / 2}. Divide the first percentage by the second.` : "Not yet. Follow the worked example: work out both percentage changes first, using the averages."}</div>` : ""}</div></div>`; }).join("")}</div>
+  ${ANS.every((_, k) => s.el[k] && s.el[k].ok) ? `<div class="part"><h3>So what was the old price doing?</h3><p style="font-size:15px">Of the prices tested, which one brought in the most ticket revenue?</p>
+  <div class="row">${[27, 30, 36].map((p, k) => `<button class="chip2" data-r="${k}" aria-pressed="${s.revQ === k}" ${s.revQ === 1 ? "disabled" : ""}>$${p}</button>`).join("")}</div>
+  ${s.revQ != null ? `<div class="note ${s.revQ === 1 ? "" : "warn"}">${s.revQ === 1 ? "Right: $30 brings in $45,000. Below $30, demand is inelastic, so raising the price adds revenue; above $30 it’s elastic, so raising it loses revenue. Revenue peaks where elasticity is about −1. Whoever set the price picked the one that maximizes <b>revenue</b>. But Ana asked about <b>profit</b>, and every rider costs $6. Are those the same price?" : "Look at the revenue column again, and at your two elasticities: inelastic below $30, elastic above it."}</div>` : ""}
+  <p style="font-size:13.5px;color:var(--muted)">Notice the resident column too: at $24 and above, residents stop riding. Keep that in mind.</p></div>` : ""}
+  ${D.nav("Next: Price for profit")}`;
+  qa("[data-chk]").forEach(b => b.onclick = () => {
+    const k = +b.dataset.chk, raw = $("el" + k).value.trim(), v = parseFloat(raw.replace("−", "-"));
+    const e = s.el[k] = {v: raw, tries: ((s.el[k] || {}).tries || 0) + 1};
+    e.ok = !isNaN(v) && Math.abs(Math.abs(v) - Math.abs(ANS[k].v)) <= 0.05;
+    D.refresh(); if (!e.ok) bump($("el" + k));
+  });
+  qa("[data-r]").forEach(b => b.onclick = () => { s.revQ = +b.dataset.r; D.refresh(); });
+}
+
+function s3(D){ const s = D.st, p = s.p1, ok = s.lock1 != null && Math.abs(s.lock1 - 33) <= 1;
+  const c = contrib(p, qAll);
+  $("stage").innerHTML = `<h2>Price for profit</h2>
+  <p class="lead">Every rider brings in the ticket price and costs $6. Move the price and watch <b>contribution</b>: revenue minus the $6 cost per rider. Find the single price that earns the most, then lock it in.</p>
+  <div class="row" style="align-items:baseline"><span class="big" id="pv">$${p}</span><span style="font-size:14px;color:var(--muted)">one price for every rider</span></div>
+  <label for="ps" class="sr">Ticket price in dollars</label><input type="range" id="ps" min="10" max="55" step="1" value="${p}" ${ok ? "disabled" : ""}>
+  <div id="live"></div>
+  <div class="row"><button class="btn primary" id="lock" ${ok ? "disabled" : ""}>Lock in $${p}</button>${s.lock1 != null && !ok ? `<span style="font-size:14px;color:var(--warn)">You locked $${s.lock1}.</span>` : ""}</div>
+  ${s.lock1 != null && !ok ? `<div class="note warn">${Math.abs(s.lock1 - 21) <= 2 ? "That’s a peak, but not the highest one. Around $21 you serve visitors and some residents. Look past $24, where residents drop out: does serving only visitors earn more?" : "Not the highest point yet. Use the marginal readout: if a $1 cut adds more revenue per rider than $6, go lower; if less, go higher."}</div>` : ""}
+  ${ok ? `<div class="part"><h3>Why $33 and not $30?</h3>
+  <p style="font-size:15px">At $33, a $1 change either way loses about $50 a day: the marginal revenue from one more rider (about $5) has fallen to the marginal cost ($6). That’s the rule for any firm that sets its own price: <b>produce where marginal revenue equals marginal cost</b>, then charge what customers will pay for that quantity.</p>
+  <p style="font-size:15px">The old $30 maximized revenue. But going from $33 down to $30 wins 150 riders, and each one costs $6 to carry and brings in less than $6 of extra revenue. Revenue is up, profit is down. <b>Maximizing revenue and maximizing profit are the same only when extra customers cost nothing.</b></p>
+  <details class="script"><summary>Going further: the markup rule</summary><div><p>At $33, visitor demand has an elasticity of about −1.22. The profit-maximizing markup over marginal cost, as a share of price, is 1 ÷ |elasticity|: (33 − 6) ÷ 33 = 0.82 ≈ 1 ÷ 1.22. The less price-sensitive your customers, the bigger the markup you can sustain. Hold on to that idea for the next page.</p></div></details>
+  <div class="note amber">One catch: at $33, <b>no residents ride</b>. The most profitable single price shuts out a whole group of customers who would happily pay more than the $6 it costs to carry them.</div></div>
+  <div class="part"><h3>The CFO has an idea</h3>
+  <p style="font-size:15px">“Insurance and maintenance just went up $2,000 a day. We should raise ticket prices to cover it.” First, see what fixed costs do to the curve.</p>
+  <div class="row"><button class="chip2" id="fx" aria-pressed="${s.fixedOn}">${s.fixedOn ? "Showing profit after fixed costs" : "Subtract the $9,000 daily fixed cost"}</button></div>
+  <p style="font-size:15px">How do you answer the CFO?</p>
+  <div class="opts">${["Agree: pass the extra $2,000 on to riders with a higher price.", "Disagree: the higher fixed cost lowers profit at every price by the same amount, so $33 is still the best price.", "Disagree: lower the price to sell more rides and spread the fixed cost."].map((o, k) => `<button class="opt ${s.fcQ === k ? (k === 1 ? "ok" : "bad") : ""}" data-f="${k}" ${s.fcQ === 1 ? "disabled" : ""}>${o}</button>`).join("")}</div>
+  ${s.fcQ != null ? `<div class="note ${s.fcQ === 1 ? "" : "warn"}">${["Riders don’t care about our insurance bill; they respond to the price. Above $33, the extra revenue per rider lost is bigger than the cost saved.", "Right. A fixed cost shifts the whole curve down without moving its peak. It matters for a different question: whether the cable car is worth running at all in the long run.", "Spreading fixed cost over more riders doesn’t change the marginal comparison: below $33, each extra rider brings in less than the $6 it costs."][s.fcQ]}</div>` : ""}</div>` : ""}
+  ${D.nav("Next: Two kinds of riders")}`;
+  const live = () => {
+    const P = s.p1, q = qAll(P), cc = contrib(P, qAll);
+    $("live").innerHTML = `<div class="stats"><div class="stat"><span>Riders a day</span><b>${nf(q)}</b></div><div class="stat"><span>Residents riding</span><b>${nf(qR(P))}</b></div><div class="stat"><span>Revenue</span><b>${$$(P * q)}</b></div><div class="stat hi"><span>${s.fixedOn && ok ? "Profit" : "Contribution"}</span><b>${$$(cc - (s.fixedOn && ok ? FIXED : 0))}</b></div></div>${profitChart(P, s.fixedOn && ok)}${ok ? "" : marginal(P, qAll, "riders")}`;
+    $("pv").textContent = "$" + P; if ($("lock")) $("lock").textContent = "Lock in $" + P;
+  };
+  live();
+  if ($("ps")) $("ps").oninput = e => { s.p1 = +e.target.value; live(); D.save(); };
+  $("lock").onclick = () => { s.lock1 = s.p1; D.refresh(); };
+  if ($("fx")) $("fx").onclick = () => { s.fixedOn = !s.fixedOn; D.refresh(); };
+  qa("[data-f]").forEach(b => b.onclick = () => { s.fcQ = +b.dataset.f; D.refresh(); });
+}
+
+function compareTable(pt, pr){
+  const rows = [
+    ["Today: one price, $30", contrib(30, qAll), qAll(30), qR(30), csT(30) + csR(30)],
+    ["Best single price, $33", contrib(33, qAll), qAll(33), qR(33), csT(33) + csR(33)],
+    [`Your plan: $${pt} visitors, $${pr} residents`, contrib(pt, qT) + contrib(pr, qR), qT(pt) + qR(pr), qR(pr), csT(pt) + csR(pr)]
+  ];
+  return `<div class="tablewrap"><table><thead><tr><th>Pricing</th><th class="n">Contribution</th><th class="n">Riders</th><th class="n">Residents</th><th class="n">Consumer surplus</th><th class="n">Total surplus</th></tr></thead><tbody>${rows.map((r, k) => `<tr class="${k === 2 ? "best" : ""}"><td>${r[0]}</td><td class="n">${$$(r[1])}</td><td class="n">${nf(r[2])}</td><td class="n">${nf(r[3])}</td><td class="n">${$$(r[4])}</td><td class="n">${$$(r[1] + r[4])}</td></tr>`).join("")}</tbody></table></div>
+  <p style="font-size:13.5px;color:var(--muted)">Daily figures, before fixed costs. Consumer surplus is what riders would have been willing to pay minus what they paid. Total surplus = contribution + consumer surplus. If every ride were priced at the $6 cost, total surplus would be $89,100: the most value the cable car can create.</p>`;
+}
+function s4(D){ const s = D.st;
+  const okT = Math.abs(s.pt - 33) <= 1, okR = Math.abs(s.pr - 15) <= 1;
+  $("stage").innerHTML = `<h2>Two kinds of riders</h2>
+  <p class="lead">Card data lets you split demand in two. Visitors are on a once-in-a-trip outing; residents can ride any time or not at all. What if each group had its own price?</p>
+  <div class="grid2">
+    <div class="seg"><h4>Visitors</h4><p style="font-size:13.5px;color:var(--muted)">Nobody rides above $60. Each $1 off adds 50 riders.</p><div class="big" id="tv" style="font-size:24px">$${s.pt}</div><label for="pt" class="sr">Visitor price in dollars</label><input type="range" id="pt" min="10" max="55" value="${s.pt}" ${s.lock2 ? "disabled" : ""}><div id="tl"></div></div>
+    <div class="seg"><h4>Harborview residents</h4><p style="font-size:13.5px;color:var(--muted)">Nobody rides above $24. Each $1 off adds 100 riders.</p><div class="big" id="rv" style="font-size:24px">$${s.pr}</div><label for="pr" class="sr">Resident price in dollars</label><input type="range" id="pr" min="6" max="24" value="${s.pr}" ${s.lock2 ? "disabled" : ""}><div id="rl"></div></div>
+  </div>
+  <div class="stats"><div class="stat hi"><span>Total contribution</span><b id="tot"></b></div><div class="stat"><span>vs. today ($30)</span><b id="vs"></b></div><div class="stat"><span>Riders a day</span><b id="tr"></b></div><div class="stat"><span>Residents riding</span><b id="rr"></b></div></div>
+  ${!s.lock2 ? `<div class="row"><button class="btn primary" id="lock2">Lock in these prices</button><span id="l2" role="status" style="font-size:14px"></span></div>` : ""}
+  ${s.lock2 ? `<div class="part"><h3>What you just did</h3>
+  <p style="font-size:15px">You applied marginal revenue = marginal cost <b>inside each group</b>. Visitors are less price-sensitive (elasticity about −1.2 at $33), so they get the bigger markup. Residents are more price-sensitive (about −1.7 at $15), so they get the smaller one. Charging different prices to different buyers for the same product is <b>price discrimination</b>.</p>
+  ${compareTable(s.pt, s.pr)}
+  <p style="font-size:15px">Compared with the best single price, visitors pay the same $33, residents get rides they wouldn’t buy before, and the company earns more. Total surplus goes up because more rides happen where value exceeds cost. It still falls short of $89,100, because some riders who value a ride above $6 are priced out.</p>
+  <div class="note amber">This only works if you can <b>tell the groups apart</b> and they <b>can’t trade tickets</b>. If visitors could buy at $15, everyone would. That’s the next problem.</div></div>` : ""}
+  ${D.nav("Next: Build the hurdle")}`;
+  const live = () => {
+    const cT = contrib(s.pt, qT), cR = contrib(s.pr, qR), tot = cT + cR;
+    $("tv").textContent = "$" + s.pt; $("rv").textContent = "$" + s.pr;
+    $("tl").innerHTML = `<div style="font-size:14.5px">${nf(qT(s.pt))} riders · contribution <b>${$$(cT)}</b></div>${s.lock2 ? "" : marginal(s.pt, qT, "visitors")}`;
+    $("rl").innerHTML = `<div style="font-size:14.5px">${nf(qR(s.pr))} riders · contribution <b>${$$(cR)}</b></div>${s.lock2 ? "" : marginal(s.pr, qR, "residents")}`;
+    $("tot").textContent = $$(tot); $("vs").textContent = (tot >= 36000 ? "+" : "") + $$(tot - 36000); $("tr").textContent = nf(qT(s.pt) + qR(s.pr)); $("rr").textContent = nf(qR(s.pr));
+  };
+  live();
+  if (!s.lock2) {
+    $("pt").oninput = e => { s.pt = +e.target.value; live(); D.save(); };
+    $("pr").oninput = e => { s.pr = +e.target.value; live(); D.save(); };
+    $("lock2").onclick = () => {
+      if (okT2() && okR2()) { s.lock2 = true; D.refresh(); return; }
+      $("l2").innerHTML = `<span style="color:var(--warn)">${!okT2() && !okR2() ? "Neither price is at its best yet." : !okT2() ? "The resident price is right; the visitor price isn’t yet." : "The visitor price is right; the resident price isn’t yet."} Use the marginal readout in each box: stop where an extra rider brings in about $6.</span>`;
+      bump($("lock2"));
+    };
+  }
+  function okT2(){ return Math.abs(s.pt - 33) <= 1; } function okR2(){ return Math.abs(s.pr - 15) <= 1; }
+}
+
+function s5(D){ const s = D.st, all = HURDLES.every((h, k) => s.hs[k] === h.a);
+  $("stage").innerHTML = `<h2>Build the hurdle</h2>
+  <p class="lead">You can’t read minds, so you need a <b>hurdle</b>: a condition that’s easy for low-price customers to meet and hard for high-price customers to fake, with tickets that can’t be passed on. Sort these six ideas.</p>
+  ${HURDLES.map((h, k) => { const a = s.hs[k]; return `<div class="sortrow ${a === h.a ? "ok" : ""}"><span>${esc(h.t)}</span><div class="cats">${HCATS.map((c, j) => `<button class="chip2" data-k="${k}" data-v="${j}" aria-pressed="${a === j}" ${a === h.a ? "disabled" : ""}>${c}</button>`).join("")}</div>${a != null ? `<div class="note ${a === h.a ? "" : "warn"}">${a === h.a ? esc(h.fb) : "Not quite. Two questions: can a visitor qualify for the low price? And once someone has a cheap ticket, can they sell it?"}</div>` : ""}</div>`; }).join("")}
+  ${all ? `<div class="part"><h3>Which hurdle goes in your memo?</h3><div class="grid2">${[0, 3].map(k => `<button class="pick" data-h="${k}" aria-pressed="${s.hurdle === k}"><b>${k === 0 ? "Resident ticket with ID check" : "Annual resident pass with photo"}</b><span>${k === 0 ? "Simple to explain; staff check a card at the gate." : "Rewards frequent riders; one more product to manage."}</span></button>`).join("")}</div>
+  <p style="font-size:13.5px;color:var(--muted)">The resident card, the Saturday-night stay on old airline fares and student ID at museums work the same way: a hurdle that sorts, and a ticket that can’t be resold.</p></div>` : ""}
+  ${D.nav("Next: Will it feel fair?")}`;
+  qa("[data-k]").forEach(b => b.onclick = () => { s.hs[+b.dataset.k] = +b.dataset.v; D.refresh(); });
+  qa("[data-h]").forEach(b => b.onclick = () => { s.hurdle = +b.dataset.h; D.refresh(); });
+}
+
+function s6(D){ const s = D.st;
+  $("stage").innerHTML = `<h2>Will it feel fair?</h2>
+  <p class="lead">The prices are the same either way: visitors $33, residents $15. Marketing has drafted two announcements.</p>
+  <div class="grid2"><div class="ann"><span class="k">Announcement A</span><q>“New: Harborview residents now ride for just $15.”</q></div><div class="ann"><span class="k">Announcement B</span><q>“From May 1, visitors pay $18 more than residents.”</q></div></div>
+  <div class="part"><h3>Which will draw more complaints?</h3>
+  <div class="row">${["A", "B", "Neither: the prices are identical"].map((o, k) => `<button class="chip2" data-a="${k}" aria-pressed="${s.fair === k}">${o}</button>`).join("")}</div>
+  ${s.fair != null ? `<div class="note ${s.fair === 1 ? "" : "amber"}">${s.fair === 1 ? "Most people would say B." : "Most people pick B, even though the prices are the same."} Customers judge a price against a reference point, usually the price they’re used to. A discount from that reference feels like a gift; a surcharge above it feels like being taken advantage of. In a well-known survey, people judged it far more acceptable for a car dealer to drop a discount than to raise the price by the same amount (Kahneman, Knetsch &amp; Thaler, 1986).</div>
+  <div class="note info">Framing isn’t the whole story. Visitors will pay $33, not the $30 they paid last year. Some will notice the resident price. A plan that’s profitable on paper can cost you in reviews, in the press or with the city if it feels unfair. Some jurisdictions also limit price discrimination by law; resident discounts at public attractions are usually allowed, but check.</div>` : ""}</div>
+  ${s.fair != null ? `<div class="part"><h3>Who wins, who loses, compared with today?</h3>
+  <div class="tablewrap"><table><thead><tr><th>Group</th><th>What changes</th></tr></thead><tbody>
+  <tr><td>Visitors</td><td>Pay $3 more; ${nf(qT(30) - qT(33))} fewer ride each day. Their consumer surplus falls by ${$$(csT(30) - csT(33))}.</td></tr>
+  <tr><td>Residents</td><td>${nf(qR(15))} ride each day who didn’t before. They gain ${$$(csR(15))} in consumer surplus.</td></tr>
+  <tr><td>Kestrel Peak</td><td>Contribution rises by ${$$(contrib(33, qT) + contrib(15, qR) - contrib(30, qAll))} a day.</td></tr></tbody></table></div>
+  <label for="fn" style="font-size:15px"><b>For your memo:</b> in two or three sentences, name the biggest fairness risk and how you’d reduce it.</label>
+  <textarea id="fn" placeholder="The biggest risk is… To reduce it, we would…">${esc(s.fairNote)}</textarea>
+  <p id="fnc" style="font-size:13px;color:var(--muted)"></p></div>` : ""}
+  ${D.nav("Next: Practice quiz")}`;
+  qa("[data-a]").forEach(b => b.onclick = () => { s.fair = +b.dataset.a; D.refresh(); });
+  if ($("fn")) { const upd = () => { const n = s.fairNote.trim().length; $("fnc").textContent = n >= 40 ? "Saved. This goes into your memo draft." : `Keep going: a couple of full sentences (${n}/40 characters).`; };
+    upd(); $("fn").oninput = e => { const was = D.done(6); s.fairNote = e.target.value; D.save(); upd(); if (was !== D.done(6)) { D.side(); const nr = qa(".navrow")[0]; nr.outerHTML = D.nav("Next: Practice quiz"); D.wire(); } }; }
+}
+
+function s7(D){ const s = D.st, n = Object.keys(s.quiz).length, right = QUIZ.filter((q, k) => s.quiz[k] === q.a).length;
+  $("stage").innerHTML = `<h2>Practice quiz</h2>
+  <p class="lead">Five new businesses, same ideas. Answer before you scroll back: pulling the idea from memory is what makes it stick.</p>
+  ${QUIZ.map((q, k) => { const a = s.quiz[k]; return `<div class="part"><span class="qnum">Question ${k + 1} of ${QUIZ.length}</span><p style="font-size:15.5px">${esc(q.q)}</p>
+  <div class="opts">${q.o.map((o, j) => `<button class="opt ${a === j ? (j === q.a ? "ok" : "bad") : a != null && j === q.a ? "ok" : ""}" data-q="${k}" data-j="${j}" ${a != null ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>
+  ${a != null ? `<div class="note ${a === q.a ? "" : "warn"}">${esc(q.fb[a])}${a === q.a ? "" : " " + esc(q.fb[q.a])}</div>` : ""}</div>`; }).join("")}
+  ${n === QUIZ.length ? `<div class="note info">You got <b>${right} of ${QUIZ.length}</b> on the first try. ${right >= 4 ? "You’re ready for Tuesday’s workshop." : "Bring the ones you missed to Tuesday: Prof. Tan starts class with the questions most people got wrong."}</div>` : ""}
+  ${D.nav("Next: Draft the memo")}`;
+  qa("[data-q]").forEach(b => b.onclick = () => { s.quiz[+b.dataset.q] = +b.dataset.j; D.refresh(); });
+}
+
+function memoText(s){
+  const m = s.memo, pt = s.pt, pr = s.pr, tot = contrib(pt, qT) + contrib(pr, qR), gain = tot - contrib(30, qAll);
+  const hurdle = s.hurdle === 3 ? "an annual resident pass ($45, photo, unlimited rides)" : "a resident ticket checked against a Harborview resident card, with the rider’s name printed on it";
+  const risks = RISKS.filter(r => m.risks.includes(r.id));
+  return `TO: Ana Reyes, Chief Operating Officer
+FROM: ${m.name.trim() || "[Your name]"}, Pricing Analyst
+RE: Two-tier ticket pricing, ${m.weeks}-week pilot
+
+RECOMMENDATION
+Charge visitors $${pt} and Harborview residents $${pr}, using ${hurdle}. Run it as a ${m.weeks}-week pilot, then decide.
+
+WHY
+1. Our price tests show visitor demand is inelastic below $30 and elastic above it. $30 maximizes ticket revenue, not profit, because each rider costs us $6.
+2. With one price for everyone, the most profitable price is $33. At that price no residents ride.
+3. Separate prices earn an estimated ${$$(tot)} a day in contribution, ${$$(gain)} more than today, and bring about ${nf(qR(pr))} residents a day back on board.
+4. Our $9,000 daily fixed cost does not change the best price. It affects total profit, not which price earns the most.
+
+FAIRNESS
+${m.frame === "discount" ? "We will announce this as a new resident price, not a visitor surcharge." : "We will announce this as a visitor surcharge."} ${s.fairNote.trim()}
+
+RISKS AND WHAT WE WILL TRACK
+${risks.length ? risks.map(r => `- ${r.n}: ${r.m}.`).join("\n") : "- [Choose at least one risk]"}
+
+NEXT STEP
+Approve the pilot at Thursday’s board meeting. I will report results at week ${m.weeks}.`;
+}
+function s8(D){ const s = D.st, m = s.memo;
+  $("stage").innerHTML = `<h2>Draft the memo</h2>
+  <p class="lead">Ana asked for one page she can take to the board. This builder pulls in your numbers and choices so far. Use it as a first draft, then rewrite it in your own words for Friday.</p>
+  <div class="grid2"><div><label for="nm" class="label">Your name</label><input type="text" id="nm" value="${esc(m.name)}" style="margin-top:6px"></div>
+  <div><label for="wk" class="label">Pilot length</label><select id="wk" style="margin-top:6px">${[4, 8].map(w => `<option value="${w}" ${m.weeks === w ? "selected" : ""}>${w} weeks</option>`).join("")}</select></div></div>
+  <div class="part"><h3>How will you announce it?</h3><div class="grid2">${[["discount", "As a new resident price", "“Residents now ride for $15.”"], ["surcharge", "As a visitor surcharge", "“Visitors pay $18 more.”"]].map(([id, n, d]) => `<button class="pick" data-fr="${id}" aria-pressed="${m.frame === id}"><b>${n}</b><span>${d}</span></button>`).join("")}</div>
+  ${m.frame === "surcharge" ? `<div class="note amber">Same prices, but this framing invites the complaints you predicted on the fairness page. You can keep it if you argue for it in the memo.</div>` : ""}</div>
+  <div class="part"><h3>Which risks will you track? Choose one or two.</h3><div class="opts">${RISKS.map(r => `<button class="pick" data-rk="${r.id}" aria-pressed="${m.risks.includes(r.id)}"><b>${r.n}</b><span>Track it: ${r.m}</span></button>`).join("")}</div>
+  <div class="row"><button class="btn primary" id="mk" ${m.risks.length >= 1 && m.risks.length <= 2 ? "" : "disabled"}>${m.made ? "Update my draft" : "Build my draft"}</button>${m.risks.length > 2 ? `<span style="font-size:14px;color:var(--warn)">Pick two at most. A board memo that lists every risk hides the important ones.</span>` : ""}</div></div>
+  ${m.made ? `<div class="part"><h3>Your draft</h3><div class="out">${esc(memoText(s))}</div><div class="row"><button class="btn" id="cp">Copy the draft</button><span id="cs" role="status" style="font-size:13.5px;color:var(--muted)"></span></div>
+  <div class="note info"><b>Decision memo (due Friday):</b> one page, in your own words. The rubric in Canvas scores four things: a clear recommendation, correct use of the evidence (elasticity, MR = MC, fixed costs), the trade-off between profit and fairness, and a realistic plan to test it. Bring this draft to Thursday’s case discussion.</div></div>` : ""}
+  ${D.nav("Next: Wrap up")}`;
+  $("nm").oninput = e => { m.name = e.target.value; D.save(); };
+  $("wk").onchange = e => { m.weeks = +e.target.value; D.refresh(); };
+  qa("[data-fr]").forEach(b => b.onclick = () => { m.frame = b.dataset.fr; D.refresh(); });
+  qa("[data-rk]").forEach(b => b.onclick = () => { const id = b.dataset.rk; m.risks = m.risks.includes(id) ? m.risks.filter(x => x !== id) : [...m.risks, id]; D.refresh(); });
+  $("mk").onclick = () => { m.made = true; D.refresh(); };
+  if ($("cp")) $("cp").onclick = () => copyText(memoText(s), $("cs"));
+}
+
+function s9(D){ const s = D.st, done = D.done(9);
+  $("stage").innerHTML = `<h2>Before Thursday’s case</h2>
+  <p class="lead">The same three statements from the start. Answer them again, then see the answers.</p>
+  <div class="opts">${PRE.map((p, k) => { const a = s.post[k]; return `<div class="tf" style="grid-template-columns:minmax(0,1fr)"><span>${esc(p.t)}</span><span class="btns2"><button class="chip2" data-k="${k}" data-v="1" aria-pressed="${a === true}">True</button><button class="chip2" data-k="${k}" data-v="0" aria-pressed="${a === false}">False</button></span>
+  ${done ? `<div class="note ${a === p.a ? "" : "warn"}"><b>${p.a ? "True" : "False"}.</b> ${esc(p.fb)} <span style="color:var(--muted)">Start: ${s.pre[k] ? "True" : "False"} · Now: ${a ? "True" : "False"}</span></div>` : ""}</div>`; }).join("")}</div>
+  <div class="part"><h3>How confident are you now?</h3><p style="font-size:15px">“I could recommend a price to a manager and explain why it’s the most profitable one.”</p>
+  <div class="row" role="group" aria-label="Confidence from 1 to 5">${[1,2,3,4,5].map(n => `<button class="scale" data-c="${n}" aria-pressed="${s.postConf === n}">${n}</button>`).join("")}${done ? `<span style="font-size:14px">Start: <b>${s.preConf}</b> · Now: <b>${s.postConf}</b></span>` : ""}</div></div>
+  <div class="part"><h3>Thursday: the Kestrel Peak board meeting</h3>
+  <div class="doc"><h4>How it works</h4><p>You’ll get one of four roles by email on Wednesday: the COO, the CFO, the residents’ association or the city tourism office. Each role has a one-page brief with its own goals. The board votes on a pricing plan at the end of class.</p><h4>Come ready to</h4><p>Defend your recommended prices with numbers, and answer one objection from a role that disagrees with you.</p></div></div>
+  <div class="part"><h3>What’s still muddy? (optional, anonymous to classmates)</h3><label for="mud" class="sr">What is still unclear</label><textarea id="mud" placeholder="The part I’m least sure about is…">${esc(s.muddy)}</textarea><p style="font-size:13.5px;color:var(--muted)">Prof. Tan reads these Monday night and opens Tuesday’s class with the most common ones.</p></div>
+  <div class="note info"><b>Coming back later:</b> elasticity and MR = MC return in the Week 13 quiz and on the final exam, in new industries. Spacing the practice out helps you keep it.</div>
+  ${done ? `<div class="row"><button class="btn" id="reset">Start the module over</button></div>` : ""}
+  ${D.nav("")}`;
+  qa("[data-k]").forEach(b => b.onclick = () => { s.post[+b.dataset.k] = b.dataset.v === "1"; D.refresh(); });
+  qa("[data-c]").forEach(b => b.onclick = () => { s.postConf = +b.dataset.c; D.refresh(); });
+  $("mud").oninput = e => { s.muddy = e.target.value; D.save(); };
+  if ($("reset")) $("reset").onclick = () => D.reset();
+}
+D.render();
+</script>
+</body>
+</html>

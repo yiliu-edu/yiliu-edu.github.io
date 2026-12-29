@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price It Right · Yi Liu</title>
+<meta name="description" content="Case study: Price It Right, a pricing week for an undergraduate Microeconomics for Managers course, redesigned from a 12-lecture slide set into a pre-class simulation, a role-play case and a decision memo, with a Canvas module and a content audit. Designed and built by Yi Liu.">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<meta property="og:title" content="Price It Right · Yi Liu">
+<meta property="og:description" content="Case study: Price It Right, a pricing week for an undergraduate Microeconomics for Managers course, redesigned from a 12-lecture slide set into a pre-class simulation, a role-play case and a decision memo, with a Canvas module and a content audit. Designed and built by Yi Liu.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Bowlby+One&family=Montserrat:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css?v=17">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="site" href="index.html"><svg aria-hidden="true" viewBox="4 6 58 52"><g>
+  <!-- fox, emoji-style -->
+  <path d="M13.5 29 L15.6 12.6 C15.8 11.4 16.8 11 17.7 11.8 L26.5 20.5 Z" fill="#F07F1F"/>
+  <path d="M36.5 29 L34.4 12.6 C34.2 11.4 33.2 11 32.3 11.8 L23.5 20.5 Z" fill="#F07F1F"/>
+  <path d="M16.6 24.5 L17.6 15.2 L22.8 20.3 Z" fill="#C8601A"/>
+  <path d="M33.4 24.5 L32.4 15.2 L27.2 20.3 Z" fill="#C8601A"/>
+  <path d="M25 18.2 C32.2 18.2 37 22.4 37.6 28.2 L41 33.6 C37 34.6 33.6 39.4 25 41 C16.4 39.4 13 34.6 9 33.6 L12.4 28.2 C13 22.4 17.8 18.2 25 18.2 Z" fill="#F28A26"/>
+  <path d="M9 33.6 C13.2 31.4 18.6 31.2 21.8 33 C23 35.2 23.9 36.2 25 36.2 C26.1 36.2 27 35.2 28.2 33 C31.4 31.2 36.8 31.4 41 33.6 C37 34.8 33.6 39.4 25 41 C16.4 39.4 13 34.8 9 33.6 Z" fill="#FFFFFF"/>
+  <ellipse cx="20.4" cy="28.3" rx="1.9" ry="2.3" fill="#1C2B44"/><ellipse cx="29.6" cy="28.3" rx="1.9" ry="2.3" fill="#1C2B44"/>
+  <circle cx="21" cy="27.5" r="0.65" fill="#FFFFFF"/><circle cx="30.2" cy="27.5" r="0.65" fill="#FFFFFF"/>
+  <path d="M23.1 35 C23.1 34.1 26.9 34.1 26.9 35 C26.9 36 25.8 37 25 37 C24.2 37 23.1 36 23.1 35 Z" fill="#1C2B44"/>
+  <!-- learning path: nodes rising to a star -->
+  <path d="M41.5 29 L46.5 22.5 L51.5 24.5 L56 16" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 2.6" fill="none"/>
+  <circle cx="41.5" cy="29" r="1.9" fill="#FFFFFF"/>
+  <circle cx="46.5" cy="22.5" r="1.9" fill="#FFFFFF"/>
+  <circle cx="51.5" cy="24.5" r="1.9" fill="#FFFFFF"/>
+  <path d="M56.5 9.6 L58 12.9 L61.5 13.3 L58.9 15.7 L59.6 19.2 L56.5 17.4 L53.4 19.2 L54.1 15.7 L51.5 13.3 L55 12.9 Z" fill="#FF9F2E"/>
+  <!-- book -->
+  <path d="M6 42 C14 39.5 23 39.5 32 43.5 C41 39.5 50 39.5 58 42 V55 C50 52.5 41 52.5 32 56.5 C23 52.5 14 52.5 6 55 Z" fill="#FFFFFF"/>
+  <path d="M32 43.5 V56.5" stroke="#3878BC" stroke-width="1.6"/>
+  <path d="M10.2 45.6 L11.7 47.1 L14.4 44" stroke="#1C4587" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M16.5 45.9 C20 45.3 23.5 45.5 27.5 46.6" stroke="#9FC1E6" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+  <path d="M10.2 49.6 L11.7 51.1 L14.4 48" stroke="#1C4587" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M16.5 49.9 C20 49.3 23.5 49.5 27.5 50.6" stroke="#9FC1E6" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+  <!-- tangerine sitting on the right page -->
+  <ellipse cx="46" cy="47.3" rx="6" ry="1.3" fill="#9FC1E6" opacity=".7"/>
+  <circle cx="46" cy="41.5" r="6.4" fill="#FF9F2E"/>
+  <circle cx="43.9" cy="39.4" r="1.6" fill="#FFC77A"/>
+  <path d="M46 35.3 C47.4 32.3 50.6 31.4 52.9 32.4 C51.5 35 48.7 35.9 46 35.3 Z" fill="#FFFFFF"/>
+  <path d="M46 35.5 L45.5 33.2" stroke="#1C4587" stroke-width="1.1" stroke-linecap="round"/>
+</g>
+</svg><span>Yi Liu</span></a>
+    <button class="search-btn" id="search-btn" aria-expanded="false" aria-controls="searchpanel" aria-label="Search this site"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <nav class="links" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <div class="dd cur"><a href="work.html">Portfolio <span aria-hidden="true">▾</span></a><div class="panel"><a href="workplace-learning.html">Workplace Learning</a><a href="higher-education.html">Higher Education</a><a href="educator-development.html">Educator Development</a><a href="content-systems.html">Content Systems</a></div></div>
+      <a href="approach.html">Approach</a>
+      <a href="about.html">About Me</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="searchpanel" id="searchpanel" hidden>
+    <div class="wrap">
+      <label for="q" class="sr">Search this site</label>
+      <input id="q" type="search" placeholder="Search projects, skills, frameworks…" autocomplete="off">
+      <ul id="results" aria-live="polite"></ul>
+    </div>
+  </div>
+</header>
+<main>
+<div class="ptitle wrap">
+  <p style="margin:0 0 6px"><a href="higher-education.html" style="color:var(--blue);text-decoration:none">← Higher Education</a></p>
+  <h1>Price It Right</h1>
+  <p class="measure">Case study: two lecture weeks of an undergraduate Microeconomics for Managers course, rebuilt as one case-based week. Business students work as a pricing analyst for a cable car company, find the most profitable price, design a fair two-tier price and defend it to the board.</p>
+  <div class="btns" style="justify-content:center;margin-top:16px"><a class="btn primary" href="demos/price-it-right.html#full">Try the module</a><a class="btn" href="#demo">Play it on this page</a><a class="btn" href="#audit">See the content audit</a></div>
+</div>
+<div class="wrap"><hr class="rule"></div>
+<section class="wrap prose" style="padding-top:0">
+  <div class="two">
+    <h2>The problem</h2>
+    <div class="prose">
+      <p class="measure">Business schools teach microeconomics because managers make economic decisions every day: what to charge, whether to enter a market, who really pays a new tax. But the course is often taught the way economics departments teach it, around concepts and public policy. Business students learn to draw a marginal revenue curve and still can’t tell a manager what price to set.</p>
+      <p class="measure">I started from a real 12-lecture slide set for a full semester of introductory microeconomics: 940 slides, 78 per lecture on average. The examples are vivid and the worked numbers are clear, but students watch the practice happen on the slides and first try it alone in an after-class quiz. Every lecture ends with “what should the government do?”, not “what should we do?”</p>
+      <p class="measure">For this project I placed that content in a fictional course, BUS 210 Microeconomics for Managers at Harborview School of Business, and redesigned the pricing weeks: monopoly and price discrimination.</p>
+      <p class="muted" style="font-size:14px">The slide set is real course material I studied as the starting point. To respect its author, no slide text, figures or examples are reproduced here or in the module; the course, instructor and case are fictional and all case material is original.</p>
+    </div>
+  </div>
+  <div class="two">
+    <h2>Goal and action map</h2>
+    <div class="prose">
+      <p class="measure"><b>Goal:</b> Students can recommend and defend a price using elasticity and marginal reasoning, and weigh profit against fairness. On the final exam, scores on pricing questions set in new industries rise by 10 points over the lecture-only term, and 85% of memos score “excellent” on using the evidence.</p>
+      <div class="amap">
+        <div><span class="lbl">Goal</span><p>Recommend a price a manager can act on, and defend it</p></div>
+        <div><span class="lbl">What students must do</span><ul><li>Read price sensitivity from test data</li><li>Find the profit-maximizing price</li><li>Ignore costs that don’t change the decision</li><li>Design a price for each customer group</li><li>Defend the plan to people who disagree</li></ul></div>
+        <div><span class="lbl">Practice</span><ul><li>Elasticity from Kestrel Peak’s price tests</li><li>Price slider with a live marginal readout</li><li>The CFO’s fixed-cost question</li><li>Two-segment pricing and a hurdle sort</li><li>Board meeting role-play and memo</li></ul></div>
+        <div><span class="lbl">Minimum information</span><ul><li>Midpoint elasticity</li><li>Marginal revenue = marginal cost</li><li>Hurdles and resale</li><li>Fairness and framing</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="two" id="audit">
+    <h2>Content audit</h2>
+    <div class="prose">
+      <p class="measure">Before designing anything, I counted and read all 12 lectures. The audit decided what to keep, not just what to change.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Finding</th><th>Evidence</th><th>Redesign response</th></tr></thead>
+        <tbody>
+        <tr><td>Strong local examples and worked numbers</td><td>Nearly every concept is built from a small table before it’s generalized</td><td>Keep the approach; the Kestrel Peak case is built the same way</td></tr>
+        <tr><td>Long lectures</td><td>940 slides; three lectures pass 90</td><td>A 90-minute pre-class module carries the core idea; class time goes to practice and argument</td></tr>
+        <tr><td>Practice happens after class, alone</td><td>The lecturer answers the questions on the slides</td><td>Worked example, then faded problems with instant feedback inside the module</td></tr>
+        <tr><td>Policy framing, not management</td><td>Lectures end on what government should do</td><td>Every week opens with a manager’s question; policy becomes one stakeholder</td></tr>
+        <tr><td>Quizzes are the only assessment</td><td>Each lecture’s routine ends in a quiz</td><td>Decision memo and a board-meeting case</td></tr>
+        <tr><td>Few text alternatives</td><td>214 of 304 pictures have no alt text; 52 of 940 slides have speaker notes</td><td>Text descriptions for every chart; a facilitation guide anyone can run</td></tr>
+        </tbody>
+      </table></div>
+      <div class="files"><a class="file" href="kit/bus-micro/content-audit.md"><b>content-audit.md</b><span>Counts per lecture, keep / cut / revise</span></a></div>
+    </div>
+  </div>
+  <div class="two">
+    <h2>A semester of manager’s questions</h2>
+    <div class="prose">
+      <p class="measure">The redesign idea applies to the whole course: each of the 12 lectures becomes a question a manager faces, with its own case and signature activity. Price It Right is the fully built week.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Week</th><th>Lecture topic</th><th>Manager’s question</th></tr></thead>
+        <tbody>
+        <tr><td>1</td><td>Cost-benefit analysis</td><td>Is this project worth doing, and what should we leave out of the numbers?</td></tr>
+        <tr><td>2</td><td>Comparative advantage</td><td>What should we make ourselves, and what should we buy in?</td></tr>
+        <tr><td>3–4</td><td>Supply, demand, comparative statics</td><td>A shock just hit our supplier. What happens to our costs and sales?</td></tr>
+        <tr><td>5</td><td>Elasticity</td><td>If we raise prices, will revenue go up?</td></tr>
+        <tr><td>6–7</td><td>Taxes, price controls</td><td>Who really pays the new tax? The city is capping prices: how do we plan?</td></tr>
+        <tr><td>8–9</td><td>Externalities, public goods</td><td>A carbon price is coming. Why won’t anyone pay for shared services?</td></tr>
+        <tr><td>10</td><td>Competitive firms</td><td>Should we enter, stay or shut down?</td></tr>
+        <tr><td><b>11</b></td><td><b>Monopoly and price discrimination</b></td><td><b>What price earns the most, and should different customers pay different prices?</b></td></tr>
+        <tr><td>12–13</td><td>Capstone and review</td><td>Put it together: price, enter or lobby?</td></tr>
+        </tbody>
+      </table></div>
+      <p class="measure">Monopoly and price discrimination were two lectures; the second opens by revisiting the first. Merging them into one case-based week frees Week 12 for a capstone where students choose which tools to use.</p>
+      <div class="files"><a class="file" href="kit/bus-micro/course-map.md"><b>course-map.md</b><span>Learners, outcomes, 13-week map, Week 11 alignment and module structure</span></a></div>
+    </div>
+  </div>
+  <div class="two">
+    <h2>Objectives and alignment</h2>
+    <div class="prose">
+      <div class="tablewrap"><table>
+        <thead><tr><th>#</th><th>Module objective</th><th>Bloom</th><th>Practice</th><th>Assessment</th></tr></thead>
+        <tbody>
+        <tr><td>11.1</td><td>Calculate price elasticity from price-test data and predict the effect on revenue</td><td>Apply</td><td>Worked example, then two faded problems</td><td>Quiz items from a bank of 6; memo</td></tr>
+        <tr><td>11.2</td><td>Find the profit-maximizing price with marginal revenue and marginal cost, and explain why it differs from the revenue-maximizing price</td><td>Apply / Analyze</td><td>Price slider with a live marginal readout</td><td>Quiz items from a bank of 8; memo</td></tr>
+        <tr><td>11.3</td><td>Explain why a change in fixed cost doesn’t change the best price</td><td>Understand</td><td>Fixed-cost toggle; the CFO’s question</td><td>Quiz items from a bank of 4</td></tr>
+        <tr><td>11.4</td><td>Design a price-discrimination scheme that sorts customers and blocks resale</td><td>Create</td><td>Two-segment pricing; sort six hurdles</td><td>Memo; quiz items from a bank of 5</td></tr>
+        <tr><td>11.5</td><td>Recommend a pricing plan, weighing profit, total surplus and perceived fairness</td><td>Evaluate</td><td>Framing poll, “who wins” table, memo builder, board meeting</td><td>Decision memo (rubric)</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="two">
+    <h2>Design decisions</h2>
+    <div class="decisions">
+      <div class="decision"><h3>Start with a job, not a definition</h3><p>The module opens with a memo from the COO. Every concept arrives when the student needs it to answer her question.</p></div>
+      <div class="decision"><h3>Show it worked, then fade</h3><p>One elasticity is worked out in full; students do the next two, with a more specific hint after a second miss (Renkl &amp; Atkinson, 2003).</p></div>
+      <div class="decision"><h3>Make “marginal” visible</h3><p>As the price slider moves, a readout shows the extra revenue from one more rider next to its $6 cost. Students find MR = MC before they see the formula; the algebra is optional.</p></div>
+      <div class="decision"><h3>A trap worth falling into</h3><p>The profit curve has a lower peak at $21, where residents still ride. Students who stop there get feedback that sets up the next page: the best single price shuts out every resident.</p></div>
+      <div class="decision"><h3>Fairness is part of the answer</h3><p>The same prices are framed two ways, and students predict which draws more complaints, using research on fairness judgments (Kahneman, Knetsch &amp; Thaler, 1986). The memo has a fairness section.</p></div>
+      <div class="decision"><h3>Class time for arguing</h3><p>The module prepares students for a board-meeting role-play. Moving practice into class rests on strong evidence that active learning beats lecture (Freeman et al., 2014).</p></div>
+    </div>
+  </div>
+</section>
+<section class="wrap" id="demo" aria-labelledby="demo-h" style="padding-top:8px">
+  <div class="sechead">
+    <h2 id="demo-h">Try the module yourself</h2>
+    <p class="muted measure">You play a BUS 210 student: read Kestrel Peak’s price tests, find the most profitable price, design a two-tier price and a hurdle, and draft a memo to the COO. Progress is saved in your browser.</p>
+  </div>
+  <div class="demo">
+    <div class="bar2"><span>Price It Right · BUS 210 Week 11</span><a href="demos/price-it-right.html#full">Open full screen ↗</a></div>
+    <iframe src="demos/price-it-right.html" title="Price It Right · BUS 210 Week 11 module"></iframe>
+  </div>
+</section>
+<section class="wrap prose" aria-labelledby="case-h">
+  <div class="two">
+    <h2 id="case-h">The case session and the memo</h2>
+    <div class="prose">
+      <p class="measure">On Thursday, teams play four roles on the Kestrel Peak board: the COO, a CFO who wants to pass fixed costs on to riders, the residents’ association and the city tourism office. After a mixed-team negotiation, the board votes. The debrief asks why the winning plan differs from the most profitable one. A facilitation guide lets a TA or co-instructor run it.</p>
+      <p class="measure">Friday’s memo is the individual evidence. It follows the Transparency in Learning and Teaching format: purpose, task and criteria up front, with an example opening and a feedback bank for grading 90 memos. Transparent assignments like this have been linked to better outcomes for first-generation and underserved students (Winkelmes et al., 2016).</p>
+      <div class="files">
+        <a class="file" href="kit/bus-micro/case-discussion-guide.md"><b>case-discussion-guide.md</b><span>Roles, 80-minute run of show, debrief, misconceptions</span></a>
+        <a class="file" href="kit/bus-micro/memo-assignment.md"><b>memo-assignment.md</b><span>Purpose, task, rubric, example, feedback bank</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="two">
+    <h2>Quality and accessibility</h2>
+    <div class="prose">
+      <p class="measure">I reviewed the week against the eight General Standards of the Quality Matters Higher Education Rubric and against WCAG 2.1 AA. This is an informal self-review, not an official QM review.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Area</th><th>What’s in place</th></tr></thead>
+        <tbody>
+        <tr><td>Overview and objectives</td><td>The brief, workload, due dates and help on the first page; five measurable objectives linked to course outcomes</td></tr>
+        <tr><td>Assessment</td><td>Memo rubric visible before submission; practice quiz before the graded quiz; two attempts</td></tr>
+        <tr><td>Accessibility</td><td>Keyboard access, text descriptions for the chart, formulas as text, nothing timed, feedback in words as well as color</td></tr>
+        <tr><td>Universal Design for Learning</td><td>Numbers, chart and plain words for each idea; optional algebra; students may argue against the module’s plan</td></tr>
+        </tbody>
+      </table></div>
+      <div class="files"><a class="file" href="kit/bus-micro/quality-review.md"><b>quality-review.md</b><span>QM General Standards, WCAG and UDL checks, follow-ups</span></a></div>
+    </div>
+  </div>
+</section>
+<section class="wrap prose" aria-labelledby="lms-h">
+  <div class="two">
+    <h2 id="lms-h">LMS-ready: Canvas module</h2>
+    <div class="prose">
+      <div class="tablewrap"><table><thead><tr><th style="width:32%">What the LMS receives</th><th>Details</th></tr></thead><tbody>
+      <tr><td>Week 11 · Pricing with Market Power</td><td>One module, 11 items in order: overview, two OpenStax readings, link to the interactive, practice quiz, muddiest point, Tuesday workshop, Thursday role briefs, decision memo, Week 11 quiz, wrap-up</td></tr>
+      <tr><td>Quizzes</td><td>Practice quiz with unlimited attempts; graded quiz with 5 sample items (the full course draws 10 from banks)</td></tr>
+      <tr><td>Set up after import</td><td>Memo as a graded assignment with its rubric, quiz banks, role brief release date, Week 13 spaced items</td></tr>
+      </tbody></table></div>
+      <div class="files">
+        <a class="file" href="kit/lms/bus210-week11-canvas.imscc"><b>bus210-week11-canvas.imscc</b><span>IMS Common Cartridge 1.1 for Canvas import</span></a>
+        <a class="file" href="kit/lms/canvas-import-guide.md"><b>canvas-import-guide.md</b><span>Import steps and set-up after import</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="two">
+    <h2>How I use AI to build it</h2>
+    <div class="prose">
+      <p class="measure">AI speeds up the reading and drafting; I check the economics and the numbers myself.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>#</th><th>Step</th><th>AI does</th><th>A person checks the output</th></tr></thead>
+        <tbody>
+        <tr><td>1</td><td>Content audit</td><td>Extracted text and counted slides, images and notes across 12 decks</td><td>Read every lecture’s structure; decided keep, cut or revise</td></tr>
+        <tr><td>2</td><td>Case numbers</td><td>Proposed demand curves that give clean answers</td><td>Recomputed every price, elasticity and surplus figure by hand and in code</td></tr>
+        <tr><td>3</td><td>Quiz items and feedback</td><td>Drafted new-industry scenarios and wrong-answer feedback</td><td>Checked each against its objective; the faculty partner would review before launch</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="two">
+    <h2>Evaluation plan (Kirkpatrick)</h2>
+    <div class="prose">
+      <div class="tablewrap"><table>
+        <thead><tr><th>#</th><th>Level</th><th>Measure</th><th>How and when</th></tr></thead>
+        <tbody>
+        <tr><td>1</td><td>Reaction</td><td>Confidence before and after; muddiest point</td><td>End of the module and Tuesday’s class</td></tr>
+        <tr><td>2</td><td>Learning</td><td>Week 11 quiz by objective; memo rubric scores</td><td>Week 11, compared with the lecture-only term</td></tr>
+        <tr><td>3</td><td>Behavior</td><td>Whether capstone teams use elasticity and marginal reasoning unprompted</td><td>Week 12 pitches, scored on a shared rubric</td></tr>
+        <tr><td>4</td><td>Results</td><td>Final exam pricing items in new industries; course evaluations on relevance to business</td><td>End of term, compared with the previous term</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted" style="font-size:14px">Targets and measures describe a plan for a real course. This is a concept project built for a fictional school, so it has no outcome data yet.</p>
+    </div>
+  </div>
+  <div class="two">
+    <h2>Framework check</h2>
+    <div class="prose">
+      <div class="tablewrap"><table>
+        <thead><tr><th>Framework</th><th>How it shows up</th><th>What I’d test next</th></tr></thead>
+        <tbody>
+        <tr><td>Backward design and Bloom’s taxonomy</td><td>Each objective has practice and an assessment at the same level; memo for Evaluate</td><td>Item analysis on the quiz banks after the first term</td></tr>
+        <tr><td>Case-based and flipped learning</td><td>Pre-class module, then workshop and role-play in class</td><td>How many students finish the module before Tuesday</td></tr>
+        <tr><td>Worked examples and fading</td><td>One full example, two faded problems, hints that get more specific</td><td>Think-aloud sessions with students who feel least confident in math</td></tr>
+        <tr><td>Quality Matters</td><td>Self-review against all eight General Standards</td><td>A full course review by certified QM reviewers</td></tr>
+        <tr><td>Universal Design for Learning</td><td>Several representations, optional algebra, choice in the memo</td><td>Screen reader testing of the sliders</td></tr>
+        <tr><td>Retrieval practice and spacing</td><td>Gut check, practice quiz, Week 13 return</td><td>Week 13 scores on pricing items compared with other topics</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="two">
+    <h2>Research behind the module</h2>
+    <div class="prose">
+      <ul class="measure" style="font-size:15px">
+        <li>Freeman, S., Eddy, S. L., McDonough, M., Smith, M. K., Okoroafor, N., Jordt, H., &amp; Wenderoth, M. P. (2014). Active learning increases student performance in science, engineering, and mathematics. <i>Proceedings of the National Academy of Sciences, 111</i>(23), 8410–8415.</li>
+        <li>Kahneman, D., Knetsch, J. L., &amp; Thaler, R. (1986). Fairness as a constraint on profit seeking: Entitlements in the market. <i>American Economic Review, 76</i>(4), 728–741.</li>
+        <li>Renkl, A., &amp; Atkinson, R. K. (2003). Structuring the transition from example study to problem solving in cognitive skill acquisition: A cognitive load perspective. <i>Educational Psychologist, 38</i>(1), 15–22.</li>
+        <li>Winkelmes, M., Bernacki, M., Butler, J., Zochowski, M., Golanics, J., &amp; Weavil, K. H. (2016). A teaching intervention that increases underserved college students’ success. <i>Peer Review, 18</i>(1/2), 31–36.</li>
+        <li>OpenStax. <i>Principles of Microeconomics 3e</i>, sections 5.1 and 9.2. Openly licensed textbook.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="nextcase">
+    <a class="btn" href="why-we-forget-case-study.html">← Why We Forget</a>
+    <a class="btn primary" href="ai-in-your-course-case-study.html">Next: AI in Your Course</a>
+  </div>
+</section>
+  <div class="collab">
+    <h2>Let’s Collaborate!</h2>
+    <div class="icons"><a class="icon" href="https://www.linkedin.com/in/louisely1003/" target="_blank" rel="noopener" aria-label="Yi Liu on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="9.5" width="3.2" height="10" fill="#fff"/><circle cx="6.1" cy="6.2" r="1.9" fill="#fff"/><path d="M10 9.5h3v1.5c.6-1 1.8-1.8 3.4-1.8 2.6 0 3.6 1.6 3.6 4.4v5.9h-3.2v-5.3c0-1.4-.4-2.3-1.6-2.3-1.3 0-2 .9-2 2.4v5.2H10z" fill="#fff"/></svg></a><a class="icon" href="mailto:eloisely1003@gmail.com" aria-label="Email Yi Liu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div>
+    <p class="muted" style="font-size:14px">eloisely1003@gmail.com</p>
+  </div>
+</main>
+<footer><div class="wrap"><span>© 2026 Yi Liu. Harborview School of Business, BUS 210, Prof. Grace Tan and Kestrel Peak Cable Car are fictional, created for this portfolio.</span><span><a href="contact.html">Contact</a></span></div></footer>
+<script>
+(function(){var b=document.getElementById("menu-btn"),n=document.getElementById("nav");
+b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});})();
+</script>
+<script src="js/search.js?v=39" defer></script>
+</body>
+</html>

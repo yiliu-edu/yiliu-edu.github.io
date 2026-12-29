@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3878BC"/><stop offset="1" stop-color="#1C4587"/></linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <circle cx="860" cy="70" r="170" fill="#fff" opacity=".06"/>
+  <circle cx="90" cy="520" r="140" fill="#fff" opacity=".06"/>
+  <!-- cable car -->
+  <path d="M640 40 L930 150" stroke="#9EC5EE" stroke-width="3"/>
+  <g transform="translate(786 96) rotate(21)"><path d="M0 0 V22" stroke="#E6EEF9" stroke-width="3"/><rect x="-30" y="22" width="60" height="44" rx="10" fill="#F28A26"/><rect x="-22" y="30" width="18" height="16" rx="3" fill="#18263A" opacity=".75"/><rect x="4" y="30" width="18" height="16" rx="3" fill="#18263A" opacity=".75"/></g>
+  <text x="64" y="92" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="20" letter-spacing="3" fill="#9EC5EE">BUS 210 · WEEK 11 · BUSINESS SCHOOL</text>
+  <text x="64" y="160" font-family="Bitter,Georgia,serif" font-weight="800" font-size="60" fill="#fff">Price It Right</text>
+  <text x="64" y="204" font-family="Bitter,Georgia,serif" font-size="24" fill="#E6EEF9">Find the most profitable price, then defend it to the board.</text>
+  <!-- chart card -->
+  <rect x="64" y="246" width="832" height="250" rx="22" fill="#fff"/>
+  <text x="96" y="286" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="16" letter-spacing="1.5" fill="#2F62B5">DAILY CONTRIBUTION BY TICKET PRICE</text>
+  <g stroke="#E3E7EC" stroke-width="2"><line x1="120" x2="860" y1="330" y2="330"/><line x1="120" x2="860" y1="400" y2="400"/><line x1="120" x2="860" y1="466" y2="466"/></g>
+  <line x1="350" x2="350" y1="306" y2="466" stroke="#B4461A" stroke-width="2" stroke-dasharray="5 6"/>
+  <polyline points="120,418 170,384 220,362 270,352 300,350 330,356 350,362 380,352 420,342 470,336 498,335 530,337 580,345 630,360 680,380 730,404 780,430 830,456 860,466" fill="none" stroke="#1C4587" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="498" cy="335" r="13" fill="#F28A26" stroke="#18263A" stroke-width="3"/>
+  <rect x="524" y="300" width="208" height="38" rx="10" fill="#18263A"/>
+  <text x="628" y="325" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#fff">$33 · MR = MC</text>
+  <text x="120" y="488" font-family="Montserrat,Arial,sans-serif" font-size="14" fill="#5A5F66">$10</text>
+  <text x="836" y="488" font-family="Montserrat,Arial,sans-serif" font-size="14" fill="#5A5F66">$55</text>
+</svg>
