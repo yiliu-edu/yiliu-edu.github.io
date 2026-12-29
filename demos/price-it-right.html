@@ -8,82 +8,257 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Price It Right · BUS 210 Week 11</title>
 <meta name="author" content="Yi Liu">
-<meta name="description" content="Week 11 pre-class module for an undergraduate Microeconomics for Managers course: students act as a pricing analyst for a cable car company, read elasticity from price tests, find the profit-maximizing price, design a two-tier price and write a decision memo. Designed and developed by Yi Liu, 2026.">
+<meta name="description" content="Week 11 pre-class module for an undergraduate Microeconomics for Managers course, shown in a Canvas-style course shell with designer notes and a built-in Quality Matters and WCAG 2.1 AA review. Students act as a pricing analyst for a cable car company. Designed and developed by Yi Liu, 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700;800&family=Montserrat:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="demo-base.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap">
 <style>
-.brief{border:1px solid var(--line);border-radius:14px;background:#FCFDFF;padding:16px 18px;font-size:15px;display:flex;flex-direction:column;gap:8px}
-.brief .hd{font:600 12.5px/1.5 var(--sans);color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px}
+/* Canvas-style course shell. Colors checked for WCAG 2.1 AA: text 4.5:1, UI component borders 3:1. */
+:root{
+  --ink:#2D3B45; --muted:#556572; --line:#C7CDD1; --ctl:#73818C; --soft:#F5F5F5; --brand:#0770A3; --brand-soft:#E6F1F8;
+  --gnav:#394B58; --good:#087A40; --good-soft:#E8F5EE; --warn:#C8102E; --warn-soft:#FDEDEE; --amber:#B04600; --amber-soft:#FFF4E5;
+  --sans:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif; --serif:var(--sans); --navy:var(--ink); --bar:var(--brand); --blue:var(--brand); --tint:var(--brand-soft);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:16px/1.5 var(--sans);color:var(--ink);background:#fff}
+h1,h2,h3{margin:0;line-height:1.25;font-weight:400}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;box-shadow:0 0 0 4px #fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--brand);color:#fff;padding:10px 16px;border-radius:4px;font-weight:700;text-decoration:none}
+.skip:focus{top:8px}
+/* layout */
+.shell{display:grid;grid-template-columns:84px minmax(0,1fr);min-height:100vh}
+.gnav{background:var(--gnav);color:#fff;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:4px;position:sticky;top:0;height:100vh}
+.gnav .logo{width:56px;height:56px;border-radius:8px;background:#fff;color:var(--gnav);display:grid;place-items:center;font:900 15px var(--sans);letter-spacing:.04em;margin-bottom:10px}
+.gnav .gi{width:84px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0;font-size:12px;color:#fff}
+.gnav .gi svg{width:26px;height:26px}
+.gnav .gi.on{background:#fff;color:var(--brand)}
+.app{min-width:0;display:flex;flex-direction:column}
+.crumbs{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 24px;border-bottom:1px solid var(--line)}
+.hamb{border:0;background:none;color:var(--brand);width:40px;height:40px;border-radius:4px;display:grid;place-items:center;flex:none}
+.hamb svg{width:24px;height:24px}
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:16px;min-width:0}
+.crumbs li{display:flex;align-items:center;gap:6px}
+.crumbs li+li::before{content:"›";color:var(--muted)}
+.crumbs .lk{border:0;background:none;padding:2px 0;color:var(--brand);text-decoration:none;font-size:16px}
+.crumbs .lk:hover{text-decoration:underline}
+.crumbs [aria-current]{color:var(--ink)}
+.crumbs .right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ctl);background:#fff;border-radius:4px;padding:6px 12px;font-size:14px;min-height:36px}
+.toggle .sw{width:30px;height:16px;border-radius:99px;background:#fff;border:1px solid var(--ctl);position:relative;flex:none}
+.toggle .sw::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:var(--ctl);transition:left .15s}
+.toggle[aria-pressed="true"]{border-color:var(--brand);color:var(--brand)}
+.toggle[aria-pressed="true"] .sw{background:var(--brand);border-color:var(--brand)}
+.toggle[aria-pressed="true"] .sw::after{left:16px;background:#fff}
+#pf-back a{font-size:14px;font-weight:700;text-decoration:none;border-radius:4px;padding:7px 12px;display:inline-block}
+.cols{display:grid;grid-template-columns:200px minmax(0,1fr);flex:1}
+.cnav{padding:18px 0 18px 24px}
+.cnav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.cnav button{width:100%;text-align:left;border:0;border-left:3px solid transparent;background:none;color:var(--brand);padding:7px 10px;font-size:15px;border-radius:0}
+.cnav button:hover{text-decoration:underline}
+.cnav button[aria-current="page"]{border-left-color:var(--ink);color:var(--ink);font-weight:700}
+.cnav .muted{font-size:12.5px;color:var(--muted);padding:10px 10px 0;display:block}
+main{min-width:0;display:flex;flex-direction:column}
+#stage{padding:22px 32px 32px;max-width:1000px;display:flex;flex-direction:column;gap:18px;flex:1}
+#stage h1{font-size:2rem;font-weight:400;outline:none}
+#stage h2{font-size:1.35rem;font-weight:700}
+#stage h3{font-size:1.05rem;font-weight:700}
+.itemmeta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:var(--soft);border:1px solid var(--line);border-radius:4px;font-size:14px}
+.itemmeta .mtr{flex:1 1 160px;height:8px;background:#fff;border:1px solid var(--ctl);border-radius:99px;overflow:hidden;min-width:120px}
+.itemmeta .mtr i{display:block;height:100%;background:var(--good)}
+.req{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.req.ok{color:var(--good)}
+.seq{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 32px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;z-index:5}
+.seq .lockmsg{font-size:14px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+/* content components (class names shared with the original module) */
+.lead{font-size:1.05rem;max-width:72ch}
+.part{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.btn{font-weight:400;border-radius:4px;padding:8px 16px;border:1px solid var(--ctl);background:var(--soft);color:var(--ink);min-height:40px}
+.btn:hover:not(:disabled){background:#EBEDEE}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover:not(:disabled){background:#065E8A}
+.btn:disabled{cursor:not-allowed;opacity:.55}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.navrow{display:flex}
+.note{position:relative;border:1px solid var(--good);border-radius:4px;background:#fff;max-width:860px;font-size:15px;padding:10px 14px 10px 54px;min-height:44px}
+.note::before{content:"✓";position:absolute;left:0;top:0;bottom:0;width:40px;background:var(--good);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px}
+.note.warn{border-color:var(--warn)}.note.warn::before{content:"!";background:var(--warn)}
+.note.info{border-color:var(--brand)}.note.info::before{content:"i";background:var(--brand);font-style:italic;font-family:Georgia,serif}
+.note.amber{border-color:var(--amber)}.note.amber::before{content:"!";background:var(--amber)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;border:1px solid var(--ctl);background:#fff;border-radius:4px;padding:10px 14px;color:var(--ink);font-size:15px;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--brand);background:var(--brand-soft)}
+.opt.ok{border:2px solid var(--good);background:var(--good-soft)}
+.opt.ok::after{content:"  ✓ Correct";font-weight:700;color:var(--good)}
+.opt.bad{border:2px solid var(--warn);background:var(--warn-soft)}
+.opt.bad::after{content:"  ✗ Not this one";font-weight:700;color:var(--warn)}
+.opt:disabled{cursor:default}
+.opt:disabled:not(.ok):not(.bad){color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.pick{text-align:left;border:1px solid var(--ctl);background:#fff;border-radius:4px;padding:10px 13px;display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.pick b{color:var(--ink)}
+.pick span{font-size:14px;color:var(--muted)}
+.pick[aria-pressed="true"]{border:2px solid var(--brand);background:var(--brand-soft);padding:9px 12px}
+.pick[aria-pressed="true"] b::before{content:"✓ ";color:var(--brand)}
+.out{font:13.5px/1.65 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:12px 14px;white-space:pre-wrap;overflow:auto}
+.doc{border:1px solid var(--line);border-radius:4px;padding:14px 18px;font-size:15px}
+.doc h3{margin:10px 0 4px}.doc h3:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:700;color:var(--ink);font-size:14px}
+tbody th{background:#fff;font-size:15px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+.qnum{font-size:14px;color:var(--muted)}
+.big{font:900 30px var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.brief{border:1px solid var(--line);border-radius:4px;padding:16px 18px;font-size:15.5px;display:flex;flex-direction:column;gap:8px}
+.brief .hd{font-size:14px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px}
 .brief .hd b{color:var(--ink)}
 .olist{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-.olist li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;font-size:15px}
-.olist .id{font:700 12px var(--sans);color:var(--blue);padding-top:3px}
-.tf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.olist li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px}
+.olist .id{font-weight:700;color:var(--brand);font-size:14px;padding-top:2px}
+.tf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:4px;padding:10px 12px}
 .tf .btns2{display:flex;gap:6px}
-.chip2{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font:600 13px var(--sans);color:var(--ink)}
-.chip2[aria-pressed="true"]{background:var(--bar);border-color:var(--bar);color:#fff}
+.chip2{border:1px solid var(--ctl);background:#fff;border-radius:4px;padding:6px 14px;font-size:14px;color:var(--ink);min-height:36px}
+.chip2[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip2[aria-pressed="true"]::before{content:"✓ "}
 .chip2:disabled{cursor:default}
-.scale{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;color:var(--ink)}
-.scale[aria-pressed="true"]{background:var(--bar);color:#fff;border-color:var(--bar)}
-textarea,input[type=text],select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+.scale{width:44px;height:44px;border-radius:4px;border:1px solid var(--ctl);background:#fff;font-weight:700}
+.scale[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+textarea,input[type=text],select{width:100%;border:1px solid var(--ctl);border-radius:4px;padding:9px 12px;background:#fff;color:var(--ink);min-height:40px}
 textarea{min-height:96px;resize:vertical}
 input.num{width:110px;font-variant-numeric:tabular-nums}
+.label{font-size:14px;font-weight:700;color:var(--ink)}
 .chart{width:100%;max-width:660px;height:auto}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font:600 12.5px var(--sans);color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
 .legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
-.script{border:1px solid var(--line);border-radius:12px;background:#FCFDFF}
-.script summary{cursor:pointer;padding:10px 14px;font:600 14px var(--sans);color:var(--navy)}
+.script{border:1px solid var(--line);border-radius:4px}
+.script summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--brand);min-height:44px}
 .script div{padding:0 14px 12px;font-size:15px}
-.formula{font:600 15px/1.7 var(--sans);background:var(--soft);border-radius:12px;padding:12px 14px;color:var(--navy);overflow-x:auto}
-.formula small{display:block;font:400 13.5px/1.5 var(--serif);color:var(--muted)}
+.formula{font-size:15.5px;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:12px 14px;overflow-x:auto}
+.formula small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
 .work{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px;font-variant-numeric:tabular-nums}
-.work span:nth-child(odd){font:600 13px var(--sans);color:var(--muted);padding-top:2px}
-.calc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
-.calc.ok{border-color:var(--good)}
+.work span:nth-child(odd){font-weight:700;font-size:14px;color:var(--muted);padding-top:1px}
+.calc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.calc.ok{border:2px solid var(--good)}
 .calc label{font-size:15px;flex:1 1 240px}
-.big{font:800 30px var(--sans);color:var(--navy);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--bar)}
+input[type=range]{width:100%;accent-color:var(--brand);min-height:28px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stat{background:var(--soft);border-radius:12px;padding:10px 12px}
-.stat span{display:block;font:600 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.stat b{font:800 20px var(--sans);color:var(--navy);font-variant-numeric:tabular-nums}
-.stat.hi{background:var(--tint);box-shadow:inset 0 0 0 2px var(--bar)}
-.margin{font-size:14.5px;border:1px dashed var(--bar);border-radius:12px;padding:10px 12px;background:#FCFDFF}
-.seg{border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.seg h4{font-size:16px;color:var(--navy)}
-.sortrow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
-.sortrow.ok{border-color:var(--good)}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.stat span{display:block;font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.stat b{font:900 20px var(--sans);font-variant-numeric:tabular-nums}
+.stat.hi{background:var(--brand-soft);border:2px solid var(--brand)}
+.margin{font-size:15px;border:1px dashed var(--ctl);border-radius:4px;padding:10px 12px}
+.seg{border:1px solid var(--line);border-radius:4px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.sortrow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.sortrow.ok{border:2px solid var(--good)}
 .cats{display:flex;gap:6px;flex-wrap:wrap}
-.ann{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:6px}
-.ann .k{font:700 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.ann q{font:700 17px/1.35 var(--serif);color:var(--navy);quotes:none}
-.duetable td:first-child{white-space:nowrap;font-weight:600}
+.ann{border:1px solid var(--line);border-radius:4px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.ann .k{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ann q{font-size:17px;font-weight:700;line-height:1.35;quotes:none}
+.duetable td:first-child{white-space:nowrap;font-weight:700}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.best td{background:var(--tint);font-weight:700}
-.pick[aria-pressed="true"] b{color:var(--navy)}
-@media (max-width:880px){.path .pd{flex:none}}
+tr.best td{background:var(--brand-soft);font-weight:700}
+/* Modules, grades, quality views */
+.mod{border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.mod .mh{background:var(--soft);padding:12px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+.mod .mh h2{font-size:1.15rem}
+.mod ul{list-style:none;margin:0;padding:0}
+.mod li+li{border-top:1px solid var(--line)}
+.mi{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:0;background:#fff;padding:12px 16px;min-height:56px;color:var(--ink)}
+button.mi:hover .t{text-decoration:underline}
+.mi .t{color:var(--brand);font-size:16px}
+.mi[aria-disabled="true"]{cursor:not-allowed}
+.mi[aria-disabled="true"] .t{color:var(--muted)}
+.mi .s{display:block;font-size:13.5px;color:var(--muted)}
+.mi svg{width:22px;height:22px;color:var(--muted)}
+.st{font-size:13.5px;font-weight:700;white-space:nowrap}
+.st.ok{color:var(--good)}
+.dnote{border:2px dashed var(--brand);border-radius:4px;padding:12px 16px;background:#fff;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.dnote .k{font-size:12.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.dnote dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px}
+.dnote dt{font-weight:700}
+.dnote dd{margin:0}
+.lk2{color:var(--brand)}
+.foot{font-size:13px;color:var(--muted);padding:0 32px 18px;max-width:1000px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;border:1px solid currentColor;white-space:nowrap}
+.tag.good{color:var(--good)} .tag.warn{color:var(--warn)} .tag.info{color:var(--brand)}
+.banner{border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.banner .img{height:96px;background:var(--gnav);color:#fff;display:flex;align-items:flex-end;padding:14px 18px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.banner .body{padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .35s}
+/* mobile: Canvas-style top bar, course menu behind the hamburger */
+.mtop{display:none}
+@media (max-width:820px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .gnav{display:none}
+  .mtop{display:flex;align-items:center;gap:10px;background:var(--gnav);color:#fff;padding:8px 12px;min-height:52px}
+  .mtop .logo{width:34px;height:34px;border-radius:6px;background:#fff;color:var(--gnav);display:grid;place-items:center;font:900 11px var(--sans)}
+  .mtop .ct{font-weight:700;font-size:15px}
+  .crumbs{padding:8px 14px;flex-wrap:wrap;gap:6px 10px}
+  .crumbs nav{flex:1;min-width:0}
+  .crumbs .right{margin-left:0;width:100%;justify-content:flex-start}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .cnav{display:none;padding:8px 14px;border-bottom:1px solid var(--line)}
+  .cnav.open{display:block}
+  #stage{padding:18px 16px 24px}
+  .seq{padding:10px 16px}
+  .dnote dl{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:821px){.cnav.closed{display:none}.cols.nocnav{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="pf-back" hidden style="position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;gap:6px;font-family:Bitter,Georgia,serif;font-size:14px;font-weight:700">
-<a href="../price-it-right-case-study.html" style="background:#3878BC;color:#FFFFFF;text-decoration:none;border-radius:99px;padding:9px 16px;box-shadow:0 6px 18px rgba(28,69,135,.3)">← Back to case study</a>
-<a href="../index.html" style="background:#FFFFFF;color:#1C4587;text-decoration:none;border-radius:99px;padding:9px 16px;border:1.5px solid #1C4587;box-shadow:0 6px 18px rgba(28,69,135,.15)">Portfolio home</a></div>
-<script>(function(){var b=document.getElementById("pf-back");function f(){if(location.hash==="#full"){b.hidden=false;b.style.display="flex"}else{b.hidden=true;b.style.display="none"}}f();addEventListener("hashchange",f)})();</script>
-<header class="top"><div class="in">
-  <div class="k">BUS 210 · Microeconomics for Managers · Week 11 pre-class module</div><h1>Price It Right: Pricing with Market Power</h1>
-  <p>You’re the new pricing analyst at Kestrel Peak Cable Car. Read the market from price tests, find the most profitable price, design a fair two-tier price and defend it in a memo.</p>
-</div></header>
-<div class="wrap">
-  <aside>
-    <div class="card"><div class="label">Week 11 module</div><nav class="path" id="path" aria-label="Module pages"></nav></div>
-    <div class="card"><div class="label">Your analysis</div><div class="meter" style="margin-top:6px"><i id="prog" style="width:0"></i></div><div id="kpis" style="margin-top:8px"></div></div>
-  </aside>
-  <main><section class="panel" id="stage" aria-live="polite"></section></main>
+<a class="skip" href="#stage">Skip to content</a>
+<div class="shell">
+  <div class="gnav" aria-hidden="true">
+    <div class="logo">HSB</div>
+    <div class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>Account</div>
+    <div class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 0 1 18 0"/><path d="M12 12l4-4"/><path d="M3 16h18"/></svg>Dashboard</div>
+    <div class="gi on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>Courses</div>
+    <div class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</div>
+    <div class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg>Inbox</div>
+    <div class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Help</div>
+  </div>
+  <div class="app">
+    <div class="mtop"><div class="logo" aria-hidden="true">HSB</div><span class="ct">BUS 210</span></div>
+    <header class="crumbs">
+      <button class="hamb" id="hamb" aria-expanded="true" aria-controls="cnav" aria-label="Course navigation menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <nav aria-label="Breadcrumb"><ol id="crumbs"></ol></nav>
+      <div class="right">
+        <div id="pf-back" hidden style="display:none;gap:6px">
+          <a href="../price-it-right-case-study.html" style="background:#0770A3;color:#FFFFFF">← Back to case study</a>
+          <a href="../index.html" style="background:#FFFFFF;color:#0770A3;border:1px solid #0770A3">Portfolio home</a>
+        </div>
+        <button class="toggle" id="dn" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Designer notes</button>
+      </div>
+    </header>
+    <script>(function(){var b=document.getElementById("pf-back");function f(){if(location.hash==="#full"){b.hidden=false;b.style.display="flex"}else{b.hidden=true;b.style.display="none"}}f();addEventListener("hashchange",f)})();</script>
+    <div class="cols" id="cols">
+      <nav class="cnav" id="cnav" aria-label="Course"><ul>
+        <li><button data-v="home">Home</button></li>
+        <li><button data-v="modules">Modules</button></li>
+        <li><button data-v="grades">Grades</button></li>
+        <li><button data-v="quality">Course Quality</button></li>
+      </ul><span class="muted">Course Quality is a designer view, hidden from students in a real course.</span></nav>
+      <main>
+        <div id="stage" tabindex="-1"></div>
+        <p class="foot">Harborview School of Business, BUS 210, Prof. Grace Tan, Kestrel Peak Cable Car and Ana Reyes are fictional, created for this portfolio demo. This course shell imitates the layout of a Canvas course; it is not Canvas. Demand figures are invented and smoothed. Course reading is OpenStax <i>Principles of Microeconomics 3e</i>. Designed and developed by Yi Liu, 2026. Progress is saved only in this browser.</p>
+        <div class="seq" id="seq"></div>
+      </main>
+    </div>
+  </div>
 </div>
-<p class="foot">Harborview School of Business, BUS 210, Prof. Grace Tan, Kestrel Peak Cable Car and Ana Reyes are fictional, created for this portfolio demo. Demand figures are invented and smoothed so the arithmetic is clean; real price tests are noisier. Course reading is OpenStax <i>Principles of Microeconomics 3e</i> (free and openly licensed). Designed and developed by Yi Liu, 2026. Progress is saved only in this browser.</p>
+<div id="sr-status" class="sr" role="status" aria-live="polite"></div>
 <script src="demo-base.js?v=1"></script>
 <script>
 /* ---------- the market (daily, average weekday) ---------- */
@@ -142,13 +317,13 @@ function profitChart(cur, fixedOn){
   for (let v = yMin; v <= yMax; v += 10000) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? "#9AA3AD" : "#E3E7EC"}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#5A5F66">${v === 0 ? "$0" : $$(v / 1000) + "k"}</text>`;
   for (let p = 10; p <= 55; p += 5) g += `<text x="${x(p)}" y="${H - B + 16}" text-anchor="middle" font-size="11" fill="#5A5F66">$${p}</text>`;
   g += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" fill="#5A5F66">Ticket price (one price for everyone)</text>`;
-  if (fixedOn) g += `<polyline points="${pts.map(([p]) => `${x(p).toFixed(1)},${y(contrib(p, qAll)).toFixed(1)}`).join(" ")}" fill="none" stroke="#9EC5EE" stroke-width="2.5" stroke-dasharray="6 5"/>`;
-  g += `<polyline points="${pts.map(([p, v]) => `${x(p).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="#1C4587" stroke-width="3" stroke-linejoin="round"/>`;
+  if (fixedOn) g += `<polyline points="${pts.map(([p]) => `${x(p).toFixed(1)},${y(contrib(p, qAll)).toFixed(1)}`).join(" ")}" fill="none" stroke="#6FA8DC" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+  g += `<polyline points="${pts.map(([p, v]) => `${x(p).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="#0770A3" stroke-width="3" stroke-linejoin="round"/>`;
   g += `<line x1="${x(24)}" x2="${x(24)}" y1="${T}" y2="${H - B}" stroke="#B4461A" stroke-dasharray="3 4"/><text x="${x(24) + 5}" y="${T + 12}" font-size="11" fill="#B4461A">Above $24, no residents ride</text>`;
   const v = contrib(cur, qAll) - (fixedOn ? FIXED : 0);
-  g += `<circle cx="${x(cur)}" cy="${y(v)}" r="7" fill="#F28A26" stroke="#18263A" stroke-width="2"/>`;
+  g += `<circle cx="${x(cur)}" cy="${y(v)}" r="7" fill="#FFFFFF" stroke="#2D3B45" stroke-width="3" />`;
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of daily ${fixedOn ? "profit" : "contribution"} by ticket price from $10 to $55. It has a small peak near $21 and a higher peak near $33. Your price of $${cur} gives ${$$(v)}.">${g}</svg>
-  <div class="legend"><span><i style="background:#1C4587"></i>${fixedOn ? "Profit after the $9,000 fixed cost" : "Contribution (revenue − $6 per rider)"}</span>${fixedOn ? '<span><i style="background:#9EC5EE"></i>Contribution, before fixed cost</span>' : ""}<span><i style="background:#F28A26;height:10px;width:10px;border-radius:50%"></i>Your price</span></div>`;
+  <div class="legend"><span><i style="background:#0770A3"></i>${fixedOn ? "Profit after the $9,000 fixed cost" : "Contribution (revenue − $6 per rider)"}</span>${fixedOn ? '<span><i style="background:#6FA8DC"></i>Contribution, before fixed cost</span>' : ""}<span><i style="background:#FFFFFF;border:3px solid #2D3B45;height:12px;width:12px;border-radius:50%"></i>Your price</span></div>`;
 }
 function marginal(p, q, who){
   const dq = q(p - 1) - q(p), dr = (p - 1) * q(p - 1) - p * q(p), dc = MC * dq;
@@ -200,14 +375,14 @@ const D = makeDemo({
 
 function s0(D){ const s = D.st;
   if (!s.started) { s.started = true; D.save(); D.side(); }
-  $("stage").innerHTML = `<h2>Your first assignment</h2>
+  $("stage").innerHTML = `<h1>Your first assignment</h1>
   <div class="brief"><div class="hd"><b>From:</b> Ana Reyes, Chief Operating Officer · <b>To:</b> You, Pricing Analyst · <b>Re:</b> Ticket pricing</div>
   <p>Welcome to Kestrel Peak. You start on the question the board keeps asking me: are we charging the right price?</p>
   <p>Our cable car runs 2.4 km from the harbor to the lookout. A ride has cost <b>$30</b> for three years, and we carry about <b>1,500 riders</b> on a typical weekday. Almost all of them are visitors. The residents’ association tells us locals love the cable car but haven’t ridden it since we raised the price. Finance says each extra rider costs us about <b>$6</b> (power, card fees, cleaning), and we carry <b>$9,000 a day</b> in fixed costs whatever happens.</p>
   <p>I need a one-page recommendation before Thursday’s board meeting: what should we charge, and to whom? You have our price-test data. Show your reasoning.</p></div>
-  <div class="part"><h3>By the end of this module, you’ll be able to</h3><ul class="olist">${OBJ.map(([id, t]) => `<li><span class="id">${id}</span><span>${esc(t)}</span></li>`).join("")}</ul>
+  <div class="part"><h2>By the end of this module, you’ll be able to</h2><ul class="olist">${OBJ.map(([id, t]) => `<li><span class="id">${id}</span><span>${esc(t)}</span></li>`).join("")}</ul>
   <p style="font-size:13.5px;color:var(--muted)">These support course outcome 3: use economic reasoning to make and defend business decisions.</p></div>
-  <div class="part"><h3>Your week at a glance</h3>
+  <div class="part"><h2>Your week at a glance</h2>
   <div class="tablewrap"><table class="duetable"><thead><tr><th>Do</th><th>What</th><th>Time</th><th>When</th></tr></thead><tbody>
   <tr><td>Read</td><td>OpenStax <i>Principles of Microeconomics 3e</i>, sections 5.1 (elasticity) and 9.2 (monopoly pricing), free online</td><td>45 min</td><td>Before Tuesday</td></tr>
   <tr><td>Work through</td><td>This module: price analysis, practice quiz, memo draft</td><td>about 90 min</td><td>Before Tuesday</td></tr>
@@ -220,10 +395,10 @@ function s0(D){ const s = D.st;
 }
 
 function s1(D){ const s = D.st;
-  $("stage").innerHTML = `<h2>Gut check</h2>
+  $("stage").innerHTML = `<h1>Gut check</h1>
   <p class="lead">Before you look at any data: three statements a manager might say. Not graded. You’ll see them again at the end.</p>
   <div class="opts">${PRE.map((p, k) => `<div class="tf"><span>${esc(p.t)}</span><span class="btns2"><button class="chip2" data-k="${k}" data-v="1" aria-pressed="${s.pre[k] === true}">True</button><button class="chip2" data-k="${k}" data-v="0" aria-pressed="${s.pre[k] === false}">False</button></span></div>`).join("")}</div>
-  <div class="part"><h3>How confident are you right now?</h3><p style="font-size:15px">“I could recommend a price to a manager and explain why it’s the most profitable one.”</p>
+  <div class="part"><h2>How confident are you right now?</h2><p>“I could recommend a price to a manager and explain why it’s the most profitable one.”</p>
   <div class="row" role="group" aria-label="Confidence from 1, not at all, to 5, very">${[1,2,3,4,5].map(n => `<button class="scale" data-c="${n}" aria-pressed="${s.preConf === n}">${n}</button>`).join("")}<span style="font-size:13px;color:var(--muted)">1 = not at all · 5 = very</span></div></div>
   ${D.nav("Next: Read the market")}`;
   qa("[data-k]").forEach(b => b.onclick = () => { s.pre[+b.dataset.k] = b.dataset.v === "1"; D.refresh(); });
@@ -233,20 +408,20 @@ function s1(D){ const s = D.st;
 function s2(D){ const s = D.st;
   const rows = TESTS.map(p => `<tr><td class="n">$${p}</td><td class="n">${nf(qAll(p))}</td><td class="n">${qR(p) ? Math.round(100 * qR(p) / qAll(p)) + "%" : "0%"}</td><td class="n">${$$(p * qAll(p))}</td></tr>`).join("");
   const w = {q1:qAll(24), q2:qAll(27)}, wE = elastic(24, 27, qAll);
-  $("stage").innerHTML = `<h2>Read the market</h2>
+  $("stage").innerHTML = `<h1>Read the market</h1>
   <p class="lead">Last spring, Kestrel Peak tested five prices, one week each. Here’s what an average weekday looked like at each price.</p>
   <div class="tablewrap"><table><thead><tr><th class="n">Price</th><th class="n">Riders a day</th><th class="n">Paid with a Harborview resident card</th><th class="n">Ticket revenue</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <div class="part"><h3>How sensitive are riders to price?</h3>
-  <p style="font-size:15px"><b>Price elasticity of demand</b> compares the percentage change in quantity with the percentage change in price. Use the <b>midpoint method</b>, which divides each change by the average of the two values, so you get the same answer whether the price goes up or down.</p>
+  <div class="part"><h2>How sensitive are riders to price?</h2>
+  <p><b>Price elasticity of demand</b> compares the percentage change in quantity with the percentage change in price. Use the <b>midpoint method</b>, which divides each change by the average of the two values, so you get the same answer whether the price goes up or down.</p>
   <div class="formula">Elasticity = (% change in quantity) ÷ (% change in price)<small>% change = (new − old) ÷ average of new and old. If |elasticity| &lt; 1, demand is <b>inelastic</b>; if it’s &gt; 1, demand is <b>elastic</b>.</small></div>
   <details class="script" open><summary>Worked example: from $24 to $27</summary><div><div class="work">
   <span>Quantity</span><span>${nf(w.q1)} → ${nf(w.q2)}: change ${nf(w.q2 - w.q1)}, average ${nf((w.q1 + w.q2) / 2)}, so ${(100 * (w.q2 - w.q1) / ((w.q1 + w.q2) / 2)).toFixed(1)}%</span>
   <span>Price</span><span>$24 → $27: change +$3, average $25.50, so +${(300 / 25.5).toFixed(1)}%</span>
   <span>Elasticity</span><span>${(100 * (w.q2 - w.q1) / ((w.q1 + w.q2) / 2)).toFixed(1)}% ÷ ${(300 / 25.5).toFixed(1)}% = <b>${wE.toFixed(2)}</b>. Inelastic: riders changed by less than the price did.</span></div></div></details></div>
-  <div class="part"><h3>Your turn</h3>
+  <div class="part"><h2>Your turn</h2>
   ${ANS.map((a, k) => { const e = s.el[k] || {}; return `<div class="calc ${e.ok ? "ok" : ""}"><label for="el${k}">Elasticity from <b>$${a.p[0]} to $${a.p[1]}</b> (${nf(qAll(a.p[0]))} → ${nf(qAll(a.p[1]))} riders)</label><input class="num" type="text" inputmode="decimal" id="el${k}" value="${esc(e.v || "")}" ${e.ok ? "disabled" : ""} aria-describedby="elf${k}"><button class="btn" data-chk="${k}" ${e.ok ? "disabled" : ""}>Check</button>
   <div id="elf${k}" style="flex-basis:100%">${e.v != null && e.v !== "" ? `<div class="note ${e.ok ? "" : "warn"}">${e.ok ? `Right: <b>${a.v.toFixed(2)}</b>. ${Math.abs(a.v) < 1 ? "Inelastic: a higher price here brings in more revenue." : "Elastic: a higher price here brings in less revenue."}` : (e.tries || 0) >= 2 ? `Not yet. Quantity changes by ${nf(qAll(a.p[1]) - qAll(a.p[0]))} on an average of ${nf((qAll(a.p[0]) + qAll(a.p[1])) / 2)}; price changes by $${a.p[1] - a.p[0]} on an average of $${(a.p[0] + a.p[1]) / 2}. Divide the first percentage by the second.` : "Not yet. Follow the worked example: work out both percentage changes first, using the averages."}</div>` : ""}</div></div>`; }).join("")}</div>
-  ${ANS.every((_, k) => s.el[k] && s.el[k].ok) ? `<div class="part"><h3>So what was the old price doing?</h3><p style="font-size:15px">Of the prices tested, which one brought in the most ticket revenue?</p>
+  ${ANS.every((_, k) => s.el[k] && s.el[k].ok) ? `<div class="part"><h2>So what was the old price doing?</h2><p>Of the prices tested, which one brought in the most ticket revenue?</p>
   <div class="row">${[27, 30, 36].map((p, k) => `<button class="chip2" data-r="${k}" aria-pressed="${s.revQ === k}" ${s.revQ === 1 ? "disabled" : ""}>$${p}</button>`).join("")}</div>
   ${s.revQ != null ? `<div class="note ${s.revQ === 1 ? "" : "warn"}">${s.revQ === 1 ? "Right: $30 brings in $45,000. Below $30, demand is inelastic, so raising the price adds revenue; above $30 it’s elastic, so raising it loses revenue. Revenue peaks where elasticity is about −1. Whoever set the price picked the one that maximizes <b>revenue</b>. But Ana asked about <b>profit</b>, and every rider costs $6. Are those the same price?" : "Look at the revenue column again, and at your two elasticities: inelastic below $30, elastic above it."}</div>` : ""}
   <p style="font-size:13.5px;color:var(--muted)">Notice the resident column too: at $24 and above, residents stop riding. Keep that in mind.</p></div>` : ""}
@@ -262,29 +437,29 @@ function s2(D){ const s = D.st;
 
 function s3(D){ const s = D.st, p = s.p1, ok = s.lock1 != null && Math.abs(s.lock1 - 33) <= 1;
   const c = contrib(p, qAll);
-  $("stage").innerHTML = `<h2>Price for profit</h2>
+  $("stage").innerHTML = `<h1>Price for profit</h1>
   <p class="lead">Every rider brings in the ticket price and costs $6. Move the price and watch <b>contribution</b>: revenue minus the $6 cost per rider. Find the single price that earns the most, then lock it in.</p>
   <div class="row" style="align-items:baseline"><span class="big" id="pv">$${p}</span><span style="font-size:14px;color:var(--muted)">one price for every rider</span></div>
   <label for="ps" class="sr">Ticket price in dollars</label><input type="range" id="ps" min="10" max="55" step="1" value="${p}" ${ok ? "disabled" : ""}>
   <div id="live"></div>
   <div class="row"><button class="btn primary" id="lock" ${ok ? "disabled" : ""}>Lock in $${p}</button>${s.lock1 != null && !ok ? `<span style="font-size:14px;color:var(--warn)">You locked $${s.lock1}.</span>` : ""}</div>
   ${s.lock1 != null && !ok ? `<div class="note warn">${Math.abs(s.lock1 - 21) <= 2 ? "That’s a peak, but not the highest one. Around $21 you serve visitors and some residents. Look past $24, where residents drop out: does serving only visitors earn more?" : "Not the highest point yet. Use the marginal readout: if a $1 cut adds more revenue per rider than $6, go lower; if less, go higher."}</div>` : ""}
-  ${ok ? `<div class="part"><h3>Why $33 and not $30?</h3>
-  <p style="font-size:15px">At $33, a $1 change either way loses about $50 a day: the marginal revenue from one more rider (about $5) has fallen to the marginal cost ($6). That’s the rule for any firm that sets its own price: <b>produce where marginal revenue equals marginal cost</b>, then charge what customers will pay for that quantity.</p>
-  <p style="font-size:15px">The old $30 maximized revenue. But going from $33 down to $30 wins 150 riders, and each one costs $6 to carry and brings in less than $6 of extra revenue. Revenue is up, profit is down. <b>Maximizing revenue and maximizing profit are the same only when extra customers cost nothing.</b></p>
+  ${ok ? `<div class="part"><h2>Why $33 and not $30?</h2>
+  <p>At $33, a $1 change either way loses about $50 a day: the marginal revenue from one more rider (about $5) has fallen to the marginal cost ($6). That’s the rule for any firm that sets its own price: <b>produce where marginal revenue equals marginal cost</b>, then charge what customers will pay for that quantity.</p>
+  <p>The old $30 maximized revenue. But going from $33 down to $30 wins 150 riders, and each one costs $6 to carry and brings in less than $6 of extra revenue. Revenue is up, profit is down. <b>Maximizing revenue and maximizing profit are the same only when extra customers cost nothing.</b></p>
   <details class="script"><summary>Going further: the markup rule</summary><div><p>At $33, visitor demand has an elasticity of about −1.22. The profit-maximizing markup over marginal cost, as a share of price, is 1 ÷ |elasticity|: (33 − 6) ÷ 33 = 0.82 ≈ 1 ÷ 1.22. The less price-sensitive your customers, the bigger the markup you can sustain. Hold on to that idea for the next page.</p></div></details>
   <div class="note amber">One catch: at $33, <b>no residents ride</b>. The most profitable single price shuts out a whole group of customers who would happily pay more than the $6 it costs to carry them.</div></div>
-  <div class="part"><h3>The CFO has an idea</h3>
-  <p style="font-size:15px">“Insurance and maintenance just went up $2,000 a day. We should raise ticket prices to cover it.” First, see what fixed costs do to the curve.</p>
+  <div class="part"><h2>The CFO has an idea</h2>
+  <p>“Insurance and maintenance just went up $2,000 a day. We should raise ticket prices to cover it.” First, see what fixed costs do to the curve.</p>
   <div class="row"><button class="chip2" id="fx" aria-pressed="${s.fixedOn}">${s.fixedOn ? "Showing profit after fixed costs" : "Subtract the $9,000 daily fixed cost"}</button></div>
-  <p style="font-size:15px">How do you answer the CFO?</p>
+  <p>How do you answer the CFO?</p>
   <div class="opts">${["Agree: pass the extra $2,000 on to riders with a higher price.", "Disagree: the higher fixed cost lowers profit at every price by the same amount, so $33 is still the best price.", "Disagree: lower the price to sell more rides and spread the fixed cost."].map((o, k) => `<button class="opt ${s.fcQ === k ? (k === 1 ? "ok" : "bad") : ""}" data-f="${k}" ${s.fcQ === 1 ? "disabled" : ""}>${o}</button>`).join("")}</div>
   ${s.fcQ != null ? `<div class="note ${s.fcQ === 1 ? "" : "warn"}">${["Riders don’t care about our insurance bill; they respond to the price. Above $33, the extra revenue per rider lost is bigger than the cost saved.", "Right. A fixed cost shifts the whole curve down without moving its peak. It matters for a different question: whether the cable car is worth running at all in the long run.", "Spreading fixed cost over more riders doesn’t change the marginal comparison: below $33, each extra rider brings in less than the $6 it costs."][s.fcQ]}</div>` : ""}</div>` : ""}
   ${D.nav("Next: Two kinds of riders")}`;
   const live = () => {
     const P = s.p1, q = qAll(P), cc = contrib(P, qAll);
     $("live").innerHTML = `<div class="stats"><div class="stat"><span>Riders a day</span><b>${nf(q)}</b></div><div class="stat"><span>Residents riding</span><b>${nf(qR(P))}</b></div><div class="stat"><span>Revenue</span><b>${$$(P * q)}</b></div><div class="stat hi"><span>${s.fixedOn && ok ? "Profit" : "Contribution"}</span><b>${$$(cc - (s.fixedOn && ok ? FIXED : 0))}</b></div></div>${profitChart(P, s.fixedOn && ok)}${ok ? "" : marginal(P, qAll, "riders")}`;
-    $("pv").textContent = "$" + P; if ($("lock")) $("lock").textContent = "Lock in $" + P;
+    $("pv").textContent = "$" + P; if ($("ps")) $("ps").setAttribute("aria-valuetext", `$${P}: ${nf(q)} riders, contribution ${$$(cc)}`); if ($("lock")) $("lock").textContent = "Lock in $" + P;
   };
   live();
   if ($("ps")) $("ps").oninput = e => { s.p1 = +e.target.value; live(); D.save(); };
@@ -304,23 +479,23 @@ function compareTable(pt, pr){
 }
 function s4(D){ const s = D.st;
   const okT = Math.abs(s.pt - 33) <= 1, okR = Math.abs(s.pr - 15) <= 1;
-  $("stage").innerHTML = `<h2>Two kinds of riders</h2>
+  $("stage").innerHTML = `<h1>Two kinds of riders</h1>
   <p class="lead">Card data lets you split demand in two. Visitors are on a once-in-a-trip outing; residents can ride any time or not at all. What if each group had its own price?</p>
   <div class="grid2">
-    <div class="seg"><h4>Visitors</h4><p style="font-size:13.5px;color:var(--muted)">Nobody rides above $60. Each $1 off adds 50 riders.</p><div class="big" id="tv" style="font-size:24px">$${s.pt}</div><label for="pt" class="sr">Visitor price in dollars</label><input type="range" id="pt" min="10" max="55" value="${s.pt}" ${s.lock2 ? "disabled" : ""}><div id="tl"></div></div>
-    <div class="seg"><h4>Harborview residents</h4><p style="font-size:13.5px;color:var(--muted)">Nobody rides above $24. Each $1 off adds 100 riders.</p><div class="big" id="rv" style="font-size:24px">$${s.pr}</div><label for="pr" class="sr">Resident price in dollars</label><input type="range" id="pr" min="6" max="24" value="${s.pr}" ${s.lock2 ? "disabled" : ""}><div id="rl"></div></div>
+    <div class="seg"><h2>Visitors</h2><p style="font-size:13.5px;color:var(--muted)">Nobody rides above $60. Each $1 off adds 50 riders.</p><div class="big" id="tv" style="font-size:24px">$${s.pt}</div><label for="pt" class="sr">Visitor price in dollars</label><input type="range" id="pt" min="10" max="55" value="${s.pt}" ${s.lock2 ? "disabled" : ""}><div id="tl"></div></div>
+    <div class="seg"><h2>Harborview residents</h2><p style="font-size:13.5px;color:var(--muted)">Nobody rides above $24. Each $1 off adds 100 riders.</p><div class="big" id="rv" style="font-size:24px">$${s.pr}</div><label for="pr" class="sr">Resident price in dollars</label><input type="range" id="pr" min="6" max="24" value="${s.pr}" ${s.lock2 ? "disabled" : ""}><div id="rl"></div></div>
   </div>
   <div class="stats"><div class="stat hi"><span>Total contribution</span><b id="tot"></b></div><div class="stat"><span>vs. today ($30)</span><b id="vs"></b></div><div class="stat"><span>Riders a day</span><b id="tr"></b></div><div class="stat"><span>Residents riding</span><b id="rr"></b></div></div>
   ${!s.lock2 ? `<div class="row"><button class="btn primary" id="lock2">Lock in these prices</button><span id="l2" role="status" style="font-size:14px"></span></div>` : ""}
-  ${s.lock2 ? `<div class="part"><h3>What you just did</h3>
-  <p style="font-size:15px">You applied marginal revenue = marginal cost <b>inside each group</b>. Visitors are less price-sensitive (elasticity about −1.2 at $33), so they get the bigger markup. Residents are more price-sensitive (about −1.7 at $15), so they get the smaller one. Charging different prices to different buyers for the same product is <b>price discrimination</b>.</p>
+  ${s.lock2 ? `<div class="part"><h2>What you just did</h2>
+  <p>You applied marginal revenue = marginal cost <b>inside each group</b>. Visitors are less price-sensitive (elasticity about −1.2 at $33), so they get the bigger markup. Residents are more price-sensitive (about −1.7 at $15), so they get the smaller one. Charging different prices to different buyers for the same product is <b>price discrimination</b>.</p>
   ${compareTable(s.pt, s.pr)}
-  <p style="font-size:15px">Compared with the best single price, visitors pay the same $33, residents get rides they wouldn’t buy before, and the company earns more. Total surplus goes up because more rides happen where value exceeds cost. It still falls short of $89,100, because some riders who value a ride above $6 are priced out.</p>
+  <p>Compared with the best single price, visitors pay the same $33, residents get rides they wouldn’t buy before, and the company earns more. Total surplus goes up because more rides happen where value exceeds cost. It still falls short of $89,100, because some riders who value a ride above $6 are priced out.</p>
   <div class="note amber">This only works if you can <b>tell the groups apart</b> and they <b>can’t trade tickets</b>. If visitors could buy at $15, everyone would. That’s the next problem.</div></div>` : ""}
   ${D.nav("Next: Build the hurdle")}`;
   const live = () => {
     const cT = contrib(s.pt, qT), cR = contrib(s.pr, qR), tot = cT + cR;
-    $("tv").textContent = "$" + s.pt; $("rv").textContent = "$" + s.pr;
+    $("tv").textContent = "$" + s.pt; $("rv").textContent = "$" + s.pr; $("pt").setAttribute("aria-valuetext", `$${s.pt}: contribution ${$$(cT)}`); $("pr").setAttribute("aria-valuetext", `$${s.pr}: contribution ${$$(cR)}`);
     $("tl").innerHTML = `<div style="font-size:14.5px">${nf(qT(s.pt))} riders · contribution <b>${$$(cT)}</b></div>${s.lock2 ? "" : marginal(s.pt, qT, "visitors")}`;
     $("rl").innerHTML = `<div style="font-size:14.5px">${nf(qR(s.pr))} riders · contribution <b>${$$(cR)}</b></div>${s.lock2 ? "" : marginal(s.pr, qR, "residents")}`;
     $("tot").textContent = $$(tot); $("vs").textContent = (tot >= 36000 ? "+" : "") + $$(tot - 36000); $("tr").textContent = nf(qT(s.pt) + qR(s.pr)); $("rr").textContent = nf(qR(s.pr));
@@ -339,10 +514,10 @@ function s4(D){ const s = D.st;
 }
 
 function s5(D){ const s = D.st, all = HURDLES.every((h, k) => s.hs[k] === h.a);
-  $("stage").innerHTML = `<h2>Build the hurdle</h2>
+  $("stage").innerHTML = `<h1>Build the hurdle</h1>
   <p class="lead">You can’t read minds, so you need a <b>hurdle</b>: a condition that’s easy for low-price customers to meet and hard for high-price customers to fake, with tickets that can’t be passed on. Sort these six ideas.</p>
   ${HURDLES.map((h, k) => { const a = s.hs[k]; return `<div class="sortrow ${a === h.a ? "ok" : ""}"><span>${esc(h.t)}</span><div class="cats">${HCATS.map((c, j) => `<button class="chip2" data-k="${k}" data-v="${j}" aria-pressed="${a === j}" ${a === h.a ? "disabled" : ""}>${c}</button>`).join("")}</div>${a != null ? `<div class="note ${a === h.a ? "" : "warn"}">${a === h.a ? esc(h.fb) : "Not quite. Two questions: can a visitor qualify for the low price? And once someone has a cheap ticket, can they sell it?"}</div>` : ""}</div>`; }).join("")}
-  ${all ? `<div class="part"><h3>Which hurdle goes in your memo?</h3><div class="grid2">${[0, 3].map(k => `<button class="pick" data-h="${k}" aria-pressed="${s.hurdle === k}"><b>${k === 0 ? "Resident ticket with ID check" : "Annual resident pass with photo"}</b><span>${k === 0 ? "Simple to explain; staff check a card at the gate." : "Rewards frequent riders; one more product to manage."}</span></button>`).join("")}</div>
+  ${all ? `<div class="part"><h2>Which hurdle goes in your memo?</h2><div class="grid2">${[0, 3].map(k => `<button class="pick" data-h="${k}" aria-pressed="${s.hurdle === k}"><b>${k === 0 ? "Resident ticket with ID check" : "Annual resident pass with photo"}</b><span>${k === 0 ? "Simple to explain; staff check a card at the gate." : "Rewards frequent riders; one more product to manage."}</span></button>`).join("")}</div>
   <p style="font-size:13.5px;color:var(--muted)">The resident card, the Saturday-night stay on old airline fares and student ID at museums work the same way: a hurdle that sorts, and a ticket that can’t be resold.</p></div>` : ""}
   ${D.nav("Next: Will it feel fair?")}`;
   qa("[data-k]").forEach(b => b.onclick = () => { s.hs[+b.dataset.k] = +b.dataset.v; D.refresh(); });
@@ -350,31 +525,31 @@ function s5(D){ const s = D.st, all = HURDLES.every((h, k) => s.hs[k] === h.a);
 }
 
 function s6(D){ const s = D.st;
-  $("stage").innerHTML = `<h2>Will it feel fair?</h2>
+  $("stage").innerHTML = `<h1>Will it feel fair?</h1>
   <p class="lead">The prices are the same either way: visitors $33, residents $15. Marketing has drafted two announcements.</p>
   <div class="grid2"><div class="ann"><span class="k">Announcement A</span><q>“New: Harborview residents now ride for just $15.”</q></div><div class="ann"><span class="k">Announcement B</span><q>“From May 1, visitors pay $18 more than residents.”</q></div></div>
-  <div class="part"><h3>Which will draw more complaints?</h3>
+  <div class="part"><h2>Which will draw more complaints?</h2>
   <div class="row">${["A", "B", "Neither: the prices are identical"].map((o, k) => `<button class="chip2" data-a="${k}" aria-pressed="${s.fair === k}">${o}</button>`).join("")}</div>
   ${s.fair != null ? `<div class="note ${s.fair === 1 ? "" : "amber"}">${s.fair === 1 ? "Most people would say B." : "Most people pick B, even though the prices are the same."} Customers judge a price against a reference point, usually the price they’re used to. A discount from that reference feels like a gift; a surcharge above it feels like being taken advantage of. In a well-known survey, people judged it far more acceptable for a car dealer to drop a discount than to raise the price by the same amount (Kahneman, Knetsch &amp; Thaler, 1986).</div>
   <div class="note info">Framing isn’t the whole story. Visitors will pay $33, not the $30 they paid last year. Some will notice the resident price. A plan that’s profitable on paper can cost you in reviews, in the press or with the city if it feels unfair. Some jurisdictions also limit price discrimination by law; resident discounts at public attractions are usually allowed, but check.</div>` : ""}</div>
-  ${s.fair != null ? `<div class="part"><h3>Who wins, who loses, compared with today?</h3>
+  ${s.fair != null ? `<div class="part"><h2>Who wins, who loses, compared with today?</h2>
   <div class="tablewrap"><table><thead><tr><th>Group</th><th>What changes</th></tr></thead><tbody>
   <tr><td>Visitors</td><td>Pay $3 more; ${nf(qT(30) - qT(33))} fewer ride each day. Their consumer surplus falls by ${$$(csT(30) - csT(33))}.</td></tr>
   <tr><td>Residents</td><td>${nf(qR(15))} ride each day who didn’t before. They gain ${$$(csR(15))} in consumer surplus.</td></tr>
   <tr><td>Kestrel Peak</td><td>Contribution rises by ${$$(contrib(33, qT) + contrib(15, qR) - contrib(30, qAll))} a day.</td></tr></tbody></table></div>
-  <label for="fn" style="font-size:15px"><b>For your memo:</b> in two or three sentences, name the biggest fairness risk and how you’d reduce it.</label>
+  <label for="fn"><b>For your memo:</b> in two or three sentences, name the biggest fairness risk and how you’d reduce it.</label>
   <textarea id="fn" placeholder="The biggest risk is… To reduce it, we would…">${esc(s.fairNote)}</textarea>
   <p id="fnc" style="font-size:13px;color:var(--muted)"></p></div>` : ""}
   ${D.nav("Next: Practice quiz")}`;
   qa("[data-a]").forEach(b => b.onclick = () => { s.fair = +b.dataset.a; D.refresh(); });
   if ($("fn")) { const upd = () => { const n = s.fairNote.trim().length; $("fnc").textContent = n >= 40 ? "Saved. This goes into your memo draft." : `Keep going: a couple of full sentences (${n}/40 characters).`; };
-    upd(); $("fn").oninput = e => { const was = D.done(6); s.fairNote = e.target.value; D.save(); upd(); if (was !== D.done(6)) { D.side(); const nr = qa(".navrow")[0]; nr.outerHTML = D.nav("Next: Practice quiz"); D.wire(); } }; }
+    upd(); $("fn").oninput = e => { const was = D.done(6); s.fairNote = e.target.value; D.save(); upd(); if (was !== D.done(6)) { D.side(); D.footer(); const m = qa(".itemmeta .req")[0]; if (m) { m.className = "req" + (D.done(6) ? " ok" : ""); m.textContent = D.done(6) ? "✓ Completed" : "To do: complete this item"; } } }; }
 }
 
 function s7(D){ const s = D.st, n = Object.keys(s.quiz).length, right = QUIZ.filter((q, k) => s.quiz[k] === q.a).length;
-  $("stage").innerHTML = `<h2>Practice quiz</h2>
+  $("stage").innerHTML = `<h1>Practice quiz</h1>
   <p class="lead">Five new businesses, same ideas. Answer before you scroll back: pulling the idea from memory is what makes it stick.</p>
-  ${QUIZ.map((q, k) => { const a = s.quiz[k]; return `<div class="part"><span class="qnum">Question ${k + 1} of ${QUIZ.length}</span><p style="font-size:15.5px">${esc(q.q)}</p>
+  ${QUIZ.map((q, k) => { const a = s.quiz[k]; return `<div class="part"><span class="qnum">Question ${k + 1} of ${QUIZ.length}</span><p>${esc(q.q)}</p>
   <div class="opts">${q.o.map((o, j) => `<button class="opt ${a === j ? (j === q.a ? "ok" : "bad") : a != null && j === q.a ? "ok" : ""}" data-q="${k}" data-j="${j}" ${a != null ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>
   ${a != null ? `<div class="note ${a === q.a ? "" : "warn"}">${esc(q.fb[a])}${a === q.a ? "" : " " + esc(q.fb[q.a])}</div>` : ""}</div>`; }).join("")}
   ${n === QUIZ.length ? `<div class="note info">You got <b>${right} of ${QUIZ.length}</b> on the first try. ${right >= 4 ? "You’re ready for Tuesday’s workshop." : "Bring the ones you missed to Tuesday: Prof. Tan starts class with the questions most people got wrong."}</div>` : ""}
@@ -409,15 +584,15 @@ NEXT STEP
 Approve the pilot at Thursday’s board meeting. I will report results at week ${m.weeks}.`;
 }
 function s8(D){ const s = D.st, m = s.memo;
-  $("stage").innerHTML = `<h2>Draft the memo</h2>
+  $("stage").innerHTML = `<h1>Draft the memo</h1>
   <p class="lead">Ana asked for one page she can take to the board. This builder pulls in your numbers and choices so far. Use it as a first draft, then rewrite it in your own words for Friday.</p>
   <div class="grid2"><div><label for="nm" class="label">Your name</label><input type="text" id="nm" value="${esc(m.name)}" style="margin-top:6px"></div>
   <div><label for="wk" class="label">Pilot length</label><select id="wk" style="margin-top:6px">${[4, 8].map(w => `<option value="${w}" ${m.weeks === w ? "selected" : ""}>${w} weeks</option>`).join("")}</select></div></div>
-  <div class="part"><h3>How will you announce it?</h3><div class="grid2">${[["discount", "As a new resident price", "“Residents now ride for $15.”"], ["surcharge", "As a visitor surcharge", "“Visitors pay $18 more.”"]].map(([id, n, d]) => `<button class="pick" data-fr="${id}" aria-pressed="${m.frame === id}"><b>${n}</b><span>${d}</span></button>`).join("")}</div>
+  <div class="part"><h2>How will you announce it?</h2><div class="grid2">${[["discount", "As a new resident price", "“Residents now ride for $15.”"], ["surcharge", "As a visitor surcharge", "“Visitors pay $18 more.”"]].map(([id, n, d]) => `<button class="pick" data-fr="${id}" aria-pressed="${m.frame === id}"><b>${n}</b><span>${d}</span></button>`).join("")}</div>
   ${m.frame === "surcharge" ? `<div class="note amber">Same prices, but this framing invites the complaints you predicted on the fairness page. You can keep it if you argue for it in the memo.</div>` : ""}</div>
-  <div class="part"><h3>Which risks will you track? Choose one or two.</h3><div class="opts">${RISKS.map(r => `<button class="pick" data-rk="${r.id}" aria-pressed="${m.risks.includes(r.id)}"><b>${r.n}</b><span>Track it: ${r.m}</span></button>`).join("")}</div>
+  <div class="part"><h2>Which risks will you track? Choose one or two.</h2><div class="opts">${RISKS.map(r => `<button class="pick" data-rk="${r.id}" aria-pressed="${m.risks.includes(r.id)}"><b>${r.n}</b><span>Track it: ${r.m}</span></button>`).join("")}</div>
   <div class="row"><button class="btn primary" id="mk" ${m.risks.length >= 1 && m.risks.length <= 2 ? "" : "disabled"}>${m.made ? "Update my draft" : "Build my draft"}</button>${m.risks.length > 2 ? `<span style="font-size:14px;color:var(--warn)">Pick two at most. A board memo that lists every risk hides the important ones.</span>` : ""}</div></div>
-  ${m.made ? `<div class="part"><h3>Your draft</h3><div class="out">${esc(memoText(s))}</div><div class="row"><button class="btn" id="cp">Copy the draft</button><span id="cs" role="status" style="font-size:13.5px;color:var(--muted)"></span></div>
+  ${m.made ? `<div class="part"><h2>Your draft</h2><div class="out">${esc(memoText(s))}</div><div class="row"><button class="btn" id="cp">Copy the draft</button><span id="cs" role="status" style="font-size:13.5px;color:var(--muted)"></span></div>
   <div class="note info"><b>Decision memo (due Friday):</b> one page, in your own words. The rubric in Canvas scores four things: a clear recommendation, correct use of the evidence (elasticity, MR = MC, fixed costs), the trade-off between profit and fairness, and a realistic plan to test it. Bring this draft to Thursday’s case discussion.</div></div>` : ""}
   ${D.nav("Next: Wrap up")}`;
   $("nm").oninput = e => { m.name = e.target.value; D.save(); };
@@ -429,15 +604,15 @@ function s8(D){ const s = D.st, m = s.memo;
 }
 
 function s9(D){ const s = D.st, done = D.done(9);
-  $("stage").innerHTML = `<h2>Before Thursday’s case</h2>
+  $("stage").innerHTML = `<h1>Before Thursday’s case</h1>
   <p class="lead">The same three statements from the start. Answer them again, then see the answers.</p>
   <div class="opts">${PRE.map((p, k) => { const a = s.post[k]; return `<div class="tf" style="grid-template-columns:minmax(0,1fr)"><span>${esc(p.t)}</span><span class="btns2"><button class="chip2" data-k="${k}" data-v="1" aria-pressed="${a === true}">True</button><button class="chip2" data-k="${k}" data-v="0" aria-pressed="${a === false}">False</button></span>
   ${done ? `<div class="note ${a === p.a ? "" : "warn"}"><b>${p.a ? "True" : "False"}.</b> ${esc(p.fb)} <span style="color:var(--muted)">Start: ${s.pre[k] ? "True" : "False"} · Now: ${a ? "True" : "False"}</span></div>` : ""}</div>`; }).join("")}</div>
-  <div class="part"><h3>How confident are you now?</h3><p style="font-size:15px">“I could recommend a price to a manager and explain why it’s the most profitable one.”</p>
+  <div class="part"><h2>How confident are you now?</h2><p>“I could recommend a price to a manager and explain why it’s the most profitable one.”</p>
   <div class="row" role="group" aria-label="Confidence from 1 to 5">${[1,2,3,4,5].map(n => `<button class="scale" data-c="${n}" aria-pressed="${s.postConf === n}">${n}</button>`).join("")}${done ? `<span style="font-size:14px">Start: <b>${s.preConf}</b> · Now: <b>${s.postConf}</b></span>` : ""}</div></div>
-  <div class="part"><h3>Thursday: the Kestrel Peak board meeting</h3>
-  <div class="doc"><h4>How it works</h4><p>You’ll get one of four roles by email on Wednesday: the COO, the CFO, the residents’ association or the city tourism office. Each role has a one-page brief with its own goals. The board votes on a pricing plan at the end of class.</p><h4>Come ready to</h4><p>Defend your recommended prices with numbers, and answer one objection from a role that disagrees with you.</p></div></div>
-  <div class="part"><h3>What’s still muddy? (optional, anonymous to classmates)</h3><label for="mud" class="sr">What is still unclear</label><textarea id="mud" placeholder="The part I’m least sure about is…">${esc(s.muddy)}</textarea><p style="font-size:13.5px;color:var(--muted)">Prof. Tan reads these Monday night and opens Tuesday’s class with the most common ones.</p></div>
+  <div class="part"><h2>Thursday: the Kestrel Peak board meeting</h2>
+  <div class="doc"><h3>How it works</h3><p>You’ll get one of four roles by email on Wednesday: the COO, the CFO, the residents’ association or the city tourism office. Each role has a one-page brief with its own goals. The board votes on a pricing plan at the end of class.</p><h3>Come ready to</h3><p>Defend your recommended prices with numbers, and answer one objection from a role that disagrees with you.</p></div></div>
+  <div class="part"><h2>What’s still muddy? (optional, anonymous to classmates)</h2><label for="mud" class="sr">What is still unclear</label><textarea id="mud" placeholder="The part I’m least sure about is…">${esc(s.muddy)}</textarea><p style="font-size:13.5px;color:var(--muted)">Prof. Tan reads these Monday night and opens Tuesday’s class with the most common ones.</p></div>
   <div class="note info"><b>Coming back later:</b> elasticity and MR = MC return in the Week 13 quiz and on the final exam, in new industries. Spacing the practice out helps you keep it.</div>
   ${done ? `<div class="row"><button class="btn" id="reset">Start the module over</button></div>` : ""}
   ${D.nav("")}`;
@@ -446,6 +621,240 @@ function s9(D){ const s = D.st, done = D.done(9);
   $("mud").oninput = e => { s.muddy = e.target.value; D.save(); };
   if ($("reset")) $("reset").onclick = () => D.reset();
 }
+
+/* ---------- Canvas-style shell: module items, views, focus and status messages ---------- */
+const ITEM_TYPE = ["page", "survey", "interactive", "interactive", "interactive", "interactive", "interactive", "quiz", "assignment", "page"];
+const TYPE_NAME = {page:"Page", survey:"Ungraded survey", interactive:"Interactive activity", quiz:"Practice quiz", assignment:"Assignment draft"};
+const ICON = {
+  page:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
+  survey:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5M8 17h3"/></svg>',
+  interactive:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l4 2-4 2z"/><path d="M8 21h8"/></svg>',
+  quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>',
+  assignment:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>'
+};
+const LOCKI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const DNOTES = [
+  {why:"The module opens with a job, not a definition: a memo from the COO. Every concept arrives when the student needs it.", qm:"GS 1 (what to do first, workload, help on one page); GS 2 (five measurable objectives linked to course outcome 3).", wcag:"1.3.1 the workload table has header cells; 2.4.6 every section has a heading."},
+  {why:"Activating prior beliefs gives students something to revise. The same three statements return on the last item.", qm:"GS 3 (ungraded practice before graded work).", wcag:"4.1.2 True/False and the 1–5 scale are toggle buttons that report their pressed state to screen readers."},
+  {why:"One elasticity is worked in full, then two are faded. The hint gets more specific after a second miss (Renkl & Atkinson, 2003).", qm:"GS 3 and GS 5 (practice aligned to objective 11.1, with feedback).", wcag:"3.3.1 errors are described in words; 3.3.2 each answer box has a visible label; 4.1.3 feedback is announced without moving the page."},
+  {why:"The slider shows marginal revenue next to the $6 marginal cost, so students find MR = MC before the formula. The lower peak at $21 is a deliberate trap that sets up price discrimination.", qm:"GS 5 (activity aligned to 11.2 and 11.3).", wcag:"1.1.1 the chart has a text description that updates with the price, and every value is also shown as text; the slider announces price and contribution (4.1.2)."},
+  {why:"Students apply MR = MC inside each group, then compare plans on profit and total surplus, so welfare is seen from a manager’s seat.", qm:"GS 5 (aligned to 11.4); GS 4 (data labeled as invented).", wcag:"1.3.1 comparison table has row and column headers; 1.4.1 the best row is marked in text and weight, not color alone."},
+  {why:"Two ways a hurdle fails, resale and high payers qualifying, map to the two conditions for price discrimination.", qm:"GS 5 (aligned to 11.4).", wcag:"2.4.3 when a choice locks, focus moves to its feedback instead of being lost; 4.1.3 the feedback is announced."},
+  {why:"Fairness is part of the answer. The framing poll rests on research on fairness judgments (Kahneman, Knetsch & Thaler, 1986), and the reflection feeds the memo.", qm:"GS 4 (source cited where it’s used); GS 5 (aligned to 11.5).", wcag:"4.1.3 the character count is a status message; 1.4.1 the two announcements are labeled A and B in text."},
+  {why:"New industries, same ideas: every item asks for transfer, and every option has its own explanation.", qm:"GS 3 (practice quiz before the graded Week 11 quiz; feedback on every answer).", wcag:"1.4.1 right and wrong answers say “Correct” or “Not this one” in text, not just green and red."},
+  {why:"The builder turns the student’s own numbers into a first draft. The graded memo, in TILT format, asks them to rewrite it in their own words.", qm:"GS 3 (rubric visible before submission).", wcag:"3.3.2 every field has a visible label; the draft is plain text that can be copied."},
+  {why:"Retrieval and reflection: the opening statements return, confidence is compared, and the muddiest point shapes Tuesday’s class.", qm:"GS 5 (instructor responds to student questions); GS 7 (support is named).", wcag:"2.4.6 headings describe each task; 3.3.2 the optional text box has a label."}
+];
+D.st.view = D.st.view || "item";
+D.st.notes = !!D.st.notes;
+let cnavOpen = !matchMedia("(max-width:820px)").matches;
+
+function announce(t){ const r = $("sr-status"); r.textContent = ""; setTimeout(() => { r.textContent = t.replace(/\s+/g, " ").trim(); }, 60); }
+function focusKey(el){
+  if (!el || el === document.body || !$("stage").contains(el)) return null;
+  if (el.id) return "#" + CSS.escape(el.id);
+  const ds = Object.entries(el.dataset);
+  return ds.length ? ds.map(([k, v]) => `[data-${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}="${CSS.escape(v)}"]`).join("") : null;
+}
+function restoreFocus(sel){
+  if (!sel) return;
+  const el = $("stage").querySelector(sel);
+  const box = el && el.closest(".sortrow,.calc,.part,.tf,.seg");
+  const note = box && box.querySelector(".note");
+  if (el && !el.disabled) el.focus({preventScroll:true});
+  else if (note) { note.tabIndex = -1; note.focus({preventScroll:true}); }
+  else { const h = $("stage").querySelector("h1"); if (h) h.focus({preventScroll:true}); }
+  if (note) announce(note.textContent);
+}
+function crumbs(){
+  const v = D.st.view, tail = v === "item" ? [["Modules", "modules"], [STEPS[D.st.i].nm]] : [[{home:"Home", modules:"Modules", grades:"Grades", quality:"Course Quality"}[v]]];
+  $("crumbs").innerHTML = [["BUS 210", "home"], ...tail].map(([t, go], k, a) => `<li>${k === a.length - 1 ? `<span aria-current="page">${esc(t)}</span>` : `<button class="lk" data-crumb="${go}">${esc(t)}</button>`}</li>`).join("");
+  qa("[data-crumb]").forEach(b => b.onclick = () => view(b.dataset.crumb));
+}
+D.side = () => {
+  const v = D.st.view;
+  qa("#cnav [data-v]").forEach(b => { const cur = b.dataset.v === v || (v === "item" && b.dataset.v === "modules"); if (cur) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  crumbs();
+  $("dn").setAttribute("aria-pressed", D.st.notes);
+  $("cnav").classList.toggle("open", cnavOpen); $("cnav").classList.toggle("closed", !cnavOpen); $("cols").classList.toggle("nocnav", !cnavOpen);
+  $("hamb").setAttribute("aria-expanded", cnavOpen);
+};
+D.nav = () => "";
+D.footer = () => {
+  const i = D.st.i, v = D.st.view;
+  if (v !== "item") { $("seq").innerHTML = ""; $("seq").hidden = true; return; }
+  $("seq").hidden = false;
+  const last = i === STEPS.length - 1, done = D.done(i);
+  $("seq").innerHTML = `${i > 0 ? `<button class="btn" id="back">◀ Previous<span class="sr">: ${esc(STEPS[i - 1].nm)}</span></button>` : "<span></span>"}
+  ${last ? (done ? `<span class="req ok">✓ Module complete</span>` : `<span class="lockmsg">Finish this item to complete the module</span>`) : done ? `<button class="btn primary" id="next">Next<span class="sr">: ${esc(STEPS[i + 1].nm)}</span> ▶</button>` : `<span class="lockmsg">${LOCKI} Finish this item to unlock the next one</span>`}`;
+  D.wire();
+};
+function itemMeta(){
+  const i = D.st.i, n = STEPS.filter((_, k) => D.done(k)).length, done = D.done(i);
+  return `<div class="itemmeta"><span>Item ${i + 1} of ${STEPS.length} · ${TYPE_NAME[ITEM_TYPE[i]]} · ${esc(STEPS[i].sub.split(" · ")[1] || "")}</span>
+  <span class="mtr" role="img" aria-label="Module progress: ${n} of ${STEPS.length} items complete"><i style="width:${Math.round(100 * n / STEPS.length)}%"></i></span>
+  <span class="req ${done ? "ok" : ""}">${done ? "✓ Completed" : "To do: complete this item"}</span></div>`;
+}
+function designerNote(i){
+  const d = DNOTES[i];
+  return `<aside class="dnote" aria-label="Designer note"><span class="k">Designer note · hidden from students</span><dl><dt>Why</dt><dd>${esc(d.why)}</dd><dt>Quality Matters</dt><dd>${esc(d.qm)}</dd><dt>WCAG 2.1 AA</dt><dd>${esc(d.wcag)}</dd></dl></aside>`;
+}
+function renderItem(){
+  D.render_item(D);
+  const h = $("stage").querySelector("h1");
+  if (h) { h.tabIndex = -1; h.insertAdjacentHTML("afterend", itemMeta()); }
+  if (D.st.notes) $("stage").insertAdjacentHTML("beforeend", designerNote(D.st.i));
+}
+D.render_item = d => D.cfg.render[D.st.i](d);
+D.render = () => {
+  const v = D.st.view;
+  D.side();
+  if (v === "item") renderItem();
+  else ({home:vHome, modules:vModules, grades:vGrades, quality:vQuality})[v]();
+  D.footer();
+  document.title = (v === "item" ? STEPS[D.st.i].nm : {home:"Home", modules:"Modules", grades:"Grades", quality:"Course Quality"}[v]) + " · BUS 210 Week 11";
+};
+D.refresh = () => { const sel = focusKey(document.activeElement); D.save(); D.render(); restoreFocus(sel); };
+D.go = i => { if (!D.unlocked(i)) return; D.st.i = i; D.st.view = "item"; D.save(); D.render(); const h = $("stage").querySelector("h1"); if (h) h.focus({preventScroll:true}); window.scrollTo({top:0}); };
+function view(v){ D.st.view = v; D.save(); D.render(); const h = $("stage").querySelector("h1"); if (h) h.focus({preventScroll:true}); window.scrollTo({top:0}); if (matchMedia("(max-width:820px)").matches) { cnavOpen = false; D.side(); } }
+D.reset = () => { D.st = D.cfg.fresh(); D.st.view = "item"; D.save(); D.render(); window.scrollTo({top:0}); };
+
+function moduleList(){
+  const n = STEPS.filter((_, k) => D.done(k)).length;
+  return `<div class="mod"><div class="mh"><h2>Week 11 · Pricing with Market Power</h2><span style="font-size:14px">${n} of ${STEPS.length} complete · Complete all items in order</span></div><ul>
+  ${STEPS.map((s, k) => { const open = D.unlocked(k), done = D.done(k);
+    return `<li><button class="mi" data-go="${k}" ${open ? "" : 'aria-disabled="true"'}>${ICON[ITEM_TYPE[k]]}<span><span class="t">${esc(s.nm)}</span><span class="s">${TYPE_NAME[ITEM_TYPE[k]]} · ${esc(s.sub.split(" · ")[1] || "")}${k === 8 ? " · final memo 15 pts, due Friday" : ""}</span></span><span class="st ${done ? "ok" : ""}">${done ? "✓ Completed" : open ? "To do" : LOCKI + " Locked"}</span></button></li>`; }).join("")}</ul></div>`;
+}
+function wireModules(){ qa("[data-go]").forEach(b => b.onclick = () => { const k = +b.dataset.go; if (D.unlocked(k)) D.go(k); else announce(`${STEPS[k].nm} is locked. Complete the items before it first.`); }); }
+function vHome(){
+  const next = STEPS.findIndex((_, k) => !D.done(k)), at = next < 0 ? STEPS.length - 1 : next;
+  $("stage").innerHTML = `<h1>BUS 210 · Microeconomics for Managers</h1>
+  <div class="banner"><div class="img" aria-hidden="true">Harborview School of Business · Spring term</div><div class="body"><p>Prof. Grace Tan · Tuesday and Thursday, 80 minutes, with an online pre-class module each week.</p>
+  <div class="row"><button class="btn primary" id="cont">${next < 0 ? "Review Week 11" : next === 0 ? "Start Week 11" : "Continue Week 11"}: ${esc(STEPS[at].nm)}</button></div></div></div>
+  <h2>This week’s module</h2>${moduleList()}`;
+  $("cont").onclick = () => D.go(at); wireModules();
+}
+function vModules(){ $("stage").innerHTML = `<h1>Modules</h1><p class="lead">Only Week 11 is built for this portfolio demo. Items unlock in order, like Canvas module requirements.</p>${moduleList()}`; wireModules(); }
+function vGrades(){
+  const s = D.st, k = D.cfg.kpis(s);
+  $("stage").innerHTML = `<h1>Grades</h1><p class="lead">What this module records. Practice items are ungraded; the final memo and the Week 11 quiz are graded in Canvas.</p>
+  <div class="tablewrap"><table><caption class="sr">Week 11 grades</caption><thead><tr><th scope="col">Item</th><th scope="col">Type</th><th scope="col">Status</th></tr></thead><tbody>
+  ${[["Elasticity practice", "Ungraded", k[0][1]], ["Best single price", "Ungraded", k[1][1]], ["Two-tier pricing", "Ungraded", k[2][1]], ["Practice quiz", "Ungraded, first try", k[3][1]], ["Decision memo draft", "Graded after Friday (15 pts)", k[4][1]], ["Module completion", "Completion", `${STEPS.filter((_, j) => D.done(j)).length} of ${STEPS.length} items`]].map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2] === "–" ? "Not started" : r[2]}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+/* ---------- Course Quality: QM self-review and a live WCAG 2.1 AA check ---------- */
+const QM = [
+  ["1", "Course Overview and Introduction", "The first item says what to do first, how long the week takes, what’s due when and where to get help.", 0],
+  ["2", "Learning Objectives", "Five measurable objectives in student language, each linked to course outcome 3 or 4, shown on the first item.", 0],
+  ["3", "Assessment and Measurement", "Each objective has practice and a graded assessment at the same Bloom level; memo rubric visible before submission; practice quiz before the graded quiz.", 7],
+  ["4", "Instructional Materials", "Free OpenStax reading; worked example before practice; research cited where it’s used; invented data labeled as invented.", 2],
+  ["5", "Learning Activities and Learner Interaction", "Every item practices an objective; Tuesday workshop and Thursday board meeting add student-to-student interaction; the instructor answers the muddiest point.", 3],
+  ["6", "Course Technology", "One interactive, no sign-up, no plug-ins; works at phone width; progress saved in the browser.", 3],
+  ["7", "Learner Support", "Office hours, the Business Learning Lab and a calculator note are on the first item.", 0],
+  ["8", "Accessibility and Usability", "WCAG 2.1 AA checks below, run live on every item, plus manual checks.", null]
+];
+const MANUAL = [
+  ["1.1.1", "Non-text content", "Charts and progress bars have text alternatives; icons are hidden from screen readers when a text label is next to them.", "Built-in check and axe-core"],
+  ["1.3.1", "Info and relationships", "Real headings, lists, tables with header cells, labels tied to fields.", "Built-in check and axe-core"],
+  ["1.4.1", "Use of color", "Right and wrong answers say so in text (“Correct”, “Not this one”); selected toggles show a check mark.", "Reviewed every feedback state for a text cue"],
+  ["1.4.3", "Contrast (minimum)", "Body text 11.5:1; links and buttons 5.45:1; muted text 6.0:1.", "Built-in check and axe-core on 25 page states"],
+  ["1.4.10", "Reflow", "Single column at 320 CSS pixels with no sideways scrolling except data tables.", "Checked every item at 320 px: no sideways scrolling"],
+  ["1.4.11", "Non-text contrast", "Form field and button borders 4.0:1; focus outline 5.45:1.", "Calculated from the CSS colors"],
+  ["1.4.12", "Text spacing", "No fixed heights on text containers, so extra line and letter spacing doesn’t clip text.", "No fixed heights in the CSS; text-spacing test on the pre-launch list"],
+  ["2.1.1", "Keyboard", "Every control is a native button, link, slider, field or select.", "All controls are native HTML; a keyboard-only walk-through is on the pre-launch list"],
+  ["2.4.1", "Bypass blocks", "“Skip to content” link is the first thing on the page.", "Skip link is the first focusable element"],
+  ["2.4.3", "Focus order", "Focus moves to the page title when an item opens and to the feedback when a choice locks.", "Scripted test of where focus lands after each action"],
+  ["2.4.6", "Headings and labels", "Each item has one page title and descriptive section headings.", "Built-in check and axe-core"],
+  ["2.4.7", "Focus visible", "2px blue outline with a white halo on every control.", "Focus style applies to every control in the CSS"],
+  ["3.3.1", "Error identification", "Wrong answers get a text explanation next to the field.", "Entered wrong answers on purpose"],
+  ["4.1.2", "Name, role, value", "Toggles use aria-pressed; sliders announce price and contribution; the menu button reports expanded or collapsed.", "axe-core; screen reader check on the pre-launch list"],
+  ["4.1.3", "Status messages", "Feedback and character counts are announced through a status region without moving focus.", "Scripted test read the status region after each answer"]
+];
+function rgb(c){ const m = c.match(/[\d.]+/g); return m ? m.map(Number) : [0, 0, 0, 1]; }
+function lum([r, g, b]){ const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); }
+function ratio(a, b){ const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+function bgOf(el){ for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length < 4 || c[3] > 0) return c.slice(0, 3); } return [255, 255, 255]; }
+function hiddenFromAT(el){ return !!el.closest('[aria-hidden="true"],.sr,[hidden]'); }
+function accName(el){
+  const lb = el.getAttribute("aria-labelledby");
+  return (el.getAttribute("aria-label") || (lb && lb.split(" ").map(id => ($(id) || {}).textContent || "").join(" ")) || el.textContent || el.getAttribute("title") || el.getAttribute("alt") || "").trim();
+}
+function checkDom(root){
+  const out = {contrast:[0, []], names:[0, []], images:[0, []], labels:[0, []], headings:[0, []], target:[0, []]};
+  root.querySelectorAll("*").forEach(el => {
+    if (hiddenFromAT(el) || el.closest(":disabled") || !el.getClientRects().length) return;
+    const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    if (own) {
+      const cs = getComputedStyle(el), svgText = el instanceof SVGElement;
+      const fg = rgb(svgText ? cs.fill : cs.color), bg = svgText ? [255, 255, 255] : bgOf(el);
+      const px = parseFloat(cs.fontSize), bold = +cs.fontWeight >= 700, large = px >= 24 || (bold && px >= 18.66);
+      const r = ratio(fg, bg), need = large ? 3 : 4.5; out.contrast[0]++;
+      if (r < need) out.contrast[1].push(`“${el.textContent.trim().slice(0, 40)}” is ${r.toFixed(2)}:1, needs ${need}:1`);
+    }
+    if (el.matches("button,a[href],summary,[role=button]")) { out.names[0]++; if (!accName(el)) out.names[1].push(`${el.tagName.toLowerCase()} has no accessible name`); }
+    if (el.matches("svg,img,[role=img]") && !el.closest("button,a")) { out.images[0]++; if (el.matches("img") ? !el.hasAttribute("alt") : !(el.getAttribute("aria-label") || el.querySelector("title"))) out.images[1].push(`${el.tagName.toLowerCase()} has no text alternative`); }
+    if (el.matches("input:not([type=hidden]),select,textarea")) { out.labels[0]++; const ok = el.getAttribute("aria-label") || el.getAttribute("aria-labelledby") || el.closest("label") || (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)); if (!ok) out.labels[1].push(`${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""} has no label`); }
+    if (el.matches("button,a[href],input,select,textarea,summary") && !el.closest("p,li.inline")) { out.target[0]++; const b = el.getBoundingClientRect(); if (el.type !== "range" && (b.width < 24 || b.height < 24)) out.target[1].push(`${el.tagName.toLowerCase()} “${accName(el).slice(0, 30)}” is ${Math.round(b.width)}×${Math.round(b.height)} px`); }
+  });
+  const hs = [...root.querySelectorAll("h1,h2,h3,h4,h5,h6")].filter(h => !hiddenFromAT(h)).map(h => +h.tagName[1]);
+  out.headings[0] = hs.length;
+  if (hs.filter(l => l === 1).length !== 1) out.headings[1].push(`${hs.filter(l => l === 1).length} page titles (h1); should be 1`);
+  hs.forEach((l, k) => { if (k && l > hs[k - 1] + 1) out.headings[1].push(`heading level jumps from h${hs[k - 1]} to h${l}`); });
+  return out;
+}
+const RULES = [["contrast", "1.4.3", "Text contrast (minimum)"], ["images", "1.1.1", "Non-text content has a text alternative"], ["names", "4.1.2", "Buttons and links have names"], ["labels", "1.3.1 / 3.3.2", "Form fields have labels"], ["headings", "1.3.1 / 2.4.6", "One page title, no skipped heading levels"], ["target", "2.5.8 (WCAG 2.2)", "Targets at least 24×24 px (bonus check)"]];
+let AUDIT = null;
+function runAudit(){
+  const keep = {i:D.st.i, v:D.st.view}, rows = [];
+  D.st.view = "item";
+  for (let k = 0; k < STEPS.length; k++) { D.st.i = k; D.side(); renderItem(); D.footer(); rows.push({k, r:checkDom(document.querySelector(".app"))}); }
+  D.st.i = keep.i; D.st.view = keep.v;
+  AUDIT = {at:new Date(), rows};
+  D.render(); const h = $("auditH"); if (h) { h.tabIndex = -1; h.focus(); }
+  const issues = rows.reduce((a, x) => a + RULES.reduce((b, [key]) => b + x.r[key][1].length, 0), 0);
+  announce(`Check finished. ${issues} issue${issues === 1 ? "" : "s"} found across ${STEPS.length} items.`);
+}
+function auditHTML(){
+  if (!AUDIT) return `<p>Run the check to render all ${STEPS.length} items in this browser and test each one. It takes about a second.</p>`;
+  const tot = RULES.map(([key]) => AUDIT.rows.reduce((a, x) => [a[0] + x.r[key][0], a[1] + x.r[key][1].length], [0, 0]));
+  const list = AUDIT.rows.flatMap(x => RULES.flatMap(([key, sc]) => x.r[key][1].map(m => `<li><b>Item ${x.k + 1}, ${esc(STEPS[x.k].nm)}</b> · ${sc}: ${esc(m)}</li>`)));
+  return `<p>Ran ${AUDIT.at.toLocaleString()} on all ${STEPS.length} items, in their current state, at this window size.</p>
+  <div class="tablewrap"><table><caption class="sr">Automated check results</caption><thead><tr><th scope="col">Success criterion</th><th scope="col">Check</th><th scope="col" class="n">Elements checked</th><th scope="col">Result</th></tr></thead><tbody>
+  ${RULES.map(([key, sc, name], j) => `<tr><td>${sc}</td><th scope="row">${name}</th><td class="n">${tot[j][0].toLocaleString()}</td><td>${tot[j][1] ? `<span class="tag warn">${tot[j][1]} issue${tot[j][1] > 1 ? "s" : ""}</span>` : `<span class="tag good">Pass</span>`}</td></tr>`).join("")}</tbody></table></div>
+  ${list.length ? `<h3>Issues to fix</h3><ul>${list.join("")}</ul>` : ""}
+  <div class="note info">Automated checks catch only some accessibility problems. Keyboard use, focus order, reading order and how a screen reader announces things still need a person; those checks are in the next table.</div>`;
+}
+function vQuality(){
+  $("stage").innerHTML = `<h1>Course Quality</h1>
+  <p class="lead">A designer view of how Week 11 meets the Quality Matters (QM) Higher Education Rubric and WCAG 2.1 AA. In a real course this would sit in an unpublished page, hidden from students. The QM review is my informal self-review, not an official QM review by certified reviewers.</p>
+  <div class="row"><button class="toggle" id="dn2" aria-pressed="${D.st.notes}"><span class="sw" aria-hidden="true"></span>Show designer notes on every item</button></div>
+  <h2>Quality Matters: the eight General Standards</h2>
+  <div class="tablewrap"><table><caption class="sr">Quality Matters self-review</caption><thead><tr><th scope="col">GS</th><th scope="col">General Standard</th><th scope="col">Evidence in this module</th><th scope="col">See it</th></tr></thead><tbody>
+  ${QM.map(([n, t, e, k]) => `<tr><td>${n}</td><th scope="row">${t}</th><td>${e}</td><td>${k == null ? `<a href="#audit" class="lk2">Checks below</a>` : D.unlocked(k) ? `<button class="btn" data-go="${k}">Item ${k + 1}<span class="sr">: ${esc(STEPS[k].nm)}</span></button>` : `<span class="qnum">Item ${k + 1} (locked)</span>`}</td></tr>`).join("")}</tbody></table></div>
+  <h2 id="audit">WCAG 2.1 AA: automated check</h2>
+  <div class="row"><button class="btn primary" id="run">${AUDIT ? "Run the check again" : `Run the check on all ${STEPS.length} items`}</button></div>
+  <h3 id="auditH">Results</h3>${auditHTML()}
+  <h2>WCAG 2.1 AA: manual checks</h2>
+  <div class="tablewrap"><table><caption class="sr">Manual accessibility checks</caption><thead><tr><th scope="col">SC</th><th scope="col">Criterion</th><th scope="col">How this module meets it</th><th scope="col">How it was tested</th></tr></thead><tbody>
+  ${MANUAL.map(r => `<tr><td>${r[0]}</td><th scope="row">${r[1]}</th><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div>
+  <h2>Quality control log</h2>
+  <div class="tablewrap"><table><caption class="sr">Quality control log</caption><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody>
+  <tr><th scope="row">Every number in the case recomputed</th><td>Elasticities, best prices, contribution, consumer and total surplus checked in code against the demand curves</td></tr>
+  <tr><th scope="row">Full path, all 10 items</th><td>Completed by script; no console errors</td></tr>
+  <tr><th scope="row">axe-core 4.10 (WCAG 2.0/2.1 A and AA rules)</th><td>0 violations on 25 page states: every item fresh and completed, Home, Modules, Grades, Course Quality, and an item with designer notes</td></tr>
+  <tr><th scope="row">Widths</th><td>Desktop, 375 px and 320 px</td></tr>
+  <tr><th scope="row">Links</th><td>No broken links on the site</td></tr>
+  <tr><th scope="row">Still to do before launch</th><td>Keyboard-only walk-through; screen reader test on iOS and Android with accessibility services; text-spacing test; faculty partner checks every number; student think-aloud with three students</td></tr>
+  </tbody></table></div>`;
+  $("run").onclick = runAudit;
+  $("dn2").onclick = () => { D.st.notes = !D.st.notes; D.refresh(); };
+  wireModules();
+}
+
+/* ---------- shell wiring ---------- */
+$("dn").onclick = () => { D.st.notes = !D.st.notes; D.save(); D.render(); $("dn").focus(); announce(D.st.notes ? "Designer notes shown" : "Designer notes hidden"); };
+$("hamb").onclick = () => { cnavOpen = !cnavOpen; D.side(); };
+qa("#cnav [data-v]").forEach(b => b.onclick = () => view(b.dataset.v));
 D.render();
 </script>
 </body>

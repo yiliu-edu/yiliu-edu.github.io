@@ -163,6 +163,8 @@
       <div class="decision"><h3>Make “marginal” visible</h3><p>As the price slider moves, a readout shows the extra revenue from one more rider next to its $6 cost. Students find MR = MC before they see the formula; the algebra is optional.</p></div>
       <div class="decision"><h3>A trap worth falling into</h3><p>The profit curve has a lower peak at $21, where residents still ride. Students who stop there get feedback that sets up the next page: the best single price shuts out every resident.</p></div>
       <div class="decision"><h3>Fairness is part of the answer</h3><p>The same prices are framed two ways, and students predict which draws more complaints, using research on fairness judgments (Kahneman, Knetsch &amp; Thaler, 1986). The memo has a fairness section.</p></div>
+      <div class="decision"><h3>Built to look like Canvas</h3><p>The module runs inside a Canvas-style course shell: global and course navigation, breadcrumbs, module items that unlock in order, Previous and Next buttons, and a Grades view. Reviewers see it the way students would meet it in the LMS.</p></div>
+      <div class="decision"><h3>Quality you can inspect</h3><p>A Designer notes switch shows, on every item, why it’s designed that way and which Quality Matters standard and WCAG criteria it meets. A Course Quality view runs a live WCAG 2.1 AA check on all 10 items.</p></div>
       <div class="decision"><h3>Class time for arguing</h3><p>The module prepares students for a board-meeting role-play. Moving practice into class rests on strong evidence that active learning beats lecture (Freeman et al., 2014).</p></div>
     </div>
   </div>
@@ -170,7 +172,7 @@
 <section class="wrap" id="demo" aria-labelledby="demo-h" style="padding-top:8px">
   <div class="sechead">
     <h2 id="demo-h">Try the module yourself</h2>
-    <p class="muted measure">You play a BUS 210 student: read Kestrel Peak’s price tests, find the most profitable price, design a two-tier price and a hurdle, and draft a memo to the COO. Progress is saved in your browser.</p>
+    <p class="muted measure">You play a BUS 210 student in a Canvas-style course: read Kestrel Peak’s price tests, find the most profitable price, design a two-tier price and a hurdle, and draft a memo to the COO. Turn on <b>Designer notes</b> to see the reasoning behind each item, or open <b>Course Quality</b> in the course menu to run the accessibility check. Progress is saved in your browser.</p>
   </div>
   <div class="demo">
     <div class="bar2"><span>Price It Right · BUS 210 Week 11</span><a href="demos/price-it-right.html#full">Open full screen ↗</a></div>
@@ -192,13 +194,15 @@
   <div class="two">
     <h2>Quality and accessibility</h2>
     <div class="prose">
-      <p class="measure">I reviewed the week against the eight General Standards of the Quality Matters Higher Education Rubric and against WCAG 2.1 AA. This is an informal self-review, not an official QM review.</p>
+      <p class="measure">I reviewed the week against the eight General Standards of the Quality Matters Higher Education Rubric and against WCAG 2.1 AA. This is an informal self-review, not an official QM review. The review lives inside the module, in the Course Quality view.</p>
       <div class="tablewrap"><table>
         <thead><tr><th>Area</th><th>What’s in place</th></tr></thead>
         <tbody>
         <tr><td>Overview and objectives</td><td>The brief, workload, due dates and help on the first page; five measurable objectives linked to course outcomes</td></tr>
         <tr><td>Assessment</td><td>Memo rubric visible before submission; practice quiz before the graded quiz; two attempts</td></tr>
-        <tr><td>Accessibility</td><td>Keyboard access, text descriptions for the chart, formulas as text, nothing timed, feedback in words as well as color</td></tr>
+        <tr><td>Accessibility</td><td>Skip link, native controls, focus moved to feedback, status messages for screen readers, text descriptions for the chart, nothing timed, feedback in words as well as color, single column at 320 px</td></tr>
+        <tr><td>Automated testing</td><td>A built-in check (contrast, text alternatives, names, labels, headings, target size) runs on all 10 items. axe-core 4.10 found 0 WCAG 2.0/2.1 A and AA violations across 25 page states. The built-in check also caught one real failure, a green label at 4.2:1, which I fixed</td></tr>
+        <tr><td>Still to test</td><td>Keyboard-only walk-through, screen readers on iOS and Android, a text-spacing test</td></tr>
         <tr><td>Universal Design for Learning</td><td>Numbers, chart and plain words for each idea; optional algebra; students may argue against the module’s plan</td></tr>
         </tbody>
       </table></div>
@@ -294,6 +298,6 @@
 (function(){var b=document.getElementById("menu-btn"),n=document.getElementById("nav");
 b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});})();
 </script>
-<script src="js/search.js?v=40" defer></script>
+<script src="js/search.js?v=41" defer></script>
 </body>
 </html>

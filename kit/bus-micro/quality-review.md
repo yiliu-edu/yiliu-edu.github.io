@@ -14,20 +14,37 @@ An informal self-review of one module, organized by the eight General Standards 
 | 7 | Learner Support | Office hours and the Business Learning Lab are on the overview page | Met | |
 | 8 | Accessibility and Usability | See the checklist below | Met, with follow-ups | |
 
+## Where the review lives
+The module runs in a Canvas-style course shell. Two features make this review visible to anyone who opens it:
+- **Designer notes** (switch in the top bar): on every item, a note explains why it's designed that way and which QM General Standard and WCAG criteria it meets. In a real course these notes would not be published.
+- **Course Quality** (course menu): the QM table below, a live automated WCAG check that renders all 10 items and tests each one, the manual checks, and a quality control log.
+
+## Automated testing
+| Tool | What it checks | Result |
+|---|---|---|
+| Built-in check (Course Quality view) | Text contrast (1.4.3), text alternatives (1.1.1), button and link names (4.1.2), field labels (1.3.1, 3.3.2), one page title and no skipped heading levels (1.3.1, 2.4.6), 24×24 px targets (2.5.8, WCAG 2.2 bonus) | All pass. Its first run caught a real failure: the green "Completed" label was 4.2:1 on the gray progress bar. I darkened the green to #087A40 (4.98:1). |
+| axe-core 4.10, WCAG 2.0/2.1 A and AA rules | Every item fresh and completed, Home, Modules, Grades, Course Quality, and an item with designer notes: 25 page states | 0 violations |
+
+Automated tools find only part of the problems. The manual checks below cover the rest.
+
 ## Accessibility checklist
 Target: WCAG 2.1 AA, plus Universal Design for Learning (UDL) choices that help everyone.
 
 | Check | Status | How |
 |---|---|---|
-| Works with keyboard only | Done | Every control is a native button, slider, text field or select |
+| Skip link | Done | "Skip to content" is the first focusable element (2.4.1) |
+| Works with keyboard only | Built, to test | Every control is a native button, slider, text field or select; a keyboard-only walk-through is on the pre-launch list |
+| Focus is never lost | Done | Opening an item moves focus to its title; when a choice locks, focus moves to its feedback (2.4.3). Checked by script |
 | Visible focus | Done | 3px outline on every control |
 | Charts have a text alternative | Done | The profit chart has a text description that updates with the price, and the same numbers appear as text above it |
 | Color is never the only signal | Done | Feedback text says whether an answer is right and why |
-| Text contrast at least 4.5:1 | Done | Uses the same checked palette as the site's other demos |
-| Feedback is announced | Done | The page is a live region; feedback appears as text next to the control |
+| Text contrast at least 4.5:1 | Done | Canvas-style palette: body text 11.5:1, links and buttons 5.45:1, muted text 6.0:1 |
+| UI component contrast at least 3:1 | Done | Field, button and toggle borders 4.0:1; focus outline 5.45:1 (1.4.11) |
+| Sliders announce their value | Done | Each slider reports price and contribution through aria-valuetext |
+| Feedback is announced | Done | Feedback and character counts go to a status region, so screen readers announce them without moving focus (4.1.3). Checked by script |
 | Math is readable | Done | Formulas are written as text, not images; one worked example is shown in full before any practice |
 | No time limits | Done | Nothing in the module is timed |
-| Works on a phone | Done, to retest | Single column under 880px; retest on real phones before launch |
+| Reflow at 320 px | Done | Every item checked at 320 px wide with no sideways scrolling; course menu moves behind a menu button (1.4.10) |
 | Respects reduced motion | Done | Animations off when the system setting is on |
 
 ## UDL choices
@@ -36,6 +53,7 @@ Target: WCAG 2.1 AA, plus Universal Design for Learning (UDL) choices that help 
 - **Engagement:** a realistic job task with a clear audience; students may argue against the module's plan in their memo.
 
 ## Follow-ups before launch
-1. Test the slider with a screen reader on iOS and Android, and ask accessibility services to review it.
-2. Try the module with three students who feel least confident in math; time each page.
-3. Ask Prof. Tan to check every number and claim in the case against the course's own notation.
+1. Keyboard-only walk-through of all 10 items, and a text-spacing test (1.4.12).
+2. Test the sliders with a screen reader on iOS and Android, and ask accessibility services to review it.
+3. Try the module with three students who feel least confident in math; time each page.
+4. Ask Prof. Tan to check every number and claim in the case against the course's own notation.
