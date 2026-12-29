@@ -1,8 +1,8 @@
 # Content audit: the 12-lecture slide set
 
-Before designing anything, I audited the existing slides for a full semester of introductory microeconomics. This file records what I counted, what works and what the redesign changes.
+Before designing anything, I audited the full-semester slide set for ECON1210 Introductory Microeconomics at the University of Hong Kong, where I work as a teaching assistant. This file records what I counted, what works and what the redesign changes.
 
-**A note on the source.** The slide set is real course material that I studied for this project. The course, instructor, students and Kestrel Peak case in this portfolio are fictional. To respect the author's work, no slide text, figures or examples are reproduced here or in the module; all case material is original.
+**A note on the source.** The slides are used with the course instructor's permission. No slide text, figures or examples are reproduced here or in the module. BUS 210, Harborview School of Business, Prof. Tan, the students and the Kestrel Peak case are fictional; all case material is original.
 
 ## What I counted
 | Lecture | Topic | Slides | Slides with images | Slides with speaker notes |

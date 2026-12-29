@@ -4,7 +4,7 @@
 **Institution:** Harborview School of Business (fictional)
 **Faculty partner:** Prof. Grace Tan (fictional)
 **Instructional designer:** Yi Liu
-**Starting point:** a 12-lecture introductory microeconomics slide set (see `content-audit.md`)
+**Starting point:** the 12-lecture slide set for HKU ECON1210 Introductory Microeconomics, used with the instructor's permission (see `content-audit.md`)
 **Open textbook:** OpenStax *Principles of Microeconomics 3e* (free, openly licensed)
 
 ## Learners
