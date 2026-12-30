@@ -16,6 +16,83 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Bowlby+One&family=Montserrat:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/site.css?v=17">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap">
+<style>
+/* Canvas-style frame for this case study. Colors meet WCAG 2.1 AA: text 4.5:1, component borders 3:1. */
+.cv{--ink:#2D3B45;--mut:#556572;--ln:#C7CDD1;--ctl:#73818C;--sf:#F5F5F5;--br:#0770A3;--brs:#E6F1F8;--gn:#394B58;font-family:Lato,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);max-width:1240px;margin:24px auto 8px;padding-inline:max(12px,2vw)}
+.cv *{font-family:inherit}
+.cvframe{display:grid;grid-template-columns:64px minmax(0,1fr);border:1px solid var(--ln);border-radius:6px;overflow:hidden;box-shadow:0 2px 12px rgba(45,59,69,.08)}
+.cvrail{background:var(--gn);display:flex;flex-direction:column;align-items:center;gap:18px;padding:12px 0}
+.cvrail .lg{width:44px;height:44px;border-radius:6px;background:#fff;color:var(--gn);display:grid;place-items:center;font-weight:900;font-size:12px}
+.cvrail svg{width:24px;height:24px}
+.cvrail .on{width:64px;background:#fff;display:grid;place-items:center;padding:8px 0}
+.cvapp{min-width:0;background:#fff}
+.cvbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid var(--ln)}
+.cvbar ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:16px}
+.cvbar li{display:flex;gap:6px}
+.cvbar li+li::before{content:"›";color:var(--mut)}
+.cvbar a{color:var(--br);text-decoration:none}
+.cvbar a:hover{text-decoration:underline}
+.cvcols{display:grid;grid-template-columns:200px minmax(0,1fr)}
+.cvtoc{padding:20px 0 20px 20px}
+.cvtoc .in{position:sticky;top:76px}
+.cvtoc .h{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px 13px}
+.cvtoc ul{list-style:none;margin:0;padding:0}
+.cvtoc a{display:block;border-left:3px solid transparent;padding:5px 10px;color:var(--br);text-decoration:none;font-size:14.5px}
+.cvtoc a:hover{text-decoration:underline}
+.cvtoc a.cur{border-left-color:var(--ink);color:var(--ink);font-weight:700}
+.cvmain{min-width:0;padding:22px 28px 28px;display:flex;flex-direction:column;gap:22px}
+.cvhero{display:flex;flex-direction:column;gap:12px}
+.cvhero h1{font-size:2.3rem;font-weight:400;color:var(--ink);margin:0}
+.cvmeta{display:flex;flex-wrap:wrap;gap:8px}
+.cvmeta span{font-size:13px;font-weight:700;border:1px solid var(--ctl);border-radius:99px;padding:2px 10px;color:var(--ink)}
+.cvhero .lead{font-size:17px;margin:0;color:var(--ink)}
+.cvshot{margin:6px 0 0;border:1px solid var(--ln);border-radius:4px;overflow:hidden}
+.cvshot img{display:block;width:100%;height:auto}
+.cvshot figcaption{font-size:13.5px;color:var(--mut);padding:8px 12px;border-top:1px solid var(--ln);background:var(--sf)}
+.cv .btns{justify-content:flex-start!important}
+.cv .btn{font-family:inherit;font-weight:400;font-size:15px;border:1px solid var(--ctl);background:var(--sf);color:var(--ink);border-radius:4px;padding:8px 16px;min-height:40px}
+.cv .btn:hover{background:#EBEDEE}
+.cv .btn.primary{background:var(--br);border-color:var(--br);color:#fff}
+.cv .btn.primary:hover{background:#065E8A}
+.cvsec{display:flex;flex-direction:column;gap:22px;padding:0!important}
+.cv .two{border:1px solid var(--ln);border-radius:4px;padding:0;display:block;gap:0;overflow:hidden;scroll-margin-top:72px}
+.cv .two>h2,.cv .sechead{background:var(--sf);border-bottom:1px solid var(--ln);padding:12px 18px;margin:0}
+.cv .two>h2,.cv .sechead h2{font-size:1.15rem;font-weight:700;color:var(--ink)}
+.cv .two>.prose,.cv .two>.decisions{padding:16px 18px}
+.cv .prose p,.cv .prose li{color:var(--ink)}
+.cv .muted{color:var(--mut)!important}
+.cv table{font-size:15px}
+.cv .tablewrap{border:1px solid var(--ln);border-radius:4px}
+.cv th{background:var(--sf);color:var(--ink);font-weight:700}
+.cv .amap{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cv .amap>div{border:1px solid var(--ln);border-radius:4px}
+.cv .amap>div::after{display:none!important}
+.cv td,.cv td:first-child{color:var(--ink)}
+.cv .amap>div:first-child{background:var(--gn);border-color:var(--gn);color:#fff}
+.cv .amap>div:first-child .lbl,.cv .amap>div:first-child p{color:#fff}
+.cv .amap .lbl{color:var(--br)}
+.cv .amap>div:not(:last-child)::after{color:var(--mut)}
+.cv .decisions{gap:0;padding:0!important}
+.cv .decision{border-left:0;border-top:1px solid var(--ln);padding:14px 18px 14px 56px;position:relative}
+.cv .decision:first-child{border-top:0}
+.cv .decision::before{content:"";position:absolute;left:18px;top:16px;width:22px;height:22px;border-radius:50%;border:2px solid var(--br);background:radial-gradient(circle,var(--br) 0 4px,transparent 5px)}
+.cv .decision h3{color:var(--ink);font-size:16px}
+.cv .files{gap:0;border:1px solid var(--ln);border-radius:4px;overflow:hidden}
+.cv .file{border:0;border-top:1px solid var(--ln);padding:11px 14px 11px 48px;position:relative;border-radius:0}
+.cv .file:first-child{border-top:0}
+.cv .file::before{content:"";position:absolute;left:16px;top:13px;width:16px;height:20px;border:2px solid var(--ctl);border-radius:2px}
+.cv .file b{color:var(--br);font-family:ui-monospace,Menlo,monospace}
+.cv .file span{color:var(--mut)}
+.cv .file:hover{background:var(--brs)}
+.cv .cvdemo .sechead{gap:4px}
+.cv .demo{border:0;box-shadow:none}
+.cv .demo .bar2{background:var(--gn)}
+.cv .nextcase{padding-top:4px}
+.cv a:focus-visible,.cv button:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+@media (max-width:600px){.cv .amap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.cvframe{grid-template-columns:minmax(0,1fr)}.cvrail{display:none}.cvcols{grid-template-columns:minmax(0,1fr)}.cvtoc{display:none}.cvmain{padding:18px 14px}.cvbar{padding:10px 14px}.cvhero h1{font-size:1.9rem}.cv .decision{padding-left:48px}.cv .decision::before{left:14px}}
+</style>
 </head>
 <body>
 <header class="bar">
@@ -71,15 +148,28 @@
   </div>
 </header>
 <main>
-<div class="ptitle wrap">
-  <p style="margin:0 0 6px"><a href="higher-education.html" style="color:var(--blue);text-decoration:none">← Higher Education</a></p>
-  <h1>Price It Right</h1>
-  <p class="measure">Case study: two lecture weeks of an undergraduate Microeconomics for Managers course, rebuilt as one case-based week. Business students work as a pricing analyst for a cable car company, find the most profitable price, design a fair two-tier price and defend it to the board.</p>
-  <div class="btns" style="justify-content:center;margin-top:16px"><a class="btn primary" href="demos/price-it-right.html#full">Try the module</a><a class="btn" href="#demo">Play it on this page</a><a class="btn" href="#audit">See the content audit</a></div>
-</div>
-<div class="wrap"><hr class="rule"></div>
-<section class="wrap prose" style="padding-top:0">
-  <div class="two">
+<div class="cv">
+  <div class="cvframe">
+    <div class="cvrail" aria-hidden="true"><div class="lg">HSB</div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M3 12a9 9 0 0 1 18 0"/><path d="M12 12l4-4"/><path d="M3 16h18"/></svg>
+      <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="#0770A3" stroke-width="1.8"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg></div>
+    <div class="cvapp">
+      <div class="cvbar"><nav aria-label="Breadcrumb"><ol><li><a href="work.html">Portfolio</a></li><li><a href="higher-education.html">Higher Education</a></li><li><span aria-current="page">Price It Right</span></li></ol></nav><a class="btn primary" href="demos/price-it-right.html#full">Open the module</a></div>
+      <div class="cvcols">
+        <nav class="cvtoc" aria-label="On this page"><div class="in"><p class="h">On this page</p><ul><li><a href="#problem">The problem</a></li><li><a href="#goal">Goal and action map</a></li><li><a href="#audit">Content audit</a></li><li><a href="#semester">Semester map</a></li><li><a href="#objectives">Objectives</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#demo">Try the module</a></li><li><a href="#case">Case session and memo</a></li><li><a href="#quality">Quality and accessibility</a></li><li><a href="#lms">Canvas module</a></li><li><a href="#ai">How I use AI</a></li><li><a href="#evaluation">Evaluation plan</a></li><li><a href="#framework">Framework check</a></li><li><a href="#research">Research</a></li></ul></div></nav>
+        <div class="cvmain">
+          <div class="cvhero">
+            <h1>Price It Right</h1>
+            <div class="cvmeta"><span>Case study</span><span>Higher Education · Business school</span><span>BUS 210 · Week 11</span><span>Concept project</span></div>
+            <p class="lead measure">Case study: two lecture weeks of an undergraduate Microeconomics for Managers course, rebuilt as one case-based week. Business students work as a pricing analyst for a cable car company, find the most profitable price, design a fair two-tier price and defend it to the board.</p>
+            <div class="btns"><a class="btn primary" href="demos/price-it-right.html#full">Try the module</a><a class="btn" href="#demo">Play it on this page</a><a class="btn" href="#audit">See the content audit</a></div>
+            <figure class="cvshot"><img src="images/price-it-right.svg?v=2" alt="The module in its Canvas-style course shell: the Price for profit item, with a price slider at $33, four result boxes and a contribution curve peaking where marginal revenue equals marginal cost" width="960" height="540"><figcaption>The module runs in a Canvas-style course shell, so it looks the way students would meet it in the LMS.</figcaption></figure>
+          </div>
+<section class="cvsec">
+  <div class="two" id="problem">
     <h2>The problem</h2>
     <div class="prose">
       <p class="measure">Business schools teach microeconomics because managers make economic decisions every day: what to charge, whether to enter a market, who really pays a new tax. But the course is often taught the way economics departments teach it, around concepts and public policy. Business students learn to draw a marginal revenue curve and still can’t tell a manager what price to set.</p>
@@ -88,7 +178,7 @@
       <p class="muted" style="font-size:14px">The ECON1210 slides are used as the starting point with the course instructor’s permission. No slide text, figures or examples are reproduced here or in the module. BUS 210, Harborview School of Business, Prof. Tan and the Kestrel Peak case are fictional, and all case material is original.</p>
     </div>
   </div>
-  <div class="two">
+  <div class="two" id="goal">
     <h2>Goal and action map</h2>
     <div class="prose">
       <p class="measure"><b>Goal:</b> Students can recommend and defend a price using elasticity and marginal reasoning, and weigh profit against fairness. On the final exam, scores on pricing questions set in new industries rise by 10 points over the lecture-only term, and 85% of memos score “excellent” on using the evidence.</p>
@@ -104,7 +194,7 @@
     <h2>Content audit</h2>
     <div class="prose">
       <p class="measure">Before designing anything, I counted and read all 12 lectures. The audit decided what to keep, not just what to change.</p>
-      <div class="tablewrap"><table>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Content audit: table (scrolls sideways if needed)"><table>
         <thead><tr><th>Finding</th><th>Evidence</th><th>Redesign response</th></tr></thead>
         <tbody>
         <tr><td>Strong local examples and worked numbers</td><td>Nearly every concept is built from a small table before it’s generalized</td><td>Keep the approach; the Kestrel Peak case is built the same way</td></tr>
@@ -118,11 +208,11 @@
       <div class="files"><a class="file" href="kit/bus-micro/content-audit.md"><b>content-audit.md</b><span>Counts per lecture, keep / cut / revise</span></a></div>
     </div>
   </div>
-  <div class="two">
+  <div class="two" id="semester">
     <h2>A semester of manager’s questions</h2>
     <div class="prose">
       <p class="measure">The redesign idea applies to the whole course: each of the 12 lectures becomes a question a manager faces, with its own case and signature activity. Price It Right is the fully built week.</p>
-      <div class="tablewrap"><table>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="A semester of manager’s questions: table (scrolls sideways if needed)"><table>
         <thead><tr><th>Week</th><th>Lecture topic</th><th>Manager’s question</th></tr></thead>
         <tbody>
         <tr><td>1</td><td>Cost-benefit analysis</td><td>Is this project worth doing, and what should we leave out of the numbers?</td></tr>
@@ -140,10 +230,10 @@
       <div class="files"><a class="file" href="kit/bus-micro/course-map.md"><b>course-map.md</b><span>Learners, outcomes, 13-week map, Week 11 alignment and module structure</span></a></div>
     </div>
   </div>
-  <div class="two">
+  <div class="two" id="objectives">
     <h2>Objectives and alignment</h2>
     <div class="prose">
-      <div class="tablewrap"><table>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Objectives and alignment: table (scrolls sideways if needed)"><table>
         <thead><tr><th>#</th><th>Module objective</th><th>Bloom</th><th>Practice</th><th>Assessment</th></tr></thead>
         <tbody>
         <tr><td>11.1</td><td>Calculate price elasticity from price-test data and predict the effect on revenue</td><td>Apply</td><td>Worked example, then two faded problems</td><td>Quiz items from a bank of 6; memo</td></tr>
@@ -155,7 +245,7 @@
       </table></div>
     </div>
   </div>
-  <div class="two">
+  <div class="two" id="decisions">
     <h2>Design decisions</h2>
     <div class="decisions">
       <div class="decision"><h3>Start with a job, not a definition</h3><p>The module opens with a memo from the COO. Every concept arrives when the student needs it to answer her question.</p></div>
@@ -169,18 +259,18 @@
     </div>
   </div>
 </section>
-<section class="wrap" id="demo" aria-labelledby="demo-h" style="padding-top:8px">
+<section class="two cvdemo" id="demo" aria-labelledby="demo-h">
   <div class="sechead">
     <h2 id="demo-h">Try the module yourself</h2>
-    <p class="muted measure">You play a BUS 210 student in a Canvas-style course: read Kestrel Peak’s price tests, find the most profitable price, design a two-tier price and a hurdle, and draft a memo to the COO. Turn on <b>Designer notes</b> to see the reasoning behind each item, or open <b>Course Quality</b> in the course menu to run the accessibility check. Progress is saved in your browser.</p>
+    <p class="muted measure" style="font-size:15px">You play a BUS 210 student in a Canvas-style course: read Kestrel Peak’s price tests, find the most profitable price, design a two-tier price and a hurdle, and draft a memo to the COO. Turn on <b>Designer notes</b> to see the reasoning behind each item, or open <b>Course Quality</b> in the course menu to run the accessibility check. Progress is saved in your browser.</p>
   </div>
   <div class="demo">
     <div class="bar2"><span>Price It Right · BUS 210 Week 11</span><a href="demos/price-it-right.html#full">Open full screen ↗</a></div>
     <iframe src="demos/price-it-right.html" title="Price It Right · BUS 210 Week 11 module"></iframe>
   </div>
 </section>
-<section class="wrap prose" aria-labelledby="case-h">
-  <div class="two">
+<section class="cvsec" aria-label="Case session, quality and accessibility">
+  <div class="two" id="case">
     <h2 id="case-h">The case session and the memo</h2>
     <div class="prose">
       <p class="measure">On Thursday, teams play four roles on the Kestrel Peak board: the COO, a CFO who wants to pass fixed costs on to riders, the residents’ association and the city tourism office. After a mixed-team negotiation, the board votes. The debrief asks why the winning plan differs from the most profitable one. A facilitation guide lets a TA or co-instructor run it.</p>
@@ -191,17 +281,17 @@
       </div>
     </div>
   </div>
-  <div class="two">
+  <div class="two" id="quality">
     <h2>Quality and accessibility</h2>
     <div class="prose">
       <p class="measure">I reviewed the week against the eight General Standards of the Quality Matters Higher Education Rubric and against WCAG 2.1 AA. This is an informal self-review, not an official QM review. The review lives inside the module, in the Course Quality view.</p>
-      <div class="tablewrap"><table>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Quality and accessibility: table (scrolls sideways if needed)"><table>
         <thead><tr><th>Area</th><th>What’s in place</th></tr></thead>
         <tbody>
         <tr><td>Overview and objectives</td><td>The brief, workload, due dates and help on the first page; five measurable objectives linked to course outcomes</td></tr>
         <tr><td>Assessment</td><td>Memo rubric visible before submission; practice quiz before the graded quiz; two attempts</td></tr>
         <tr><td>Accessibility</td><td>Skip link, native controls, focus moved to feedback, status messages for screen readers, text descriptions for the chart, nothing timed, feedback in words as well as color, single column at 320 px</td></tr>
-        <tr><td>Automated testing</td><td>A built-in check (contrast, text alternatives, names, labels, headings, target size) runs on all 10 items. axe-core 4.10 found 0 WCAG 2.0/2.1 A and AA violations across 25 page states. The built-in check also caught one real failure, a green label at 4.2:1, which I fixed</td></tr>
+        <tr><td>Automated testing</td><td>A built-in check (contrast, text alternatives, names, labels, headings, target size) runs on all 10 items. axe-core 4.10 found 0 WCAG 2.0/2.1 A and AA violations across 25 page states at desktop width and 24 at 320 px, and 0 on this page. Testing caught and fixed two real failures: a green label at 4.2:1, and tables that scrolled sideways without keyboard access</td></tr>
         <tr><td>Still to test</td><td>Keyboard-only walk-through, screen readers on iOS and Android, a text-spacing test</td></tr>
         <tr><td>Universal Design for Learning</td><td>Numbers, chart and plain words for each idea; optional algebra; students may argue against the module’s plan</td></tr>
         </tbody>
@@ -210,11 +300,11 @@
     </div>
   </div>
 </section>
-<section class="wrap prose" aria-labelledby="lms-h">
-  <div class="two">
+<section class="cvsec" aria-label="LMS, AI, evaluation and research">
+  <div class="two" id="lms">
     <h2 id="lms-h">LMS-ready: Canvas module</h2>
     <div class="prose">
-      <div class="tablewrap"><table><thead><tr><th style="width:32%">What the LMS receives</th><th>Details</th></tr></thead><tbody>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="LMS-ready: Canvas module: table (scrolls sideways if needed)"><table><thead><tr><th style="width:32%">What the LMS receives</th><th>Details</th></tr></thead><tbody>
       <tr><td>Week 11 · Pricing with Market Power</td><td>One module, 11 items in order: overview, two OpenStax readings, link to the interactive, practice quiz, muddiest point, Tuesday workshop, Thursday role briefs, decision memo, Week 11 quiz, wrap-up</td></tr>
       <tr><td>Quizzes</td><td>Practice quiz with unlimited attempts; graded quiz with 5 sample items (the full course draws 10 from banks)</td></tr>
       <tr><td>Set up after import</td><td>Memo as a graded assignment with its rubric, quiz banks, role brief release date, Week 13 spaced items</td></tr>
@@ -225,11 +315,11 @@
       </div>
     </div>
   </div>
-  <div class="two">
+  <div class="two" id="ai">
     <h2>How I use AI to build it</h2>
     <div class="prose">
       <p class="measure">AI speeds up the reading and drafting; I check the economics and the numbers myself.</p>
-      <div class="tablewrap"><table>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="How I use AI to build it: table (scrolls sideways if needed)"><table>
         <thead><tr><th>#</th><th>Step</th><th>AI does</th><th>A person checks the output</th></tr></thead>
         <tbody>
         <tr><td>1</td><td>Content audit</td><td>Extracted text and counted slides, images and notes across 12 decks</td><td>Read every lecture’s structure; decided keep, cut or revise</td></tr>
@@ -239,10 +329,10 @@
       </table></div>
     </div>
   </div>
-  <div class="two">
+  <div class="two" id="evaluation">
     <h2>Evaluation plan (Kirkpatrick)</h2>
     <div class="prose">
-      <div class="tablewrap"><table>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Evaluation plan (Kirkpatrick): table (scrolls sideways if needed)"><table>
         <thead><tr><th>#</th><th>Level</th><th>Measure</th><th>How and when</th></tr></thead>
         <tbody>
         <tr><td>1</td><td>Reaction</td><td>Confidence before and after; muddiest point</td><td>End of the module and Tuesday’s class</td></tr>
@@ -254,10 +344,10 @@
       <p class="muted" style="font-size:14px">Targets and measures describe a plan for a real course. This is a concept project built for a fictional school, so it has no outcome data yet.</p>
     </div>
   </div>
-  <div class="two">
+  <div class="two" id="framework">
     <h2>Framework check</h2>
     <div class="prose">
-      <div class="tablewrap"><table>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Framework check: table (scrolls sideways if needed)"><table>
         <thead><tr><th>Framework</th><th>How it shows up</th><th>What I’d test next</th></tr></thead>
         <tbody>
         <tr><td>Backward design and Bloom’s taxonomy</td><td>Each objective has practice and an assessment at the same level; memo for Evaluate</td><td>Item analysis on the quiz banks after the first term</td></tr>
@@ -270,7 +360,7 @@
       </table></div>
     </div>
   </div>
-  <div class="two">
+  <div class="two" id="research">
     <h2>Research behind the module</h2>
     <div class="prose">
       <ul class="measure" style="font-size:15px">
@@ -283,10 +373,15 @@
     </div>
   </div>
   <div class="nextcase">
-    <a class="btn" href="why-we-forget-case-study.html">← Why We Forget</a>
-    <a class="btn primary" href="ai-in-your-course-case-study.html">Next: AI in Your Course</a>
+    <a class="btn" href="why-we-forget-case-study.html">◀ Previous: Why We Forget</a>
+    <a class="btn primary" href="ai-in-your-course-case-study.html">Next: AI in Your Course ▶</a>
   </div>
 </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
   <div class="collab">
     <h2>Let’s Collaborate!</h2>
     <div class="icons"><a class="icon" href="https://www.linkedin.com/in/louisely1003/" target="_blank" rel="noopener" aria-label="Yi Liu on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="9.5" width="3.2" height="10" fill="#fff"/><circle cx="6.1" cy="6.2" r="1.9" fill="#fff"/><path d="M10 9.5h3v1.5c.6-1 1.8-1.8 3.4-1.8 2.6 0 3.6 1.6 3.6 4.4v5.9h-3.2v-5.3c0-1.4-.4-2.3-1.6-2.3-1.3 0-2 .9-2 2.4v5.2H10z" fill="#fff"/></svg></a><a class="icon" href="mailto:eloisely1003@gmail.com" aria-label="Email Yi Liu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div>
@@ -298,6 +393,7 @@
 (function(){var b=document.getElementById("menu-btn"),n=document.getElementById("nav");
 b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});})();
 </script>
-<script src="js/search.js?v=41" defer></script>
+<script>(function(){var l=[].slice.call(document.querySelectorAll(".cvtoc a"));if(!("IntersectionObserver" in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){var c=a.getAttribute("href")==="#"+e.target.id;a.classList.toggle("cur",c);if(c)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})}})},{rootMargin:"-30% 0px -60% 0px"});l.forEach(function(a){var t=document.querySelector(a.getAttribute("href"));if(t)o.observe(t)})})();</script>
+<script src="js/search.js?v=42" defer></script>
 </body>
 </html>

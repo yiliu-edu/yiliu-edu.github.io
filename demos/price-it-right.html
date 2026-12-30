@@ -712,8 +712,11 @@ D.render = () => {
   if (v === "item") renderItem();
   else ({home:vHome, modules:vModules, grades:vGrades, quality:vQuality})[v]();
   D.footer();
+  scrollRegions();
   document.title = (v === "item" ? STEPS[D.st.i].nm : {home:"Home", modules:"Modules", grades:"Grades", quality:"Course Quality"}[v]) + " · BUS 210 Week 11";
 };
+function scrollRegions(){ qa("#stage .tablewrap,#stage .out,#stage .formula").forEach(w => { if (w.scrollWidth > w.clientWidth + 1) { w.tabIndex = 0; w.setAttribute("role", "region"); if (!w.getAttribute("aria-label")) { const c = w.querySelector("caption"), h = w.closest(".part") && w.closest(".part").querySelector("h2"); w.setAttribute("aria-label", ((c || h) ? (c || h).textContent.trim() + ": " : "") + "scrolls sideways"); } } else if (w.getAttribute("role") === "region") { w.removeAttribute("tabindex"); w.removeAttribute("role"); w.removeAttribute("aria-label"); } }); }
+addEventListener("resize", scrollRegions);
 D.refresh = () => { const sel = focusKey(document.activeElement); D.save(); D.render(); restoreFocus(sel); };
 D.go = i => { if (!D.unlocked(i)) return; D.st.i = i; D.st.view = "item"; D.save(); D.render(); const h = $("stage").querySelector("h1"); if (h) h.focus({preventScroll:true}); window.scrollTo({top:0}); };
 function view(v){ D.st.view = v; D.save(); D.render(); const h = $("stage").querySelector("h1"); if (h) h.focus({preventScroll:true}); window.scrollTo({top:0}); if (matchMedia("(max-width:820px)").matches) { cnavOpen = false; D.side(); } }
@@ -841,7 +844,7 @@ function vQuality(){
   <div class="tablewrap"><table><caption class="sr">Quality control log</caption><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody>
   <tr><th scope="row">Every number in the case recomputed</th><td>Elasticities, best prices, contribution, consumer and total surplus checked in code against the demand curves</td></tr>
   <tr><th scope="row">Full path, all 10 items</th><td>Completed by script; no console errors</td></tr>
-  <tr><th scope="row">axe-core 4.10 (WCAG 2.0/2.1 A and AA rules)</th><td>0 violations on 25 page states: every item fresh and completed, Home, Modules, Grades, Course Quality, and an item with designer notes</td></tr>
+  <tr><th scope="row">axe-core 4.10 (WCAG 2.0/2.1 A and AA rules)</th><td>0 violations on 25 page states at desktop width (every item fresh and completed, Home, Modules, Grades, Course Quality, an item with designer notes) and on 24 states at 320 px. An earlier run on the case study flagged tables that scroll sideways but couldn’t be reached by keyboard; scrolling tables are now focusable regions</td></tr>
   <tr><th scope="row">Widths</th><td>Desktop, 375 px and 320 px</td></tr>
   <tr><th scope="row">Links</th><td>No broken links on the site</td></tr>
   <tr><th scope="row">Still to do before launch</th><td>Keyboard-only walk-through; screen reader test on iOS and Android with accessibility services; text-spacing test; faculty partner checks every number; student think-aloud with three students</td></tr>

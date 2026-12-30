@@ -23,7 +23,7 @@ The module runs in a Canvas-style course shell. Two features make this review vi
 | Tool | What it checks | Result |
 |---|---|---|
 | Built-in check (Course Quality view) | Text contrast (1.4.3), text alternatives (1.1.1), button and link names (4.1.2), field labels (1.3.1, 3.3.2), one page title and no skipped heading levels (1.3.1, 2.4.6), 24×24 px targets (2.5.8, WCAG 2.2 bonus) | All pass. Its first run caught a real failure: the green "Completed" label was 4.2:1 on the gray progress bar. I darkened the green to #087A40 (4.98:1). |
-| axe-core 4.10, WCAG 2.0/2.1 A and AA rules | Every item fresh and completed, Home, Modules, Grades, Course Quality, and an item with designer notes: 25 page states | 0 violations |
+| axe-core 4.10, WCAG 2.0/2.1 A and AA rules | Every item fresh and completed, Home, Modules, Grades, Course Quality, and an item with designer notes: 25 page states at desktop width, 24 at 320 px; plus the case study page | 0 violations. An earlier run on the case study flagged 8 tables that scroll sideways but couldn't be reached by keyboard (2.1.1); scrolling tables are now focusable, labeled regions on both pages |
 
 Automated tools find only part of the problems. The manual checks below cover the rest.
 
